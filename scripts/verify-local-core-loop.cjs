@@ -12,7 +12,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const makeMistakes = process.env.DIASPORA_TEST_PERFECT !== 'true';
   const muteEffects = process.env.DIASPORA_TEST_MUTED === 'true';
   const useCoursePicker = process.env.DIASPORA_TEST_COURSE_PICKER === 'true';
-  const previewCourses = ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo'];
+  const previewCourses = ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave'];
   if (!previewCourses.includes(courseId)) throw new Error('This course does not have an implemented lesson preview.');
   const { getCourseById } = require('../src/data/courseCatalog.cjs');
   const { buildCourseTopicExercises } = require('../src/lessonEngine/patoisLessonSteps.cjs');
@@ -191,7 +191,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     console.log(`Sound preference saved, reloaded, and ${muteEffects ? 'kept off' : 're-enabled'}.`);
     if (useCoursePicker) {
       await page.getByRole('button', { name: /^Change language, current course / }).click();
-      for (const id of ['nobiin', 'belizean-kriol', 'aave']) {
+      for (const id of ['nobiin', 'belizean-kriol']) {
         const option = page.getByRole('button', { name: `${getCourseById(id).label}, Content in preparation`, exact: true });
         if (await option.isEnabled()) throw new Error(`Incomplete course ${id} must stay disabled.`);
       }
@@ -211,7 +211,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         await page.getByRole('button', { name: 'Leave lesson', exact: true }).click();
       }
       await selectCourse(courseId);
-      console.log('All six draft courses opened their own lesson; three incomplete courses stayed disabled.');
+      console.log('All seven draft courses opened their own lesson; two incomplete courses stayed disabled.');
     }
     console.log(JSON.stringify({ stage: 'learn', text: await page.locator('body').innerText() }));
     if (courseId === 'igbo') {

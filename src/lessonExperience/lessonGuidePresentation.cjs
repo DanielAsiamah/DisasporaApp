@@ -8,6 +8,7 @@ const COURSE_GUIDE_CASTS = Object.freeze({
   'haitian-creole': Object.freeze(['Kai', 'Sol', 'Nia']),
   'sudanese-arabic': Object.freeze(['Safiya', 'Ayo', 'Kofi']),
   igbo: Object.freeze(['Nneka', 'Chidi', 'Ayo']),
+  aave: Object.freeze(['Nia', 'Sol', 'Kai']),
 });
 
 function getPromptGuideName(topicGuide, index = 0, courseId = '') {

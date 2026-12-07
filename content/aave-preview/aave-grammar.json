@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "sourcePath": "content/source-intake/quizlet/raw/aave-notes.csv",
+  "sourceSha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+  "reviewStatus": "needs-community-review",
+  "guideCast": ["Nia", "Sol", "Kai"],
+  "topics": [
+    {
+      "id": "aave-rules",
+      "title": "AAVE Has Rules",
+      "items": [
+        {
+          "id": "aave-rules-systematic",
+          "term": "AAVE",
+          "prompt": "Does AAVE have rules?",
+          "answer": "Yes",
+          "sourcePrompt": "Does AAVE have rules",
+          "sourceResponse": "Yes"
+        },
+        {
+          "id": "aave-rules-double-negatives",
+          "term": "Double negatives",
+          "prompt": "Which statement matches the supplied notes on double negatives?",
+          "answer": "They have rules",
+          "sourcePrompt": "Double negatives",
+          "sourceResponse": "- They are not illogical- They have rules and they are fine to use- Used in prestigious and non prestigious varieties"
+        },
+        {
+          "id": "aave-rules-contrastive-analysis",
+          "term": "Contrastive analysis",
+          "prompt": "What is contrastive analysis?",
+          "answer": "The systematic study of two language varieties",
+          "sourcePrompt": "Contrastive analysis",
+          "sourceResponse": "The systematic study of a pair of languages with a view to identifying their structural differences and similarities."
+        }
+      ]
+    },
+    {
+      "id": "aave-aspect",
+      "title": "Habitual and Ongoing Action",
+      "items": [
+        {
+          "id": "aave-aspect-habitual-be",
+          "term": "She BE working",
+          "prompt": "What does “She BE working” communicate?",
+          "answer": "habitual state",
+          "sourcePrompt": "\"She BE working\"",
+          "sourceResponse": "habitual state (they just be doing that)"
+        },
+        {
+          "id": "aave-aspect-ongoing",
+          "term": "She working",
+          "prompt": "What does “She working” communicate?",
+          "answer": "ongoing (current)",
+          "sourcePrompt": "\"She working\"",
+          "sourceResponse": "ongoing (current)"
+        },
+        {
+          "id": "aave-aspect-definition",
+          "term": "Aspect",
+          "prompt": "What is an aspect?",
+          "answer": "Shows how an action happened",
+          "sourcePrompt": "What is an aspect?",
+          "sourceResponse": "Shows how an action happened"
+        }
+      ]
+    }
+  ]
+}

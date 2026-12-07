@@ -22,6 +22,29 @@ test('Igbo master lessons unlock sequentially without inheriting another course 
   assert.equal(topics.flatMap(topic => buildCourseTopicExercises('igbo', topic.id)).length, 27);
 });
 
+test('AAVE source lessons teach rules and aspect contrasts without borrowing greeting templates', () => {
+  const curriculum = getRuntimeCurriculum('aave');
+  const topics = curriculum.topics.filter(topic => topic.courseId === 'aave');
+
+  assert.deepEqual(topics.map(topic => topic.id), [
+    'aave-rules',
+    'aave-aspect',
+  ]);
+  assert.deepEqual(buildTopicStates(topics, []).map(topic => topic.state), ['active', 'locked']);
+
+  const rules = buildCourseTopicExercises('aave', 'aave-rules');
+  const aspect = buildCourseTopicExercises('aave', 'aave-aspect');
+  assert.equal(rules.length, 6);
+  assert.equal(aspect.length, 6);
+  assert.equal(rules[0].prompt, 'Does AAVE have rules?');
+  assert.equal(rules[0].answer, 'Yes');
+  assert.equal(aspect[0].prompt, 'What does “She BE working” communicate?');
+  assert.equal(aspect[0].answer, 'habitual state');
+  assert.equal(aspect[1].prompt, 'What does “She working” communicate?');
+  assert.equal(aspect[1].answer, 'ongoing (current)');
+  assert.ok([...rules, ...aspect].every(exercise => !exercise.audioPath && !exercise.voiceId));
+});
+
 test('the Learn progress message distinguishes available drafts from a complete planned chapter', () => {
   const { getLearningProgressPresentation } = require('../src/screens/mvpHomePresentation.cjs');
   const result = getLearningProgressPresentation({ ready: true, completed: 2, total: 2, hasMorePlannedLessons: true });
