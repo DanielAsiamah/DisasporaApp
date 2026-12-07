@@ -1,13 +1,15 @@
 # AAVE source-backed preview
 
-The developer preview includes two AAVE grammar lessons generated from the staged Quizlet notes in `content/source-intake/quizlet/raw/aave-notes.csv`.
+The developer preview includes four AAVE grammar lessons generated from the staged Quizlet notes in `content/source-intake/quizlet/raw/aave-notes.csv`.
 
 ## Included lessons
 
 - **AAVE Has Rules** teaches that AAVE is systematic, introduces double negatives, and explains contrastive analysis.
 - **Habitual and Ongoing Action** contrasts habitual `She BE working` with ongoing `She working` and introduces aspect.
+- **Sound Patterns** introduces consonant-cluster reduction, dental stopping, and the plural-rule example in the supplied notes.
+- **Style, Prestige, and Context** introduces covert prestige, formal-style expectations, and the social meaning of habitual invariant BE.
 
-The generator verifies every lesson concept against an exact adjacent prompt-and-response pair in the source CSV. It produces 12 answerable exercises across the two lessons. Content is generated through `npm run content:aave:build` and checked through `npm run content:aave:check`.
+The generator verifies every lesson concept against an exact adjacent prompt-and-response pair in the source CSV. It produces 24 answerable exercises across the four lessons. Content is generated through `npm run content:aave:build` and checked through `npm run content:aave:check`.
 
 ## Publication boundary
 
