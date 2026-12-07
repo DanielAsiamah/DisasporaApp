@@ -7,7 +7,7 @@ const GENERATED_AAVE_PREVIEW = {
     "sourcePath": "content/source-intake/quizlet/raw/aave-notes.csv",
     "sourceSha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
     "manifestPath": "content/aave-preview/aave-grammar.json",
-    "manifestSha256": "9affc5e0845a95ebbb481f93dbe4b24430dda1d5eaf1c35738ca249b0709e67d",
+    "manifestSha256": "76a7c9b343ae89c7e875b3b5f4395b3f2cf0a723581d13a5a967dfa0c52b42dd",
     "reviewStatus": "needs-community-review"
   },
   "courses": [
@@ -60,6 +60,48 @@ const GENERATED_AAVE_PREVIEW = {
       "meaning": "Shows how an action happened",
       "topicId": "aave-aspect",
       "topicOrder": 2,
+      "order": 3
+    },
+    {
+      "id": "aave-sounds-cluster-reduction",
+      "meaning": "Reducing a combination of consonant sounds to one",
+      "topicId": "aave-sound-patterns",
+      "topicOrder": 3,
+      "order": 1
+    },
+    {
+      "id": "aave-sounds-dental-stopping",
+      "meaning": "Dat / Tis",
+      "topicId": "aave-sound-patterns",
+      "topicOrder": 3,
+      "order": 2
+    },
+    {
+      "id": "aave-sounds-plural-rule",
+      "meaning": "It follows the same plural rule",
+      "topicId": "aave-sound-patterns",
+      "topicOrder": 3,
+      "order": 3
+    },
+    {
+      "id": "aave-context-covert-prestige",
+      "meaning": "Covert prestige",
+      "topicId": "aave-style-context",
+      "topicOrder": 4,
+      "order": 1
+    },
+    {
+      "id": "aave-context-formal-style",
+      "meaning": "AAVE is not used in those formal circumstances",
+      "topicId": "aave-style-context",
+      "topicOrder": 4,
+      "order": 2
+    },
+    {
+      "id": "aave-context-habitual-be",
+      "meaning": "It indicates the habitual aspect",
+      "topicId": "aave-style-context",
+      "topicOrder": 4,
       "order": 3
     }
   ],
@@ -177,6 +219,120 @@ const GENERATED_AAVE_PREVIEW = {
         "prompt": "What is an aspect?",
         "response": "Shows how an action happened"
       }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-sounds-cluster-reduction",
+      "localized": "Consonant cluster reductions",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 1,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Consonant cluster reductions",
+        "response": "Reducing a combination of consonant sounds to just one- e.g.'pider' for 'spider'- Marked feature - AAVE USED IT AT THE END OF SENTENCE = considered BAD because you can hear it- Everyone does it"
+      }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-sounds-dental-stopping",
+      "localized": "Dental stopping",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 2,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Dental stopping",
+        "response": "- Dat/ Tis- Differences in voiced and unvoiced throat sounds- Most languages do not have the \"th\" sound"
+      }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-sounds-plural-rule",
+      "localized": "Standard Plural rule",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 3,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Standard Plural rule",
+        "response": "Concant cluster pronounced as tes → so plural of \"tes\" is \"tesses\"- Follows same plural rule, just a consonant cluster"
+      }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-context-covert-prestige",
+      "localized": "Why do people use AAVE?",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 1,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Why do people use AAVE?",
+        "response": "Covert prestige"
+      }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-context-formal-style",
+      "localized": "formal style",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 2,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Why might some people consider AAVE inappropriate for interviews, high government office, or higher education?",
+        "response": "There is a socio-cultural norm that AAVE is not used in these circumstances (aka: as a formal style)"
+      }
+    },
+    {
+      "courseId": "aave",
+      "conceptId": "aave-context-habitual-be",
+      "localized": "invariant BE",
+      "pronunciation": "",
+      "scriptAid": "",
+      "image": "",
+      "audio": "",
+      "voiceId": "",
+      "reviewStatus": "needs-community-review",
+      "publicationState": "unavailable",
+      "order": 3,
+      "source": {
+        "path": "content/source-intake/quizlet/raw/aave-notes.csv",
+        "sha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
+        "prompt": "Why is the invariant BE (ex: He be happy) used in AAVE?",
+        "response": "The invariant BE indicates the habitual aspect so the sentence doesn't just mean \"He is happy.\""
+      }
     }
   ],
   "chapters": [
@@ -185,11 +341,11 @@ const GENERATED_AAVE_PREVIEW = {
       "id": "aave-grammar",
       "title": "Grammar and Meaning",
       "heroAsset": "",
-      "topicCount": 2,
-      "plannedTopicCount": 2,
-      "wordCount": 6,
+      "topicCount": 4,
+      "plannedTopicCount": 4,
+      "wordCount": 12,
       "publicationState": "unavailable",
-      "coverageNote": "2 source-backed draft lessons. Community review and pronunciation audio are pending."
+      "coverageNote": "4 source-backed draft lessons. Community review and pronunciation audio are pending."
     }
   ],
   "topics": [
@@ -211,6 +367,26 @@ const GENERATED_AAVE_PREVIEW = {
       "type": "lesson",
       "unlockRequirement": 1,
       "guide": "Sol",
+      "conceptCount": 3
+    },
+    {
+      "courseId": "aave",
+      "id": "aave-sound-patterns",
+      "title": "Sound Patterns",
+      "order": 3,
+      "type": "lesson",
+      "unlockRequirement": 2,
+      "guide": "Kai",
+      "conceptCount": 3
+    },
+    {
+      "courseId": "aave",
+      "id": "aave-style-context",
+      "title": "Style, Prestige, and Context",
+      "order": 4,
+      "type": "lesson",
+      "unlockRequirement": 3,
+      "guide": "Nia",
       "conceptCount": 3
     }
   ],
@@ -448,6 +624,244 @@ const GENERATED_AAVE_PREVIEW = {
       "conceptId": "aave-aspect-ongoing",
       "conceptRefs": [
         "aave-aspect-ongoing"
+      ],
+      "voiceId": "",
+      "primary": false,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-meaning-aave-sounds-cluster-reduction",
+      "order": 1,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "What is consonant cluster reduction?",
+      "answer": "Reducing a combination of consonant sounds to one",
+      "distractors": [
+        "Dat / Tis",
+        "It follows the same plural rule"
+      ],
+      "conceptId": "aave-sounds-cluster-reduction",
+      "conceptRefs": [
+        "aave-sounds-cluster-reduction"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-meaning-aave-sounds-dental-stopping",
+      "order": 2,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "Which examples appear in the supplied notes for dental stopping?",
+      "answer": "Dat / Tis",
+      "distractors": [
+        "Reducing a combination of consonant sounds to one",
+        "It follows the same plural rule"
+      ],
+      "conceptId": "aave-sounds-dental-stopping",
+      "conceptRefs": [
+        "aave-sounds-dental-stopping"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-meaning-aave-sounds-plural-rule",
+      "order": 3,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "What do the supplied notes say about this plural pattern?",
+      "answer": "It follows the same plural rule",
+      "distractors": [
+        "Reducing a combination of consonant sounds to one",
+        "Dat / Tis"
+      ],
+      "conceptId": "aave-sounds-plural-rule",
+      "conceptRefs": [
+        "aave-sounds-plural-rule"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-pairs",
+      "order": 4,
+      "exerciseType": "match-pairs",
+      "prompt": "Match each AAVE study term to its source-backed meaning.",
+      "answer": "__matched__",
+      "distractors": [],
+      "conceptId": null,
+      "conceptRefs": [
+        "aave-sounds-cluster-reduction",
+        "aave-sounds-dental-stopping",
+        "aave-sounds-plural-rule"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-build-aave-sounds-dental-stopping",
+      "order": 5,
+      "exerciseType": "word-tray-meaning",
+      "prompt": "Build the supplied meaning of “Dental stopping”.",
+      "answer": "Dat / Tis",
+      "distractors": [
+        "Reducing a combination of consonant sounds to one",
+        "It follows the same plural rule"
+      ],
+      "conceptId": "aave-sounds-dental-stopping",
+      "conceptRefs": [
+        "aave-sounds-dental-stopping"
+      ],
+      "voiceId": "",
+      "primary": false,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-sound-patterns",
+      "id": "aave-sound-patterns-build-aave-sounds-plural-rule",
+      "order": 6,
+      "exerciseType": "word-tray-meaning",
+      "prompt": "Build the supplied meaning of “Standard Plural rule”.",
+      "answer": "It follows the same plural rule",
+      "distractors": [
+        "Reducing a combination of consonant sounds to one",
+        "Dat / Tis"
+      ],
+      "conceptId": "aave-sounds-plural-rule",
+      "conceptRefs": [
+        "aave-sounds-plural-rule"
+      ],
+      "voiceId": "",
+      "primary": false,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-meaning-aave-context-covert-prestige",
+      "order": 1,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "Why do people use AAVE?",
+      "answer": "Covert prestige",
+      "distractors": [
+        "AAVE is not used in those formal circumstances",
+        "It indicates the habitual aspect"
+      ],
+      "conceptId": "aave-context-covert-prestige",
+      "conceptRefs": [
+        "aave-context-covert-prestige"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-meaning-aave-context-formal-style",
+      "order": 2,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "What social norm do the supplied notes describe for formal settings?",
+      "answer": "AAVE is not used in those formal circumstances",
+      "distractors": [
+        "Covert prestige",
+        "It indicates the habitual aspect"
+      ],
+      "conceptId": "aave-context-formal-style",
+      "conceptRefs": [
+        "aave-context-formal-style"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-meaning-aave-context-habitual-be",
+      "order": 3,
+      "exerciseType": "translate-to-meaning",
+      "prompt": "Why is invariant BE used in AAVE?",
+      "answer": "It indicates the habitual aspect",
+      "distractors": [
+        "Covert prestige",
+        "AAVE is not used in those formal circumstances"
+      ],
+      "conceptId": "aave-context-habitual-be",
+      "conceptRefs": [
+        "aave-context-habitual-be"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-pairs",
+      "order": 4,
+      "exerciseType": "match-pairs",
+      "prompt": "Match each AAVE study term to its source-backed meaning.",
+      "answer": "__matched__",
+      "distractors": [],
+      "conceptId": null,
+      "conceptRefs": [
+        "aave-context-covert-prestige",
+        "aave-context-formal-style",
+        "aave-context-habitual-be"
+      ],
+      "voiceId": "",
+      "primary": true,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-build-aave-context-formal-style",
+      "order": 5,
+      "exerciseType": "word-tray-meaning",
+      "prompt": "Build the supplied meaning of “formal style”.",
+      "answer": "AAVE is not used in those formal circumstances",
+      "distractors": [
+        "Covert prestige",
+        "It indicates the habitual aspect"
+      ],
+      "conceptId": "aave-context-formal-style",
+      "conceptRefs": [
+        "aave-context-formal-style"
+      ],
+      "voiceId": "",
+      "primary": false,
+      "publicationState": "unavailable"
+    },
+    {
+      "courseId": "aave",
+      "topicId": "aave-style-context",
+      "id": "aave-style-context-build-aave-context-habitual-be",
+      "order": 6,
+      "exerciseType": "word-tray-meaning",
+      "prompt": "Build the supplied meaning of “invariant BE”.",
+      "answer": "It indicates the habitual aspect",
+      "distractors": [
+        "Covert prestige",
+        "AAVE is not used in those formal circumstances"
+      ],
+      "conceptId": "aave-context-habitual-be",
+      "conceptRefs": [
+        "aave-context-habitual-be"
       ],
       "voiceId": "",
       "primary": false,

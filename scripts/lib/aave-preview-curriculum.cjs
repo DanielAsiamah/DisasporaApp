@@ -28,6 +28,9 @@ function buildAavePreview(manifest, sourceRows) {
     if (!topic.id || !topic.title || !Array.isArray(topic.items) || topic.items.length < 3) {
       throw new Error(`Invalid AAVE topic: ${topic?.id || topicIndex}`);
     }
+    if (!['meaning', 'example'].includes(topic.buildMode)) {
+      throw new Error(`Invalid AAVE build mode for ${topic.id}: ${topic.buildMode || 'missing'}`);
+    }
     topics.push({
       courseId: 'aave',
       id: topic.id,
@@ -92,9 +95,9 @@ function buildAavePreview(manifest, sourceRows) {
       courseId: 'aave',
       topicId: topic.id,
       id: `${topic.id}-pairs`,
-      order: 4,
+      order: topic.items.length + 1,
       exerciseType: 'match-pairs',
-      prompt: topic.id === 'aave-aspect'
+      prompt: topic.buildMode === 'example'
         ? 'Match each AAVE example to the meaning in the supplied notes.'
         : 'Match each AAVE study term to its source-backed meaning.',
       answer: '__matched__',
@@ -105,14 +108,14 @@ function buildAavePreview(manifest, sourceRows) {
       primary: true,
       publicationState: 'unavailable',
     });
-    const buildItems = topic.id === 'aave-aspect' ? topic.items.slice(0, 2) : topic.items.slice(1, 3);
+    const buildsExample = topic.buildMode === 'example';
+    const buildItems = buildsExample ? topic.items.slice(0, 2) : topic.items.slice(1, 3);
     for (const [buildIndex, item] of buildItems.entries()) {
-      const buildsExample = topic.id === 'aave-aspect';
       lessonSteps.push({
         courseId: 'aave',
         topicId: topic.id,
         id: `${topic.id}-build-${item.id}`,
-        order: 5 + buildIndex,
+        order: topic.items.length + 2 + buildIndex,
         exerciseType: buildsExample ? 'sentence-build-target' : 'word-tray-meaning',
         prompt: buildsExample
           ? `Build the AAVE example for “${normalize(item.answer)}”.`

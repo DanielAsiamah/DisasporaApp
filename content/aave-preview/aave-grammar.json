@@ -8,6 +8,7 @@
     {
       "id": "aave-rules",
       "title": "AAVE Has Rules",
+      "buildMode": "meaning",
       "items": [
         {
           "id": "aave-rules-systematic",
@@ -38,6 +39,7 @@
     {
       "id": "aave-aspect",
       "title": "Habitual and Ongoing Action",
+      "buildMode": "example",
       "items": [
         {
           "id": "aave-aspect-habitual-be",
@@ -62,6 +64,68 @@
           "answer": "Shows how an action happened",
           "sourcePrompt": "What is an aspect?",
           "sourceResponse": "Shows how an action happened"
+        }
+      ]
+    },
+    {
+      "id": "aave-sound-patterns",
+      "title": "Sound Patterns",
+      "buildMode": "meaning",
+      "items": [
+        {
+          "id": "aave-sounds-cluster-reduction",
+          "term": "Consonant cluster reductions",
+          "prompt": "What is consonant cluster reduction?",
+          "answer": "Reducing a combination of consonant sounds to one",
+          "sourcePrompt": "Consonant cluster reductions",
+          "sourceResponse": "Reducing a combination of consonant sounds to just one- e.g.'pider' for 'spider'- Marked feature - AAVE USED IT AT THE END OF SENTENCE = considered BAD because you can hear it- Everyone does it"
+        },
+        {
+          "id": "aave-sounds-dental-stopping",
+          "term": "Dental stopping",
+          "prompt": "Which examples appear in the supplied notes for dental stopping?",
+          "answer": "Dat / Tis",
+          "sourcePrompt": "Dental stopping",
+          "sourceResponse": "- Dat/ Tis- Differences in voiced and unvoiced throat sounds- Most languages do not have the \"th\" sound"
+        },
+        {
+          "id": "aave-sounds-plural-rule",
+          "term": "Standard Plural rule",
+          "prompt": "What do the supplied notes say about this plural pattern?",
+          "answer": "It follows the same plural rule",
+          "sourcePrompt": "Standard Plural rule",
+          "sourceResponse": "Concant cluster pronounced as tes → so plural of \"tes\" is \"tesses\"- Follows same plural rule, just a consonant cluster"
+        }
+      ]
+    },
+    {
+      "id": "aave-style-context",
+      "title": "Style, Prestige, and Context",
+      "buildMode": "meaning",
+      "items": [
+        {
+          "id": "aave-context-covert-prestige",
+          "term": "Why do people use AAVE?",
+          "prompt": "Why do people use AAVE?",
+          "answer": "Covert prestige",
+          "sourcePrompt": "Why do people use AAVE?",
+          "sourceResponse": "Covert prestige"
+        },
+        {
+          "id": "aave-context-formal-style",
+          "term": "formal style",
+          "prompt": "What social norm do the supplied notes describe for formal settings?",
+          "answer": "AAVE is not used in those formal circumstances",
+          "sourcePrompt": "Why might some people consider AAVE inappropriate for interviews, high government office, or higher education?",
+          "sourceResponse": "There is a socio-cultural norm that AAVE is not used in these circumstances (aka: as a formal style)"
+        },
+        {
+          "id": "aave-context-habitual-be",
+          "term": "invariant BE",
+          "prompt": "Why is invariant BE used in AAVE?",
+          "answer": "It indicates the habitual aspect",
+          "sourcePrompt": "Why is the invariant BE (ex: He be happy) used in AAVE?",
+          "sourceResponse": "The invariant BE indicates the habitual aspect so the sentence doesn't just mean \"He is happy.\""
         }
       ]
     }

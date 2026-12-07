@@ -29,20 +29,36 @@ test('AAVE source lessons teach rules and aspect contrasts without borrowing gre
   assert.deepEqual(topics.map(topic => topic.id), [
     'aave-rules',
     'aave-aspect',
+    'aave-sound-patterns',
+    'aave-style-context',
   ]);
-  assert.deepEqual(buildTopicStates(topics, []).map(topic => topic.state), ['active', 'locked']);
+  assert.deepEqual(buildTopicStates(topics, []).map(topic => topic.state), [
+    'active', 'locked', 'locked', 'locked',
+  ]);
 
   const rules = buildCourseTopicExercises('aave', 'aave-rules');
   const aspect = buildCourseTopicExercises('aave', 'aave-aspect');
+  const soundPatterns = buildCourseTopicExercises('aave', 'aave-sound-patterns');
+  const styleContext = buildCourseTopicExercises('aave', 'aave-style-context');
   assert.equal(rules.length, 6);
   assert.equal(aspect.length, 6);
+  assert.equal(soundPatterns.length, 6);
+  assert.equal(styleContext.length, 6);
   assert.equal(rules[0].prompt, 'Does AAVE have rules?');
   assert.equal(rules[0].answer, 'Yes');
   assert.equal(aspect[0].prompt, 'What does “She BE working” communicate?');
   assert.equal(aspect[0].answer, 'habitual state');
   assert.equal(aspect[1].prompt, 'What does “She working” communicate?');
   assert.equal(aspect[1].answer, 'ongoing (current)');
-  assert.ok([...rules, ...aspect].every(exercise => !exercise.audioPath && !exercise.voiceId));
+  assert.equal(soundPatterns[0].prompt, 'What is consonant cluster reduction?');
+  assert.equal(soundPatterns[0].answer, 'Reducing a combination of consonant sounds to one');
+  assert.equal(styleContext[0].prompt, 'Why do people use AAVE?');
+  assert.equal(styleContext[0].answer, 'Covert prestige');
+  const exercises = [...rules, ...aspect, ...soundPatterns, ...styleContext];
+  assert.equal(curriculum.lessonSteps.filter(step => step.courseId === 'aave').length, 24);
+  assert.equal(curriculum.courseVocabulary.filter(row => row.courseId === 'aave').length, 12);
+  assert.ok(exercises.every(exercise => !exercise.audioPath && !exercise.voiceId));
+  assert.ok(exercises.every(exercise => !/hello|good morning|nice to meet/i.test(exercise.prompt || '')));
 });
 
 test('the Learn progress message distinguishes available drafts from a complete planned chapter', () => {
