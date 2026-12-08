@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "courseId": "jamaican-patois",
+  "courseName": "Jamaican Patois",
+  "baseLanguage": "english",
+  "sourceHash": "9187b643422db1f3548009e25d76cd43790149276a17b84f4f7ad24ab064cd19",
+  "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+  "lines": [
+    {
+      "lineId": "jamaican-patois--yes",
+      "conceptId": "yes",
+      "text": "Yeah",
+      "pronunciation": "yeh",
+      "context": "Getting Started — yes",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/yes.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--no",
+      "conceptId": "no",
+      "text": "Nuh",
+      "pronunciation": "nuh",
+      "context": "Getting Started — no",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/no.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--maybe",
+      "conceptId": "maybe",
+      "text": "Mebbe",
+      "pronunciation": "MEH-beh",
+      "context": "Getting Started — maybe",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/maybe.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--okay",
+      "conceptId": "okay",
+      "text": "Awright",
+      "pronunciation": "aw-RYTE",
+      "context": "Getting Started — okay",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/okay.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--again",
+      "conceptId": "again",
+      "text": "Again",
+      "pronunciation": "ah-GEN",
+      "context": "Getting Started — again",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/again.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--good-afternoon",
+      "conceptId": "good-afternoon",
+      "text": "Gud aftanuun",
+      "pronunciation": "good af-tah-NOON",
+      "context": "Easy Greetings — good afternoon",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/good-afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--nice-to-meet-you",
+      "conceptId": "nice-to-meet-you",
+      "text": "Nice fi meet yuh",
+      "pronunciation": "nice fi meet yuh",
+      "context": "Easy Greetings — nice to meet you",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/nice-to-meet-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--long-time-no-see",
+      "conceptId": "long-time-no-see",
+      "text": "Long time mi nuh see yuh",
+      "pronunciation": "long time mi nuh see yuh",
+      "context": "Easy Greetings — long time no see",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/long-time-no-see.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--how-is-your-day",
+      "conceptId": "how-is-your-day",
+      "text": "How yuh day a gwaan?",
+      "pronunciation": "how yuh day ah gwaan",
+      "context": "Easy Greetings — how is your day",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/how-is-your-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--have-a-good-day",
+      "conceptId": "have-a-good-day",
+      "text": "Have a gud day",
+      "pronunciation": "have ah good day",
+      "context": "Easy Greetings — have a good day",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/have-a-good-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--what-is-your-name",
+      "conceptId": "what-is-your-name",
+      "text": "Wah yuh name?",
+      "pronunciation": "wah yuh name",
+      "context": "Introducing Yourself — what is your name",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/what-is-your-name.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--my-name-is",
+      "conceptId": "my-name-is",
+      "text": "Mi name...",
+      "pronunciation": "mi name",
+      "context": "Introducing Yourself — my name is...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/my-name-is.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--i-am-a-student",
+      "conceptId": "i-am-a-student",
+      "text": "Mi a student",
+      "pronunciation": "mi ah student",
+      "context": "Introducing Yourself — I am a student",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/i-am-a-student.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--i-am-learning",
+      "conceptId": "i-am-learning",
+      "text": "Mi a learn...",
+      "pronunciation": "mi ah learn",
+      "context": "Introducing Yourself — I am learning...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/i-am-learning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--i-speak",
+      "conceptId": "i-speak",
+      "text": "Mi talk...",
+      "pronunciation": "mi talk",
+      "context": "Introducing Yourself — I speak...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/i-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--where-are-you-from",
+      "conceptId": "where-are-you-from",
+      "text": "Weh yuh come from?",
+      "pronunciation": "weh yuh come from",
+      "context": "Your Background — where are you from",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/where-are-you-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--i-am-from",
+      "conceptId": "i-am-from",
+      "text": "Mi come from...",
+      "pronunciation": "mi come from",
+      "context": "Your Background — I am from...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/i-am-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--where-do-you-live",
+      "conceptId": "where-do-you-live",
+      "text": "Weh yuh live?",
+      "pronunciation": "weh yuh live",
+      "context": "Your Background — where do you live",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/where-do-you-live.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--i-live-in",
+      "conceptId": "i-live-in",
+      "text": "Mi live a...",
+      "pronunciation": "mi live ah",
+      "context": "Your Background — I live in...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/i-live-in.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--which-language-do-you-speak",
+      "conceptId": "which-language-do-you-speak",
+      "text": "Wah language yuh talk?",
+      "pronunciation": "wah language yuh talk",
+      "context": "Your Background — which language do you speak",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/which-language-do-you-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--family",
+      "conceptId": "family",
+      "text": "Family",
+      "pronunciation": "FAM-lee",
+      "context": "Family Members — family",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--parents",
+      "conceptId": "parents",
+      "text": "Parents dem",
+      "pronunciation": "PAIR-ents dem",
+      "context": "Family Members — parents",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/parents.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--husband",
+      "conceptId": "husband",
+      "text": "Husband",
+      "pronunciation": "HUZ-band",
+      "context": "Family Members — husband",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--wife",
+      "conceptId": "wife",
+      "text": "Wife",
+      "pronunciation": "wife",
+      "context": "Family Members — wife",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--son",
+      "conceptId": "son",
+      "text": "Son",
+      "pronunciation": "son",
+      "context": "Family Members — son",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/son.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--daughter",
+      "conceptId": "daughter",
+      "text": "Dawta",
+      "pronunciation": "DAW-tah",
+      "context": "Family Members — daughter",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/daughter.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--grandfather",
+      "conceptId": "grandfather",
+      "text": "Granfaada",
+      "pronunciation": "gran-FAH-dah",
+      "context": "Family Members — grandfather",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/grandfather.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--please",
+      "conceptId": "please",
+      "text": "Please",
+      "pronunciation": "pleez",
+      "context": "Polite Conversation — please",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/please.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--thank-you",
+      "conceptId": "thank-you",
+      "text": "Tank yuh",
+      "pronunciation": "tank yuh",
+      "context": "Polite Conversation — thank you",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/thank-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--no-problem",
+      "conceptId": "no-problem",
+      "text": "Nuh problem",
+      "pronunciation": "nuh PROB-lem",
+      "context": "Polite Conversation — no problem",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/no-problem.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--excuse-me",
+      "conceptId": "excuse-me",
+      "text": "Excuse mi",
+      "pronunciation": "ex-KYOOZ mi",
+      "context": "Polite Conversation — excuse me",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/excuse-me.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--sorry",
+      "conceptId": "sorry",
+      "text": "Sorry",
+      "pronunciation": "SOR-ree",
+      "context": "Polite Conversation — sorry",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/sorry.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--this-is-my-family",
+      "conceptId": "this-is-my-family",
+      "text": "Dis a mi family",
+      "pronunciation": "dis ah mi FAM-lee",
+      "context": "Introducing Others — this is my family",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/this-is-my-family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--this-is-my-husband",
+      "conceptId": "this-is-my-husband",
+      "text": "Dis a mi husband",
+      "pronunciation": "dis ah mi HUZ-band",
+      "context": "Introducing Others — this is my husband",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/this-is-my-husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--this-is-my-wife",
+      "conceptId": "this-is-my-wife",
+      "text": "Dis a mi wife",
+      "pronunciation": "dis ah mi wife",
+      "context": "Introducing Others — this is my wife",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/this-is-my-wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--he-lives-here",
+      "conceptId": "he-lives-here",
+      "text": "Him live yah",
+      "pronunciation": "him live yah",
+      "context": "Introducing Others — he lives here",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/he-lives-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--she-works-here",
+      "conceptId": "she-works-here",
+      "text": "She work yah",
+      "pronunciation": "she work yah",
+      "context": "Introducing Others — she works here",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/she-works-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--we-speak",
+      "conceptId": "we-speak",
+      "text": "Wi talk...",
+      "pronunciation": "wee talk",
+      "context": "Introducing Others — we speak...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/we-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "jamaican-patois--they-are-from",
+      "conceptId": "they-are-from",
+      "text": "Dem come from...",
+      "pronunciation": "dem come from",
+      "context": "Introducing Others — they are from...",
+      "roleRequirement": "Native Jamaican Patois speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/jamaican-patois/they-are-from.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

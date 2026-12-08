@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "courseId": "swahili",
+  "courseName": "Swahili",
+  "baseLanguage": "english",
+  "sourceHash": "e2db5bcd7d2aacfb001ae3fb0dae0063e11b2d89b19beba9f33cb47125bdd42b",
+  "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+  "lines": [
+    {
+      "lineId": "swahili--yes",
+      "conceptId": "yes",
+      "text": "Ndiyo",
+      "pronunciation": "N-DEE-yoh",
+      "context": "Getting Started — yes",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/yes.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--no",
+      "conceptId": "no",
+      "text": "Hapana",
+      "pronunciation": "hah-PAH-nah",
+      "context": "Getting Started — no",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/no.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--maybe",
+      "conceptId": "maybe",
+      "text": "Labda",
+      "pronunciation": "LAHB-dah",
+      "context": "Getting Started — maybe",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/maybe.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--okay",
+      "conceptId": "okay",
+      "text": "Sawa",
+      "pronunciation": "SAH-wah",
+      "context": "Getting Started — okay",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/okay.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--again",
+      "conceptId": "again",
+      "text": "Tena",
+      "pronunciation": "TEH-nah",
+      "context": "Getting Started — again",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/again.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--good-afternoon",
+      "conceptId": "good-afternoon",
+      "text": "Habari ya mchana",
+      "pronunciation": "hah-BAH-ree yah m-CHAH-nah",
+      "context": "Easy Greetings — good afternoon",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/good-afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--nice-to-meet-you",
+      "conceptId": "nice-to-meet-you",
+      "text": "Nimefurahi kukutana nawe",
+      "pronunciation": "nee-meh-foo-RAH-hee koo-koo-TAH-nah NAH-weh",
+      "context": "Easy Greetings — nice to meet you",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/nice-to-meet-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--long-time-no-see",
+      "conceptId": "long-time-no-see",
+      "text": "Hatujaonana kwa muda mrefu",
+      "pronunciation": "hah-too-jah-oh-NAH-nah kwah MOO-dah m-REH-foo",
+      "context": "Easy Greetings — long time no see",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/long-time-no-see.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--how-is-your-day",
+      "conceptId": "how-is-your-day",
+      "text": "Siku yako inaendeleaje?",
+      "pronunciation": "SEE-koo YAH-koh ee-nah-ehn-deh-leh-AH-jeh",
+      "context": "Easy Greetings — how is your day",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/how-is-your-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--have-a-good-day",
+      "conceptId": "have-a-good-day",
+      "text": "Uwe na siku njema",
+      "pronunciation": "OO-weh nah SEE-koo N-JEH-mah",
+      "context": "Easy Greetings — have a good day",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/have-a-good-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--what-is-your-name",
+      "conceptId": "what-is-your-name",
+      "text": "Jina lako ni nani?",
+      "pronunciation": "JEE-nah LAH-koh nee NAH-nee",
+      "context": "Introducing Yourself — what is your name",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/what-is-your-name.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--my-name-is",
+      "conceptId": "my-name-is",
+      "text": "Jina langu ni...",
+      "pronunciation": "JEE-nah LAHN-goo nee",
+      "context": "Introducing Yourself — my name is...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/my-name-is.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--i-am-a-student",
+      "conceptId": "i-am-a-student",
+      "text": "Mimi ni mwanafunzi",
+      "pronunciation": "MEE-mee nee mwah-nah-FOON-zee",
+      "context": "Introducing Yourself — I am a student",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/i-am-a-student.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--i-am-learning",
+      "conceptId": "i-am-learning",
+      "text": "Ninajifunza...",
+      "pronunciation": "nee-nah-jee-FOON-zah",
+      "context": "Introducing Yourself — I am learning...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/i-am-learning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--i-speak",
+      "conceptId": "i-speak",
+      "text": "Ninazungumza...",
+      "pronunciation": "nee-nah-zoon-GOOM-zah",
+      "context": "Introducing Yourself — I speak...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/i-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--where-are-you-from",
+      "conceptId": "where-are-you-from",
+      "text": "Unatoka wapi?",
+      "pronunciation": "oo-nah-TOH-kah WAH-pee",
+      "context": "Your Background — where are you from",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/where-are-you-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--i-am-from",
+      "conceptId": "i-am-from",
+      "text": "Ninatoka...",
+      "pronunciation": "nee-nah-TOH-kah",
+      "context": "Your Background — I am from...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/i-am-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--where-do-you-live",
+      "conceptId": "where-do-you-live",
+      "text": "Unaishi wapi?",
+      "pronunciation": "oo-nah-EE-shee WAH-pee",
+      "context": "Your Background — where do you live",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/where-do-you-live.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--i-live-in",
+      "conceptId": "i-live-in",
+      "text": "Ninaishi...",
+      "pronunciation": "nee-nah-EE-shee",
+      "context": "Your Background — I live in...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/i-live-in.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--which-language-do-you-speak",
+      "conceptId": "which-language-do-you-speak",
+      "text": "Unazungumza lugha gani?",
+      "pronunciation": "oo-nah-zoon-GOOM-zah LOO-ghah GAH-nee",
+      "context": "Your Background — which language do you speak",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/which-language-do-you-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--family",
+      "conceptId": "family",
+      "text": "Familia",
+      "pronunciation": "fah-MEE-lee-ah",
+      "context": "Family Members — family",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--parents",
+      "conceptId": "parents",
+      "text": "Wazazi",
+      "pronunciation": "wah-ZAH-zee",
+      "context": "Family Members — parents",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/parents.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--husband",
+      "conceptId": "husband",
+      "text": "Mume",
+      "pronunciation": "MOO-meh",
+      "context": "Family Members — husband",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--wife",
+      "conceptId": "wife",
+      "text": "Mke",
+      "pronunciation": "m-KEH",
+      "context": "Family Members — wife",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--son",
+      "conceptId": "son",
+      "text": "Mtoto wa kiume",
+      "pronunciation": "m-TOH-toh wah kee-OO-meh",
+      "context": "Family Members — son",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/son.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--daughter",
+      "conceptId": "daughter",
+      "text": "Binti",
+      "pronunciation": "BEEN-tee",
+      "context": "Family Members — daughter",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/daughter.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--grandfather",
+      "conceptId": "grandfather",
+      "text": "Babu",
+      "pronunciation": "BAH-boo",
+      "context": "Family Members — grandfather",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/grandfather.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--please",
+      "conceptId": "please",
+      "text": "Tafadhali",
+      "pronunciation": "tah-fah-DHAH-lee",
+      "context": "Polite Conversation — please",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/please.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--thank-you",
+      "conceptId": "thank-you",
+      "text": "Asante",
+      "pronunciation": "ah-SAHN-teh",
+      "context": "Polite Conversation — thank you",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/thank-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--no-problem",
+      "conceptId": "no-problem",
+      "text": "Hakuna shida",
+      "pronunciation": "hah-KOO-nah SHEE-dah",
+      "context": "Polite Conversation — no problem",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/no-problem.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--excuse-me",
+      "conceptId": "excuse-me",
+      "text": "Niwie radhi",
+      "pronunciation": "nee-WEE-eh RAH-dhee",
+      "context": "Polite Conversation — excuse me",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/excuse-me.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--sorry",
+      "conceptId": "sorry",
+      "text": "Samahani",
+      "pronunciation": "sah-mah-HAH-nee",
+      "context": "Polite Conversation — sorry",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/sorry.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--this-is-my-family",
+      "conceptId": "this-is-my-family",
+      "text": "Hii ni familia yangu",
+      "pronunciation": "HEE nee fah-MEE-lee-ah YAH-ngoo",
+      "context": "Introducing Others — this is my family",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/this-is-my-family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--this-is-my-husband",
+      "conceptId": "this-is-my-husband",
+      "text": "Huyu ni mume wangu",
+      "pronunciation": "HOO-yoo nee MOO-meh WAH-ngoo",
+      "context": "Introducing Others — this is my husband",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/this-is-my-husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--this-is-my-wife",
+      "conceptId": "this-is-my-wife",
+      "text": "Huyu ni mke wangu",
+      "pronunciation": "HOO-yoo nee m-KEH WAH-ngoo",
+      "context": "Introducing Others — this is my wife",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/this-is-my-wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--he-lives-here",
+      "conceptId": "he-lives-here",
+      "text": "Anaishi hapa",
+      "pronunciation": "ah-nah-EE-shee HAH-pah",
+      "context": "Introducing Others — he lives here",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/he-lives-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--she-works-here",
+      "conceptId": "she-works-here",
+      "text": "Anafanya kazi hapa",
+      "pronunciation": "ah-nah-FAHN-yah KAH-zee HAH-pah",
+      "context": "Introducing Others — she works here",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/she-works-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--we-speak",
+      "conceptId": "we-speak",
+      "text": "Tunazungumza...",
+      "pronunciation": "too-nah-zoon-GOOM-zah",
+      "context": "Introducing Others — we speak...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/we-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "swahili--they-are-from",
+      "conceptId": "they-are-from",
+      "text": "Wanatoka...",
+      "pronunciation": "wah-nah-TOH-kah",
+      "context": "Introducing Others — they are from...",
+      "roleRequirement": "Native Kiswahili speaker; natural East African conversational delivery",
+      "filename": "assets/audio/swahili/they-are-from.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

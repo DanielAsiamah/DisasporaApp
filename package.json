@@ -70,6 +70,8 @@
     "audio:swahili-production:dry-run": "node scripts/generate-course-production-audio.js --course swahili",
     "audio:swahili-production:generate": "node scripts/generate-course-production-audio.js --course swahili --generate --max-credits 1000",
     "voices:audit": "node scripts/audit-voices.js",
+    "voices:packets:build": "node scripts/generate-voice-actor-packets.cjs",
+    "voices:packets:check": "node scripts/generate-voice-actor-packets.cjs --check",
     "env:check": "node scripts/check-public-env.js",
     "firebase:config:check": "node scripts/check-firebase-deploy-config.js",
     "firebase:rules:deploy": "firebase deploy --only firestore:rules,firestore:indexes",

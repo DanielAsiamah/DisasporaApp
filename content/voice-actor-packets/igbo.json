@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "courseId": "igbo",
+  "courseName": "Igbo",
+  "baseLanguage": "english",
+  "sourceHash": "72601d44e04c8e6a160998d11068400ba6855ea0b37a53e348d27a6fd4642c37",
+  "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+  "lines": [
+    {
+      "lineId": "igbo--igbo_u01_01_hello",
+      "conceptId": "igbo_u01_01_hello",
+      "text": "Ndewo",
+      "pronunciation": "",
+      "context": "Greetings 1 — hello",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_01_hello.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_02_good_morning",
+      "conceptId": "igbo_u01_02_good_morning",
+      "text": "Ụtụtụ ọma",
+      "pronunciation": "",
+      "context": "Greetings 1 — good morning",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_02_good_morning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_03_good_afternoon",
+      "conceptId": "igbo_u01_03_good_afternoon",
+      "text": "Ehihie ọma",
+      "pronunciation": "",
+      "context": "Greetings 1 — good afternoon",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_03_good_afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_04_good_evening",
+      "conceptId": "igbo_u01_04_good_evening",
+      "text": "Mgbede ọma",
+      "pronunciation": "",
+      "context": "Greetings 2 — good evening",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_04_good_evening.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_05_good_night",
+      "conceptId": "igbo_u01_05_good_night",
+      "text": "Kachifo",
+      "pronunciation": "",
+      "context": "Greetings 2 — good night",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_05_good_night.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_06_goodbye",
+      "conceptId": "igbo_u01_06_goodbye",
+      "text": "Ka ọ di",
+      "pronunciation": "",
+      "context": "Greetings 2 — goodbye",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_06_goodbye.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_07_see_you_later",
+      "conceptId": "igbo_u01_07_see_you_later",
+      "text": "Emesia anyi gā ahu",
+      "pronunciation": "",
+      "context": "Greetings 3 — see you later",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_07_see_you_later.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_08_welcome",
+      "conceptId": "igbo_u01_08_welcome",
+      "text": "Nnọọ",
+      "pronunciation": "",
+      "context": "Greetings 3 — welcome",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_08_welcome.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_09_how_are_you",
+      "conceptId": "igbo_u01_09_how_are_you",
+      "text": "Kedụ",
+      "pronunciation": "",
+      "context": "Greetings 3 — how are you",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_09_how_are_you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_10_i_am_fine",
+      "conceptId": "igbo_u01_10_i_am_fine",
+      "text": "adị m mma",
+      "pronunciation": "",
+      "context": "Greetings 4 — I am fine",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_10_i_am_fine.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_11_whats_up",
+      "conceptId": "igbo_u01_11_whats_up",
+      "text": "Gịnị na-eme",
+      "pronunciation": "",
+      "context": "Greetings 4 — what's up",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_11_whats_up.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "igbo--igbo_u01_12_nice_to_meet_you",
+      "conceptId": "igbo_u01_12_nice_to_meet_you",
+      "text": "Ọ dị mma izute gị",
+      "pronunciation": "",
+      "context": "Greetings 4 — nice to meet you",
+      "roleRequirement": "Native Igbo speaker; clear, natural conversational delivery with correct tones",
+      "filename": "assets/audio/igbo/igbo_u01_12_nice_to_meet_you.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

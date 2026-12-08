@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "courseId": "sudanese-arabic",
+  "courseName": "Sudanese Arabic",
+  "baseLanguage": "arabic",
+  "sourceHash": "bc6c3ebc6fdc0e9654fc33243982e5ad75ac311ab357be621f1f1eeaa1326cb5",
+  "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+  "lines": [
+    {
+      "lineId": "sudanese-arabic--yes",
+      "conceptId": "yes",
+      "text": "أيوه",
+      "pronunciation": "aywa",
+      "context": "Getting Started — yes",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/yes.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--no",
+      "conceptId": "no",
+      "text": "لا",
+      "pronunciation": "la",
+      "context": "Getting Started — no",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/no.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--maybe",
+      "conceptId": "maybe",
+      "text": "يمكن",
+      "pronunciation": "yimkin",
+      "context": "Getting Started — maybe",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/maybe.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--okay",
+      "conceptId": "okay",
+      "text": "تمام",
+      "pronunciation": "tamam",
+      "context": "Getting Started — okay",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/okay.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--again",
+      "conceptId": "again",
+      "text": "تاني",
+      "pronunciation": "tani",
+      "context": "Getting Started — again",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/again.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--good-afternoon",
+      "conceptId": "good-afternoon",
+      "text": "مساء الخير",
+      "pronunciation": "masa al-kheir",
+      "context": "Easy Greetings — good afternoon",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/good-afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--nice-to-meet-you",
+      "conceptId": "nice-to-meet-you",
+      "text": "اتشرفت بيك",
+      "pronunciation": "it-sharraft beek",
+      "context": "Easy Greetings — nice to meet you",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/nice-to-meet-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--long-time-no-see",
+      "conceptId": "long-time-no-see",
+      "text": "زمن ما شفناك",
+      "pronunciation": "zaman ma shufnak",
+      "context": "Easy Greetings — long time no see",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/long-time-no-see.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--how-is-your-day",
+      "conceptId": "how-is-your-day",
+      "text": "يومك كيف؟",
+      "pronunciation": "yomak keef?",
+      "context": "Easy Greetings — how is your day",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/how-is-your-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--have-a-good-day",
+      "conceptId": "have-a-good-day",
+      "text": "يومك سعيد",
+      "pronunciation": "yomak saeed",
+      "context": "Easy Greetings — have a good day",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/have-a-good-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--what-is-your-name",
+      "conceptId": "what-is-your-name",
+      "text": "اسمك منو؟",
+      "pronunciation": "ismak minu?",
+      "context": "Introducing Yourself — what is your name",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/what-is-your-name.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--my-name-is",
+      "conceptId": "my-name-is",
+      "text": "اسمي...",
+      "pronunciation": "ismi...",
+      "context": "Introducing Yourself — my name is...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/my-name-is.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--i-am-a-student",
+      "conceptId": "i-am-a-student",
+      "text": "أنا طالب",
+      "pronunciation": "ana talib",
+      "context": "Introducing Yourself — I am a student",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/i-am-a-student.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--i-am-learning",
+      "conceptId": "i-am-learning",
+      "text": "أنا بتعلم...",
+      "pronunciation": "ana batallam...",
+      "context": "Introducing Yourself — I am learning...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/i-am-learning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--i-speak",
+      "conceptId": "i-speak",
+      "text": "أنا بتكلم...",
+      "pronunciation": "ana batakallam...",
+      "context": "Introducing Yourself — I speak...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/i-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--where-are-you-from",
+      "conceptId": "where-are-you-from",
+      "text": "إنت من وين؟",
+      "pronunciation": "inta min wein?",
+      "context": "Your Background — where are you from",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/where-are-you-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--i-am-from",
+      "conceptId": "i-am-from",
+      "text": "أنا من...",
+      "pronunciation": "ana min...",
+      "context": "Your Background — I am from...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/i-am-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--where-do-you-live",
+      "conceptId": "where-do-you-live",
+      "text": "ساكن وين؟",
+      "pronunciation": "sakin wein?",
+      "context": "Your Background — where do you live",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/where-do-you-live.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--i-live-in",
+      "conceptId": "i-live-in",
+      "text": "ساكن في...",
+      "pronunciation": "sakin fi...",
+      "context": "Your Background — I live in...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/i-live-in.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--which-language-do-you-speak",
+      "conceptId": "which-language-do-you-speak",
+      "text": "بتتكلم ياتو لغة؟",
+      "pronunciation": "bititkallam yatu lughah?",
+      "context": "Your Background — which language do you speak",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/which-language-do-you-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--family",
+      "conceptId": "family",
+      "text": "أسرة",
+      "pronunciation": "usra",
+      "context": "Family Members — family",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--parents",
+      "conceptId": "parents",
+      "text": "الأهل",
+      "pronunciation": "al-ahl",
+      "context": "Family Members — parents",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/parents.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--husband",
+      "conceptId": "husband",
+      "text": "زوج",
+      "pronunciation": "zawj",
+      "context": "Family Members — husband",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--wife",
+      "conceptId": "wife",
+      "text": "زوجة",
+      "pronunciation": "zawjah",
+      "context": "Family Members — wife",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--son",
+      "conceptId": "son",
+      "text": "ولد",
+      "pronunciation": "walad",
+      "context": "Family Members — son",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/son.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--daughter",
+      "conceptId": "daughter",
+      "text": "بنت",
+      "pronunciation": "bint",
+      "context": "Family Members — daughter",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/daughter.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--grandfather",
+      "conceptId": "grandfather",
+      "text": "جد",
+      "pronunciation": "jadd",
+      "context": "Family Members — grandfather",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/grandfather.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--please",
+      "conceptId": "please",
+      "text": "لو سمحت",
+      "pronunciation": "law samaht",
+      "context": "Polite Conversation — please",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/please.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--thank-you",
+      "conceptId": "thank-you",
+      "text": "شكراً",
+      "pronunciation": "shukran",
+      "context": "Polite Conversation — thank you",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/thank-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--no-problem",
+      "conceptId": "no-problem",
+      "text": "ما في مشكلة",
+      "pronunciation": "ma fi mushkila",
+      "context": "Polite Conversation — no problem",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/no-problem.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--excuse-me",
+      "conceptId": "excuse-me",
+      "text": "عن إذنك",
+      "pronunciation": "an iznak",
+      "context": "Polite Conversation — excuse me",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/excuse-me.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--sorry",
+      "conceptId": "sorry",
+      "text": "آسف",
+      "pronunciation": "asif",
+      "context": "Polite Conversation — sorry",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/sorry.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--this-is-my-family",
+      "conceptId": "this-is-my-family",
+      "text": "دي أسرتي",
+      "pronunciation": "di usriti",
+      "context": "Introducing Others — this is my family",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/this-is-my-family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--this-is-my-husband",
+      "conceptId": "this-is-my-husband",
+      "text": "دا زوجي",
+      "pronunciation": "da zawji",
+      "context": "Introducing Others — this is my husband",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/this-is-my-husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--this-is-my-wife",
+      "conceptId": "this-is-my-wife",
+      "text": "دي زوجتي",
+      "pronunciation": "di zawjati",
+      "context": "Introducing Others — this is my wife",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/this-is-my-wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--he-lives-here",
+      "conceptId": "he-lives-here",
+      "text": "هو ساكن هنا",
+      "pronunciation": "huwa sakin hina",
+      "context": "Introducing Others — he lives here",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/he-lives-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--she-works-here",
+      "conceptId": "she-works-here",
+      "text": "هي شغالة هنا",
+      "pronunciation": "hiya shaghala hina",
+      "context": "Introducing Others — she works here",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/she-works-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--we-speak",
+      "conceptId": "we-speak",
+      "text": "نحن بنتكلم...",
+      "pronunciation": "nahna binitkallam...",
+      "context": "Introducing Others — we speak...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/we-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "sudanese-arabic--they-are-from",
+      "conceptId": "they-are-from",
+      "text": "هم من...",
+      "pronunciation": "hum min...",
+      "context": "Introducing Others — they are from...",
+      "roleRequirement": "Native Sudanese Arabic speaker; natural Khartoum conversational delivery",
+      "filename": "assets/audio/sudanese-arabic/they-are-from.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

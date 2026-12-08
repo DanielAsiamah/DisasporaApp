@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "courseId": "haitian-creole",
+  "courseName": "Haitian Creole",
+  "baseLanguage": "french",
+  "sourceHash": "48700f02b8435b1184a0e4d4b48c36da10609fd2fe1d687446a06bf73d5c7c3f",
+  "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+  "lines": [
+    {
+      "lineId": "haitian-creole--yes",
+      "conceptId": "yes",
+      "text": "Wi",
+      "pronunciation": "wee",
+      "context": "Getting Started — yes",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/yes.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--no",
+      "conceptId": "no",
+      "text": "Non",
+      "pronunciation": "non",
+      "context": "Getting Started — no",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/no.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--maybe",
+      "conceptId": "maybe",
+      "text": "Petèt",
+      "pronunciation": "peh-tet",
+      "context": "Getting Started — maybe",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/maybe.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--okay",
+      "conceptId": "okay",
+      "text": "Dakò",
+      "pronunciation": "da-ko",
+      "context": "Getting Started — okay",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/okay.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--again",
+      "conceptId": "again",
+      "text": "Ankò",
+      "pronunciation": "an-ko",
+      "context": "Getting Started — again",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/again.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--good-afternoon",
+      "conceptId": "good-afternoon",
+      "text": "Bon apremidi",
+      "pronunciation": "bon ap-re-mi-di",
+      "context": "Easy Greetings — good afternoon",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/good-afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--nice-to-meet-you",
+      "conceptId": "nice-to-meet-you",
+      "text": "Mwen kontan rankontre ou",
+      "pronunciation": "mwen kon-tan ran-kon-tre ou",
+      "context": "Easy Greetings — nice to meet you",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/nice-to-meet-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--long-time-no-see",
+      "conceptId": "long-time-no-see",
+      "text": "Sa fè lontan nou pa wè",
+      "pronunciation": "sa fe lon-tan nou pa we",
+      "context": "Easy Greetings — long time no see",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/long-time-no-see.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--how-is-your-day",
+      "conceptId": "how-is-your-day",
+      "text": "Kijan jounen ou ye?",
+      "pronunciation": "ki-jan jou-nen ou ye",
+      "context": "Easy Greetings — how is your day",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/how-is-your-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--have-a-good-day",
+      "conceptId": "have-a-good-day",
+      "text": "Pase yon bon jounen",
+      "pronunciation": "pa-se yon bon jou-nen",
+      "context": "Easy Greetings — have a good day",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/have-a-good-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--what-is-your-name",
+      "conceptId": "what-is-your-name",
+      "text": "Kijan ou rele?",
+      "pronunciation": "ki-jan ou re-le",
+      "context": "Introducing Yourself — what is your name",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/what-is-your-name.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--my-name-is",
+      "conceptId": "my-name-is",
+      "text": "Mwen rele...",
+      "pronunciation": "mwen re-le",
+      "context": "Introducing Yourself — my name is...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/my-name-is.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--i-am-a-student",
+      "conceptId": "i-am-a-student",
+      "text": "Mwen se yon etidyan",
+      "pronunciation": "mwen se yon e-ti-dyan",
+      "context": "Introducing Yourself — I am a student",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/i-am-a-student.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--i-am-learning",
+      "conceptId": "i-am-learning",
+      "text": "M ap aprann...",
+      "pronunciation": "map ap-rann",
+      "context": "Introducing Yourself — I am learning...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/i-am-learning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--i-speak",
+      "conceptId": "i-speak",
+      "text": "Mwen pale...",
+      "pronunciation": "mwen pa-le",
+      "context": "Introducing Yourself — I speak...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/i-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--where-are-you-from",
+      "conceptId": "where-are-you-from",
+      "text": "Ki kote ou soti?",
+      "pronunciation": "ki ko-te ou so-ti",
+      "context": "Your Background — where are you from",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/where-are-you-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--i-am-from",
+      "conceptId": "i-am-from",
+      "text": "Mwen soti...",
+      "pronunciation": "mwen so-ti",
+      "context": "Your Background — I am from...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/i-am-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--where-do-you-live",
+      "conceptId": "where-do-you-live",
+      "text": "Ki kote ou rete?",
+      "pronunciation": "ki ko-te ou re-te",
+      "context": "Your Background — where do you live",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/where-do-you-live.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--i-live-in",
+      "conceptId": "i-live-in",
+      "text": "Mwen rete...",
+      "pronunciation": "mwen re-te",
+      "context": "Your Background — I live in...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/i-live-in.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--which-language-do-you-speak",
+      "conceptId": "which-language-do-you-speak",
+      "text": "Ki lang ou pale?",
+      "pronunciation": "ki lang ou pa-le",
+      "context": "Your Background — which language do you speak",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/which-language-do-you-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--family",
+      "conceptId": "family",
+      "text": "Fanmi",
+      "pronunciation": "fan-mi",
+      "context": "Family Members — family",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--parents",
+      "conceptId": "parents",
+      "text": "Paran",
+      "pronunciation": "pa-ran",
+      "context": "Family Members — parents",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/parents.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--husband",
+      "conceptId": "husband",
+      "text": "Mari",
+      "pronunciation": "ma-ri",
+      "context": "Family Members — husband",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--wife",
+      "conceptId": "wife",
+      "text": "Madanm",
+      "pronunciation": "ma-danm",
+      "context": "Family Members — wife",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--son",
+      "conceptId": "son",
+      "text": "Pitit gason",
+      "pronunciation": "pi-tit ga-son",
+      "context": "Family Members — son",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/son.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--daughter",
+      "conceptId": "daughter",
+      "text": "Pitit fi",
+      "pronunciation": "pi-tit fi",
+      "context": "Family Members — daughter",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/daughter.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--grandfather",
+      "conceptId": "grandfather",
+      "text": "Granpapa",
+      "pronunciation": "gran-pa-pa",
+      "context": "Family Members — grandfather",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/grandfather.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--please",
+      "conceptId": "please",
+      "text": "Tanpri",
+      "pronunciation": "tan-pri",
+      "context": "Polite Conversation — please",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/please.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--thank-you",
+      "conceptId": "thank-you",
+      "text": "Mèsi",
+      "pronunciation": "me-si",
+      "context": "Polite Conversation — thank you",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/thank-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--no-problem",
+      "conceptId": "no-problem",
+      "text": "Pa gen pwoblèm",
+      "pronunciation": "pa gen pwo-blem",
+      "context": "Polite Conversation — no problem",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/no-problem.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--excuse-me",
+      "conceptId": "excuse-me",
+      "text": "Eskize m",
+      "pronunciation": "es-ki-ze m",
+      "context": "Polite Conversation — excuse me",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/excuse-me.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--sorry",
+      "conceptId": "sorry",
+      "text": "Mwen regrèt",
+      "pronunciation": "mwen re-gret",
+      "context": "Polite Conversation — sorry",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/sorry.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--this-is-my-family",
+      "conceptId": "this-is-my-family",
+      "text": "Sa a se fanmi mwen",
+      "pronunciation": "sa a se fan-mi mwen",
+      "context": "Introducing Others — this is my family",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/this-is-my-family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--this-is-my-husband",
+      "conceptId": "this-is-my-husband",
+      "text": "Sa a se mari mwen",
+      "pronunciation": "sa a se ma-ri mwen",
+      "context": "Introducing Others — this is my husband",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/this-is-my-husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--this-is-my-wife",
+      "conceptId": "this-is-my-wife",
+      "text": "Sa a se madanm mwen",
+      "pronunciation": "sa a se ma-danm mwen",
+      "context": "Introducing Others — this is my wife",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/this-is-my-wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--he-lives-here",
+      "conceptId": "he-lives-here",
+      "text": "Li rete isit la",
+      "pronunciation": "li re-te i-sit la",
+      "context": "Introducing Others — he lives here",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/he-lives-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--she-works-here",
+      "conceptId": "she-works-here",
+      "text": "Li travay isit la",
+      "pronunciation": "li tra-vay i-sit la",
+      "context": "Introducing Others — she works here",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/she-works-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--we-speak",
+      "conceptId": "we-speak",
+      "text": "Nou pale...",
+      "pronunciation": "nou pa-le",
+      "context": "Introducing Others — we speak...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/we-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "haitian-creole--they-are-from",
+      "conceptId": "they-are-from",
+      "text": "Yo soti...",
+      "pronunciation": "yo so-ti",
+      "context": "Introducing Others — they are from...",
+      "roleRequirement": "Native Haitian Creole speaker; warm, natural conversational delivery",
+      "filename": "assets/audio/haitian-creole/they-are-from.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

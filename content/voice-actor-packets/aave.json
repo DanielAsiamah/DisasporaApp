@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "courseId": "aave",
+  "courseName": "AAVE",
+  "baseLanguage": "english",
+  "sourceHash": "1f5b94c6f232f5f33527b65c12d696834bee28e59c400b758a51d20b93b5ca7d",
+  "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+  "lines": [
+    {
+      "lineId": "aave--aave-rules-systematic",
+      "conceptId": "aave-rules-systematic",
+      "text": "AAVE",
+      "pronunciation": "",
+      "context": "AAVE Has Rules — Yes",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-rules-systematic.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-rules-double-negatives",
+      "conceptId": "aave-rules-double-negatives",
+      "text": "Double negatives",
+      "pronunciation": "",
+      "context": "AAVE Has Rules — They have rules",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-rules-double-negatives.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-rules-contrastive-analysis",
+      "conceptId": "aave-rules-contrastive-analysis",
+      "text": "Contrastive analysis",
+      "pronunciation": "",
+      "context": "AAVE Has Rules — The systematic study of two language varieties",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-rules-contrastive-analysis.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-aspect-habitual-be",
+      "conceptId": "aave-aspect-habitual-be",
+      "text": "She BE working",
+      "pronunciation": "",
+      "context": "Habitual and Ongoing Action — habitual state",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-aspect-habitual-be.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-aspect-ongoing",
+      "conceptId": "aave-aspect-ongoing",
+      "text": "She working",
+      "pronunciation": "",
+      "context": "Habitual and Ongoing Action — ongoing (current)",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-aspect-ongoing.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-aspect-definition",
+      "conceptId": "aave-aspect-definition",
+      "text": "Aspect",
+      "pronunciation": "",
+      "context": "Habitual and Ongoing Action — Shows how an action happened",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-aspect-definition.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-sounds-cluster-reduction",
+      "conceptId": "aave-sounds-cluster-reduction",
+      "text": "Consonant cluster reductions",
+      "pronunciation": "",
+      "context": "Sound Patterns — Reducing a combination of consonant sounds to one",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-sounds-cluster-reduction.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-sounds-dental-stopping",
+      "conceptId": "aave-sounds-dental-stopping",
+      "text": "Dental stopping",
+      "pronunciation": "",
+      "context": "Sound Patterns — Dat and Tis",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-sounds-dental-stopping.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-sounds-plural-rule",
+      "conceptId": "aave-sounds-plural-rule",
+      "text": "Standard Plural rule",
+      "pronunciation": "",
+      "context": "Sound Patterns — It follows the same plural rule",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-sounds-plural-rule.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-context-covert-prestige",
+      "conceptId": "aave-context-covert-prestige",
+      "text": "Why do people use AAVE?",
+      "pronunciation": "",
+      "context": "Style, Prestige, and Context — Covert prestige",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-context-covert-prestige.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-context-formal-style",
+      "conceptId": "aave-context-formal-style",
+      "text": "formal style",
+      "pronunciation": "",
+      "context": "Style, Prestige, and Context — There is a socio-cultural norm that AAVE is not used in these formal circumstances",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-context-formal-style.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "aave--aave-context-habitual-be",
+      "conceptId": "aave-context-habitual-be",
+      "text": "invariant BE",
+      "pronunciation": "",
+      "context": "Style, Prestige, and Context — It indicates the habitual aspect",
+      "roleRequirement": "Native AAVE community speaker; natural contemporary delivery without caricature",
+      "filename": "assets/audio/aave/aave-context-habitual-be.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}

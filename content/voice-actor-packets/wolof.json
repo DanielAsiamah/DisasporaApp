@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "courseId": "wolof",
+  "courseName": "Wolof",
+  "baseLanguage": "french",
+  "sourceHash": "3dc1198950a9ee7dac27ab59c79637d1142c4692171b8a6de05ca53c6f1124f7",
+  "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+  "lines": [
+    {
+      "lineId": "wolof--yes",
+      "conceptId": "yes",
+      "text": "Waaw",
+      "pronunciation": "waaw",
+      "context": "Getting Started — yes",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/yes.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--no",
+      "conceptId": "no",
+      "text": "Déedéet",
+      "pronunciation": "dee-deet",
+      "context": "Getting Started — no",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/no.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--maybe",
+      "conceptId": "maybe",
+      "text": "Amaana",
+      "pronunciation": "a-maa-na",
+      "context": "Getting Started — maybe",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/maybe.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--okay",
+      "conceptId": "okay",
+      "text": "Baax na",
+      "pronunciation": "baakh na",
+      "context": "Getting Started — okay",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/okay.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--again",
+      "conceptId": "again",
+      "text": "Beneen yoon",
+      "pronunciation": "be-neen yoon",
+      "context": "Getting Started — again",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/again.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--good-afternoon",
+      "conceptId": "good-afternoon",
+      "text": "Jamm nga yendoo",
+      "pronunciation": "jam nga yen-doo",
+      "context": "Easy Greetings — good afternoon",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/good-afternoon.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--nice-to-meet-you",
+      "conceptId": "nice-to-meet-you",
+      "text": "Bég naa laa xam",
+      "pronunciation": "beg naa laa kham",
+      "context": "Easy Greetings — nice to meet you",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/nice-to-meet-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--long-time-no-see",
+      "conceptId": "long-time-no-see",
+      "text": "Yàgg nañu gisul",
+      "pronunciation": "yaag naa-nyoo gee-sool",
+      "context": "Easy Greetings — long time no see",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/long-time-no-see.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--how-is-your-day",
+      "conceptId": "how-is-your-day",
+      "text": "Naka sa bés bi?",
+      "pronunciation": "na-ka sa bes bi",
+      "context": "Easy Greetings — how is your day",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/how-is-your-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--have-a-good-day",
+      "conceptId": "have-a-good-day",
+      "text": "Yendu ak jamm",
+      "pronunciation": "yen-doo ak jam",
+      "context": "Easy Greetings — have a good day",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/have-a-good-day.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--what-is-your-name",
+      "conceptId": "what-is-your-name",
+      "text": "Noo tudd?",
+      "pronunciation": "noo tud",
+      "context": "Introducing Yourself — what is your name",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/what-is-your-name.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--my-name-is",
+      "conceptId": "my-name-is",
+      "text": "Maa ngi tudd...",
+      "pronunciation": "maa ngi tud",
+      "context": "Introducing Yourself — my name is...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/my-name-is.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--i-am-a-student",
+      "conceptId": "i-am-a-student",
+      "text": "Damaa di jàngkat",
+      "pronunciation": "da-maa di jang-kat",
+      "context": "Introducing Yourself — I am a student",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/i-am-a-student.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--i-am-learning",
+      "conceptId": "i-am-learning",
+      "text": "Maa ngi jàng...",
+      "pronunciation": "maa ngi jang",
+      "context": "Introducing Yourself — I am learning...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/i-am-learning.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--i-speak",
+      "conceptId": "i-speak",
+      "text": "Maa ngi wax...",
+      "pronunciation": "maa ngi wakh",
+      "context": "Introducing Yourself — I speak...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/i-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--where-are-you-from",
+      "conceptId": "where-are-you-from",
+      "text": "Fan nga jógé?",
+      "pronunciation": "fan nga jo-ge",
+      "context": "Your Background — where are you from",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/where-are-you-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--i-am-from",
+      "conceptId": "i-am-from",
+      "text": "Maa ngi jógé...",
+      "pronunciation": "maa ngi jo-ge",
+      "context": "Your Background — I am from...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/i-am-from.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--where-do-you-live",
+      "conceptId": "where-do-you-live",
+      "text": "Fan nga dëkk?",
+      "pronunciation": "fan nga dekk",
+      "context": "Your Background — where do you live",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/where-do-you-live.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--i-live-in",
+      "conceptId": "i-live-in",
+      "text": "Maa ngi dëkk...",
+      "pronunciation": "maa ngi dekk",
+      "context": "Your Background — I live in...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/i-live-in.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--which-language-do-you-speak",
+      "conceptId": "which-language-do-you-speak",
+      "text": "Ban làkk nga wax?",
+      "pronunciation": "ban lakk nga wakh",
+      "context": "Your Background — which language do you speak",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/which-language-do-you-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--family",
+      "conceptId": "family",
+      "text": "Njaboot",
+      "pronunciation": "nja-boot",
+      "context": "Family Members — family",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--parents",
+      "conceptId": "parents",
+      "text": "Waajur yi",
+      "pronunciation": "waa-jur yi",
+      "context": "Family Members — parents",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/parents.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--husband",
+      "conceptId": "husband",
+      "text": "Jekker",
+      "pronunciation": "jek-ker",
+      "context": "Family Members — husband",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--wife",
+      "conceptId": "wife",
+      "text": "Jabar",
+      "pronunciation": "ja-bar",
+      "context": "Family Members — wife",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--son",
+      "conceptId": "son",
+      "text": "Doom ju góor",
+      "pronunciation": "doom ju goor",
+      "context": "Family Members — son",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/son.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--daughter",
+      "conceptId": "daughter",
+      "text": "Doom ju jigéen",
+      "pronunciation": "doom ju ji-geen",
+      "context": "Family Members — daughter",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/daughter.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--grandfather",
+      "conceptId": "grandfather",
+      "text": "Maam ju góor",
+      "pronunciation": "maam ju goor",
+      "context": "Family Members — grandfather",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/grandfather.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--please",
+      "conceptId": "please",
+      "text": "Bu la neexee",
+      "pronunciation": "bu la neekh-ee",
+      "context": "Polite Conversation — please",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/please.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--thank-you",
+      "conceptId": "thank-you",
+      "text": "Jërëjëf",
+      "pronunciation": "je-re-jef",
+      "context": "Polite Conversation — thank you",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/thank-you.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--no-problem",
+      "conceptId": "no-problem",
+      "text": "Amul solo",
+      "pronunciation": "a-mul so-lo",
+      "context": "Polite Conversation — no problem",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/no-problem.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--excuse-me",
+      "conceptId": "excuse-me",
+      "text": "Baal ma",
+      "pronunciation": "baal ma",
+      "context": "Polite Conversation — excuse me",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/excuse-me.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--sorry",
+      "conceptId": "sorry",
+      "text": "Maa ngi lay ñaan baal",
+      "pronunciation": "maa ngi lay nyaan baal",
+      "context": "Polite Conversation — sorry",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/sorry.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--this-is-my-family",
+      "conceptId": "this-is-my-family",
+      "text": "Lii sama njaboot la",
+      "pronunciation": "lee sa-ma nja-boot la",
+      "context": "Introducing Others — this is my family",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/this-is-my-family.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--this-is-my-husband",
+      "conceptId": "this-is-my-husband",
+      "text": "Kii sama jekker la",
+      "pronunciation": "kee sa-ma jek-ker la",
+      "context": "Introducing Others — this is my husband",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/this-is-my-husband.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--this-is-my-wife",
+      "conceptId": "this-is-my-wife",
+      "text": "Kii sama jabar la",
+      "pronunciation": "kee sa-ma ja-bar la",
+      "context": "Introducing Others — this is my wife",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/this-is-my-wife.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--he-lives-here",
+      "conceptId": "he-lives-here",
+      "text": "Kii fii la dekk",
+      "pronunciation": "kee fee la dekk",
+      "context": "Introducing Others — he lives here",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/he-lives-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--she-works-here",
+      "conceptId": "she-works-here",
+      "text": "Kii fii la liggéey",
+      "pronunciation": "kee fee la lig-geey",
+      "context": "Introducing Others — she works here",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/she-works-here.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--we-speak",
+      "conceptId": "we-speak",
+      "text": "Nun danuy wax...",
+      "pronunciation": "noon da-nuy wakh",
+      "context": "Introducing Others — we speak...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/we-speak.mp3",
+      "status": "human-casting-required"
+    },
+    {
+      "lineId": "wolof--they-are-from",
+      "conceptId": "they-are-from",
+      "text": "Ñoom dañu jógé...",
+      "pronunciation": "nyoom da-nyoo jo-ge",
+      "context": "Introducing Others — they are from...",
+      "roleRequirement": "Native Wolof speaker; natural Senegalese conversational delivery",
+      "filename": "assets/audio/wolof/they-are-from.mp3",
+      "status": "human-casting-required"
+    }
+  ]
+}
