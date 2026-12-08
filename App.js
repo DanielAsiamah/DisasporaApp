@@ -32,7 +32,9 @@ const {
   getBaseLanguageForCourse,
   normalizeCourseId,
 } = require('./src/data/courseCatalog.cjs');
-const { resolveDeveloperPreviewCourseId } = require('./src/data/courseAccessPolicy.cjs');
+const { resolveFounderCourseId } = require('./src/data/courseAccessPolicy.cjs');
+const { deriveCourseReadiness } = require('./src/data/courseReadiness.cjs');
+const { getRuntimeCurriculum } = require('./src/data/runtimeCurriculum.cjs');
 const { buildCoursePickerOptions } = require('./src/lessonExperience/coursePickerModel.cjs');
 const {
   resolveAuthenticatedRoute,
@@ -47,15 +49,20 @@ const {
 
 const ONBOARDING_DRAFT_KEY = 'diaspora:onboarding-draft:v1';
 const AVAILABLE_COURSE_ID_SET = new Set(AVAILABLE_COURSE_IDS);
-const previewSettings = {
+const founderSettings = {
   isDevelopment: typeof __DEV__ !== 'undefined' && __DEV__ === true,
-  previewOptIn: process.env.EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW === 'true',
 };
-const previewEnabled = previewSettings.isDevelopment && previewSettings.previewOptIn;
-const coursePickerOptions = buildCoursePickerOptions(COURSE_CATALOG, previewSettings);
-const initialPreviewCourseId = resolveDeveloperPreviewCourseId({
-  ...previewSettings,
-  requestedCourseId: process.env.EXPO_PUBLIC_PREVIEW_COURSE_ID,
+const founderEnabled = founderSettings.isDevelopment;
+const coursePickerOptions = buildCoursePickerOptions(COURSE_CATALOG, founderSettings);
+const requestedFounderCourseId = process.env.EXPO_PUBLIC_COURSE_ID
+  || process.env.EXPO_PUBLIC_PREVIEW_COURSE_ID;
+const initialFounderCourseId = resolveFounderCourseId({
+  ...founderSettings,
+  requestedCourseId: requestedFounderCourseId,
+  readiness: deriveCourseReadiness(
+    getRuntimeCurriculum(requestedFounderCourseId),
+    requestedFounderCourseId
+  ),
 });
 
 function AppContent() {
@@ -73,7 +80,7 @@ function AppContent() {
   const [screen, setScreen] = useState(null);
   const [userLanguage, setUserLanguage] = useState('english');
   const [selectedCourse, setSelectedCourse] = useState('jamaican-patois');
-  const [previewCourseId, setPreviewCourseId] = useState(initialPreviewCourseId);
+  const [founderCourseId, setFounderCourseId] = useState(initialFounderCourseId);
   const [coursePickerOpen, setCoursePickerOpen] = useState(false);
   const [onboardingDraft, setOnboardingDraft] = useState(null);
   const [pendingSignup, setPendingSignup] = useState(null);
@@ -438,24 +445,24 @@ function AppContent() {
       {screen === 'home' ? (
         <HomeScreen
           userLanguage={userLanguage}
-          courseId={previewCourseId || selectedCourse}
-          previewCourseId={previewCourseId}
-          onChooseCourse={previewEnabled ? () => setCoursePickerOpen(true) : undefined}
+          courseId={founderCourseId || selectedCourse}
+          previewCourseId={founderCourseId}
+          onChooseCourse={founderEnabled ? () => setCoursePickerOpen(true) : undefined}
           onBack={() => setScreen('course-select')}
           onSignedOut={() => setScreen('welcome')}
         />
       ) : null}
-      {screen === 'home' && previewEnabled ? (
+      {screen === 'home' && founderEnabled ? (
         <CoursePicker
           visible={coursePickerOpen}
           options={coursePickerOptions}
-          selectedCourseId={previewCourseId || selectedCourse}
+          selectedCourseId={founderCourseId || selectedCourse}
           onClose={() => setCoursePickerOpen(false)}
           onSelect={(courseId) => {
             const choice = coursePickerOptions.find(option => option.id === courseId);
             if (!choice?.selectable) return;
-            setPreviewCourseId(choice.previewCourseId);
-            if (!choice.previewCourseId) setSelectedCourse(choice.id);
+            setFounderCourseId(choice.founderCourseId);
+            if (!choice.founderCourseId) setSelectedCourse(choice.id);
             setCoursePickerOpen(false);
           }}
         />

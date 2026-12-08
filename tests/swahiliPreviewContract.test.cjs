@@ -82,17 +82,17 @@ test('Swahili preview hero matches the workbook projection and is a valid landsc
   assert.ok(width >= 600 && height >= 240 && width > height, `expected landscape hero, found ${width}x${height}`);
 });
 
-test('Swahili phone preview remains opt-in until an exact verified release exists', () => {
+test('Swahili is founder-playable in development while public release still requires verification', () => {
   const source = read('App.js');
   const { getCourseById } = require('../src/data/courseCatalog.cjs');
   const { GENERATED_CURRICULUM } = require('../src/data/generatedCurriculum.cjs');
   const { hasVerifiedCourseRelease } = require('../src/data/verifiedCourseReleases.cjs');
 
   assert.match(source, /EXPO_PUBLIC_PREVIEW_COURSE_ID/);
-  assert.match(source, /EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW/);
-  assert.match(source, /resolveDeveloperPreviewCourseId/);
-  assert.match(source, /courseId=\{previewCourseId\s*\|\|\s*selectedCourse\}/);
-  assert.match(source, /previewCourseId=\{previewCourseId\}/);
+  assert.doesNotMatch(source, /EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW/);
+  assert.match(source, /resolveFounderCourseId/);
+  assert.match(source, /courseId=\{founderCourseId\s*\|\|\s*selectedCourse\}/);
+  assert.match(source, /previewCourseId=\{founderCourseId\}/);
   const swahili = getCourseById('swahili');
   const verified = hasVerifiedCourseRelease(
     'swahili',

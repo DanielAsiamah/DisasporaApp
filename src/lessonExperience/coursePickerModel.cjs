@@ -1,21 +1,27 @@
 'use strict';
 
-const { resolveDeveloperPreviewCourseId } = require('../data/courseAccessPolicy.cjs');
+const { resolveFounderCourseId } = require('../data/courseAccessPolicy.cjs');
+const { deriveCourseReadiness } = require('../data/courseReadiness.cjs');
+const { getRuntimeCurriculum } = require('../data/runtimeCurriculum.cjs');
 
 function buildCoursePickerOptions(courses, settings = {}) {
   return courses.map(course => {
     const publiclyAvailable = course.available === true || course.published === true;
-    const previewCourseId = publiclyAvailable ? null : resolveDeveloperPreviewCourseId({
+    const readiness = deriveCourseReadiness(getRuntimeCurriculum(course.id), course.id);
+    const founderCourseId = publiclyAvailable ? null : resolveFounderCourseId({
       ...settings,
       requestedCourseId: course.id,
+      readiness,
     });
-    const selectable = publiclyAvailable || previewCourseId !== null;
+    const selectable = publiclyAvailable || founderCourseId !== null;
     return {
       id: course.id,
       label: course.label || course.displayName,
       flag: course.flag,
       selectable,
-      previewCourseId,
+      founderCourseId,
+      previewCourseId: founderCourseId,
+      readiness,
       statusLabel: course.published === true ? 'Ready to learn'
         : selectable ? 'Draft lessons' : 'Content in preparation',
     };

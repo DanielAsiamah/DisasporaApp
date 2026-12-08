@@ -5,6 +5,13 @@ const DEVELOPER_PREVIEW_COURSE_IDS = new Set([
   'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave',
 ]);
 
+function resolveFounderCourseId({ requestedCourseId, isDevelopment, readiness } = {}) {
+  if (isDevelopment !== true || readiness?.playable !== true) return null;
+  return typeof requestedCourseId === 'string' && requestedCourseId.trim()
+    ? requestedCourseId
+    : null;
+}
+
 function deriveCourseReleaseState(course, { hasVerifiedRelease = false } = {}) {
   const published = course?.availability === 'published' && hasVerifiedRelease === true;
   const legacyPreview = course?.availability === 'preview'
@@ -37,5 +44,6 @@ function canAccessRuntimeCourse(course, previewCourseId = null) {
 module.exports = {
   canAccessRuntimeCourse,
   deriveCourseReleaseState,
+  resolveFounderCourseId,
   resolveDeveloperPreviewCourseId,
 };

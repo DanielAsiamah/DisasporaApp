@@ -4,6 +4,7 @@ const test = require('node:test');
 const {
   canAccessRuntimeCourse,
   deriveCourseReleaseState,
+  resolveFounderCourseId,
   resolveDeveloperPreviewCourseId,
 } = require('../src/data/courseAccessPolicy.cjs');
 
@@ -50,6 +51,14 @@ test('developer preview requires development mode, explicit opt-in and an allowl
     assert.equal(resolveDeveloperPreviewCourseId({ ...request, requestedCourseId }), null);
     assert.equal(canAccessRuntimeCourse({ id: requestedCourseId }, requestedCourseId), false);
   }
+});
+
+test('founder access requires development mode and real answerable lessons, not a preview flag', () => {
+  const playable = { playable: true };
+  assert.equal(resolveFounderCourseId({ requestedCourseId: 'swahili', isDevelopment: true, readiness: playable }), 'swahili');
+  assert.equal(resolveFounderCourseId({ requestedCourseId: 'swahili', isDevelopment: false, readiness: playable }), null);
+  assert.equal(resolveFounderCourseId({ requestedCourseId: 'swahili', isDevelopment: true, readiness: { playable: false } }), null);
+  assert.equal(resolveFounderCourseId({ requestedCourseId: '', isDevelopment: true, readiness: playable }), null);
 });
 
 test('Igbo preview opens its master-workbook lessons while ordinary access stays unavailable', () => {
