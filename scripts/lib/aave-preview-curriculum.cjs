@@ -25,7 +25,10 @@ function buildAavePreview(manifest, sourceRows) {
   const courseVocabulary = [];
   const lessonSteps = [];
   for (const [topicIndex, topic] of manifest.topics.entries()) {
-    if (!topic.id || !topic.title || !Array.isArray(topic.items) || topic.items.length < 3) {
+    if (!topic.id || !topic.title || !Array.isArray(topic.items) || topic.items.length !== 3) {
+      if (Array.isArray(topic?.items)) {
+        throw new Error(`AAVE topic ${topic?.id || topicIndex} requires exactly three items.`);
+      }
       throw new Error(`Invalid AAVE topic: ${topic?.id || topicIndex}`);
     }
     if (!['meaning', 'example'].includes(topic.buildMode)) {
@@ -75,6 +78,14 @@ function buildAavePreview(manifest, sourceRows) {
         order: itemIndex + 1,
         source: { path: manifest.sourcePath, sha256: manifest.sourceSha256, prompt: sourcePrompt, response: sourceResponse },
       });
+      const curatedDistractors = item.distractors?.map(normalize);
+      if (curatedDistractors && (
+        curatedDistractors.length < 2
+        || curatedDistractors.some(value => !value || value === answer)
+        || new Set(curatedDistractors).size !== curatedDistractors.length
+      )) {
+        throw new Error(`AAVE item has invalid curated distractors: ${item.id}`);
+      }
       lessonSteps.push({
         courseId: 'aave',
         topicId: topic.id,
@@ -83,7 +94,7 @@ function buildAavePreview(manifest, sourceRows) {
         exerciseType: 'translate-to-meaning',
         prompt: normalize(item.prompt),
         answer,
-        distractors: answers.filter(value => value !== answer),
+        distractors: curatedDistractors || answers.filter(value => value !== answer),
         conceptId: item.id,
         conceptRefs: [item.id],
         voiceId: '',

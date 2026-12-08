@@ -59,6 +59,18 @@ test('AAVE source lessons teach rules and aspect contrasts without borrowing gre
   assert.equal(curriculum.courseVocabulary.filter(row => row.courseId === 'aave').length, 12);
   assert.ok(exercises.every(exercise => !exercise.audioPath && !exercise.voiceId));
   assert.ok(exercises.every(exercise => !/hello|good morning|nice to meet/i.test(exercise.prompt || '')));
+  assert.equal(rules[0].choices.includes('They have rules'), false);
+  assert.ok(
+    exercises
+      .filter(exercise => Array.isArray(exercise.wordBank))
+      .flatMap(exercise => exercise.wordBank)
+      .every(token => /[\p{L}\p{N}]/u.test(token)),
+    'word banks must not expose punctuation-only tokens'
+  );
+  assert.equal(
+    styleContext.find(exercise => exercise.answer.includes('socio-cultural norm'))?.answer,
+    'There is a socio-cultural norm that AAVE is not used in these formal circumstances'
+  );
 });
 
 test('the Learn progress message distinguishes available drafts from a complete planned chapter', () => {

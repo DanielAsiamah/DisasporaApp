@@ -7,7 +7,7 @@ const GENERATED_AAVE_PREVIEW = {
     "sourcePath": "content/source-intake/quizlet/raw/aave-notes.csv",
     "sourceSha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
     "manifestPath": "content/aave-preview/aave-grammar.json",
-    "manifestSha256": "76a7c9b343ae89c7e875b3b5f4395b3f2cf0a723581d13a5a967dfa0c52b42dd",
+    "manifestSha256": "1f5b94c6f232f5f33527b65c12d696834bee28e59c400b758a51d20b93b5ca7d",
     "reviewStatus": "needs-community-review"
   },
   "courses": [
@@ -71,7 +71,7 @@ const GENERATED_AAVE_PREVIEW = {
     },
     {
       "id": "aave-sounds-dental-stopping",
-      "meaning": "Dat / Tis",
+      "meaning": "Dat and Tis",
       "topicId": "aave-sound-patterns",
       "topicOrder": 3,
       "order": 2
@@ -92,7 +92,7 @@ const GENERATED_AAVE_PREVIEW = {
     },
     {
       "id": "aave-context-formal-style",
-      "meaning": "AAVE is not used in those formal circumstances",
+      "meaning": "There is a socio-cultural norm that AAVE is not used in these formal circumstances",
       "topicId": "aave-style-context",
       "topicOrder": 4,
       "order": 2
@@ -400,8 +400,8 @@ const GENERATED_AAVE_PREVIEW = {
       "prompt": "Does AAVE have rules?",
       "answer": "Yes",
       "distractors": [
-        "They have rules",
-        "The systematic study of two language varieties"
+        "Covert prestige",
+        "ongoing (current)"
       ],
       "conceptId": "aave-rules-systematic",
       "conceptRefs": [
@@ -638,7 +638,7 @@ const GENERATED_AAVE_PREVIEW = {
       "prompt": "What is consonant cluster reduction?",
       "answer": "Reducing a combination of consonant sounds to one",
       "distractors": [
-        "Dat / Tis",
+        "Dat and Tis",
         "It follows the same plural rule"
       ],
       "conceptId": "aave-sounds-cluster-reduction",
@@ -656,7 +656,7 @@ const GENERATED_AAVE_PREVIEW = {
       "order": 2,
       "exerciseType": "translate-to-meaning",
       "prompt": "Which examples appear in the supplied notes for dental stopping?",
-      "answer": "Dat / Tis",
+      "answer": "Dat and Tis",
       "distractors": [
         "Reducing a combination of consonant sounds to one",
         "It follows the same plural rule"
@@ -679,7 +679,7 @@ const GENERATED_AAVE_PREVIEW = {
       "answer": "It follows the same plural rule",
       "distractors": [
         "Reducing a combination of consonant sounds to one",
-        "Dat / Tis"
+        "Dat and Tis"
       ],
       "conceptId": "aave-sounds-plural-rule",
       "conceptRefs": [
@@ -715,7 +715,7 @@ const GENERATED_AAVE_PREVIEW = {
       "order": 5,
       "exerciseType": "word-tray-meaning",
       "prompt": "Build the supplied meaning of “Dental stopping”.",
-      "answer": "Dat / Tis",
+      "answer": "Dat and Tis",
       "distractors": [
         "Reducing a combination of consonant sounds to one",
         "It follows the same plural rule"
@@ -738,7 +738,7 @@ const GENERATED_AAVE_PREVIEW = {
       "answer": "It follows the same plural rule",
       "distractors": [
         "Reducing a combination of consonant sounds to one",
-        "Dat / Tis"
+        "Dat and Tis"
       ],
       "conceptId": "aave-sounds-plural-rule",
       "conceptRefs": [
@@ -757,7 +757,7 @@ const GENERATED_AAVE_PREVIEW = {
       "prompt": "Why do people use AAVE?",
       "answer": "Covert prestige",
       "distractors": [
-        "AAVE is not used in those formal circumstances",
+        "There is a socio-cultural norm that AAVE is not used in these formal circumstances",
         "It indicates the habitual aspect"
       ],
       "conceptId": "aave-context-covert-prestige",
@@ -775,7 +775,7 @@ const GENERATED_AAVE_PREVIEW = {
       "order": 2,
       "exerciseType": "translate-to-meaning",
       "prompt": "What social norm do the supplied notes describe for formal settings?",
-      "answer": "AAVE is not used in those formal circumstances",
+      "answer": "There is a socio-cultural norm that AAVE is not used in these formal circumstances",
       "distractors": [
         "Covert prestige",
         "It indicates the habitual aspect"
@@ -798,7 +798,7 @@ const GENERATED_AAVE_PREVIEW = {
       "answer": "It indicates the habitual aspect",
       "distractors": [
         "Covert prestige",
-        "AAVE is not used in those formal circumstances"
+        "There is a socio-cultural norm that AAVE is not used in these formal circumstances"
       ],
       "conceptId": "aave-context-habitual-be",
       "conceptRefs": [
@@ -834,7 +834,7 @@ const GENERATED_AAVE_PREVIEW = {
       "order": 5,
       "exerciseType": "word-tray-meaning",
       "prompt": "Build the supplied meaning of “formal style”.",
-      "answer": "AAVE is not used in those formal circumstances",
+      "answer": "There is a socio-cultural norm that AAVE is not used in these formal circumstances",
       "distractors": [
         "Covert prestige",
         "It indicates the habitual aspect"
@@ -857,7 +857,7 @@ const GENERATED_AAVE_PREVIEW = {
       "answer": "It indicates the habitual aspect",
       "distractors": [
         "Covert prestige",
-        "AAVE is not used in those formal circumstances"
+        "There is a socio-cultural norm that AAVE is not used in these formal circumstances"
       ],
       "conceptId": "aave-context-habitual-be",
       "conceptRefs": [

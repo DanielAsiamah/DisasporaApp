@@ -15,6 +15,7 @@
           "term": "AAVE",
           "prompt": "Does AAVE have rules?",
           "answer": "Yes",
+          "distractors": ["Covert prestige", "ongoing (current)"],
           "sourcePrompt": "Does AAVE have rules",
           "sourceResponse": "Yes"
         },
@@ -84,7 +85,7 @@
           "id": "aave-sounds-dental-stopping",
           "term": "Dental stopping",
           "prompt": "Which examples appear in the supplied notes for dental stopping?",
-          "answer": "Dat / Tis",
+          "answer": "Dat and Tis",
           "sourcePrompt": "Dental stopping",
           "sourceResponse": "- Dat/ Tis- Differences in voiced and unvoiced throat sounds- Most languages do not have the \"th\" sound"
         },
@@ -115,7 +116,7 @@
           "id": "aave-context-formal-style",
           "term": "formal style",
           "prompt": "What social norm do the supplied notes describe for formal settings?",
-          "answer": "AAVE is not used in those formal circumstances",
+          "answer": "There is a socio-cultural norm that AAVE is not used in these formal circumstances",
           "sourcePrompt": "Why might some people consider AAVE inappropriate for interviews, high government office, or higher education?",
           "sourceResponse": "There is a socio-cultural norm that AAVE is not used in these circumstances (aka: as a formal style)"
         },
