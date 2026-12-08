@@ -951,7 +951,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
                 </View>}
                 {courseReviewPending ? (
                   <View style={styles.reviewBanner}>
-                    <Text accessibilityLabel="Preview content is still awaiting native-speaker approval." style={styles.reviewBannerTitle}>Preview: Native review pending</Text>
+                    <Text accessibilityLabel="Language review and voice recording are pending before public release." style={styles.reviewBannerTitle}>Language review and voice recording pending</Text>
                 </View>
               ) : null}
               {isStudyCard ? (

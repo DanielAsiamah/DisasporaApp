@@ -701,7 +701,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
                         <View style={styles.reviewBanner}>
                           <Text style={styles.reviewBannerTitle}>{coreLoopView.courseIdentity.reviewLabel}</Text>
                       <Text style={styles.reviewBannerBody}>
-                        This preview content is still awaiting native-speaker approval.
+                        Language review and voice recording are pending before public release.
                       </Text>
                     </View>
                   ) : null}

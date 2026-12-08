@@ -74,13 +74,16 @@ test('legacy product destinations and exercises are absent from visible MVP copy
   }
 });
 
-test('preview courses disclose that native review is still pending in the shell and active lessons', () => {
+test('founder courses disclose concrete language-review and voice-recording readiness', () => {
   assert.match(source, /const courseReviewPending = runtimeCourse\?\.published !== true/);
   assert.match(source, /coreLoopView\.courseIdentity\.reviewLabel/);
-  assert.match(source, /awaiting native-speaker approval/i);
+  assert.match(source, /language review and voice recording are pending/i);
+  assert.doesNotMatch(source, />\s*Preview:/i);
+  assert.doesNotMatch(source, /This preview content/i);
   assert.match(lessonSource, /const courseReviewPending = runtimeCourse\?\.published !== true/);
-  assert.match(lessonSource, /Native review pending/);
-  assert.match(lessonSource, /preview content is still awaiting native-speaker approval/i);
+  assert.match(lessonSource, /Language review and voice recording pending/);
+  assert.doesNotMatch(lessonSource, /Preview: Native review pending/);
+  assert.doesNotMatch(lessonSource, /Preview content is still awaiting/i);
 });
 
 test('the retired brown-path lesson implementation is physically removed', () => {

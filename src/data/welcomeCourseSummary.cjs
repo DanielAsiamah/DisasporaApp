@@ -7,7 +7,7 @@ const LANES = [
 ];
 
 function availableLabel(course) {
-  return course.published ? course.label : `${course.label} (preview)`;
+  return course.label;
 }
 
 function buildWelcomeCourseSummary(courses) {
@@ -21,7 +21,9 @@ function buildWelcomeCourseSummary(courses) {
       ? [
         `Start with ${available.map(availableLabel).join(', ')}.`,
         onboardingCourses.length > available.length ? 'More languages are in preparation.' : '',
-        available.some(course => !course.published) ? 'Preview lessons still await native-speaker review.' : '',
+        available.some(course => !course.published)
+          ? 'Language review and voice recording are pending before public release.'
+          : '',
       ].filter(Boolean).join(' ')
       : 'We are preparing African and Caribbean language courses. Lessons will open as they become ready.',
     lanes: LANES.flatMap(lane => {

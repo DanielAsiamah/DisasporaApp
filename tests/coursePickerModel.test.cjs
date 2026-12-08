@@ -12,10 +12,10 @@ test('the development founder picker offers every source-backed course without a
     'nobiin', 'belizean-kriol',
   ]);
   assert.equal(options.find(option => option.id === 'swahili').founderCourseId, 'swahili');
-  assert.equal(options.find(option => option.id === 'swahili').statusLabel, 'Draft lessons');
-  assert.equal(options.find(option => option.id === 'nobiin').statusLabel, 'Content in preparation');
-  assert.equal(options.find(option => option.id === 'igbo').statusLabel, 'Draft lessons');
-  assert.equal(options.find(option => option.id === 'aave').statusLabel, 'Draft lessons');
+  assert.equal(options.find(option => option.id === 'swahili').statusLabel, '9 lessons available');
+  assert.equal(options.find(option => option.id === 'nobiin').statusLabel, 'Translation pack needed');
+  assert.equal(options.find(option => option.id === 'igbo').statusLabel, '4 lessons available');
+  assert.equal(options.find(option => option.id === 'aave').statusLabel, '4 lessons available');
   assert.equal(options.find(option => option.id === 'jamaican-patois').previewCourseId, null);
 });
 

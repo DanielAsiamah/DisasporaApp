@@ -106,11 +106,12 @@ test('Swahili is founder-playable in development while public release still requ
   assert.equal(swahili.published, expectedPublished);
 });
 
-test('the local emulator preview exposes implemented draft courses for cross-language testing', () => {
+test('the local emulator founder build exposes implemented courses without a preview flag', () => {
   const pkg = JSON.parse(read('package.json'));
 
   assert.match(
     pkg.scripts['web:emulators'],
-    /^EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW=true /,
+    /^EXPO_PUBLIC_USE_FIREBASE_EMULATORS=true /,
   );
+  assert.doesNotMatch(pkg.scripts['web:emulators'], /UNRELEASED_COURSE_PREVIEW/);
 });

@@ -23,7 +23,9 @@ function buildCoursePickerOptions(courses, settings = {}) {
       previewCourseId: founderCourseId,
       readiness,
       statusLabel: course.published === true ? 'Ready to learn'
-        : selectable ? 'Draft lessons' : 'Content in preparation',
+        : readiness.playable
+          ? `${readiness.answerableTopicCount} ${readiness.answerableTopicCount === 1 ? 'lesson' : 'lessons'} available`
+          : 'Translation pack needed',
     };
   });
 }

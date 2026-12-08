@@ -20,8 +20,8 @@ export default function CoursePicker({ visible, options, selectedCourseId, onSel
         </View>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.notice}>
-            <Text style={styles.noticeTitle}>Explore the draft courses</Text>
-            <Text style={styles.noticeBody}>These lessons are awaiting native-speaker review. Pronunciation audio is still in preparation.</Text>
+            <Text style={styles.noticeTitle}>Choose an available course</Text>
+            <Text style={styles.noticeBody}>Language review and voice recording are pending before public release.</Text>
           </View>
           {options.map(option => {
             const selected = option.id === selectedCourseId;
