@@ -146,8 +146,34 @@ function workbookHyperlinkLocations(workbook) {
   return locations;
 }
 
-function validateTranslationWorkbook({ workbookBytes, curriculum, courseId, requireCompleteApproval }) {
+function workbookPackageSafetyErrors(workbookBytes) {
   const errors = [];
+  try {
+    const archive = XLSX.CFB.read(workbookBytes, { type: 'buffer' });
+    for (let index = 0; index < (archive.FullPaths || []).length; index += 1) {
+      const packagePath = clean(archive.FullPaths[index]).toLowerCase();
+      const content = archive.FileIndex?.[index]?.content;
+      if (packagePath.includes('/xl/externallinks/')) {
+        errors.push(`External workbook relationship package entry is not allowed: ${packagePath}.`);
+      }
+      if (packagePath.endsWith('/xl/vbaproject.bin')) {
+        errors.push('Macro/VBA package payloads are not allowed.');
+      }
+      if (content?.length && /\.rels$|\[content_types\]\.xml$/i.test(packagePath)) {
+        const xml = Buffer.from(content).toString('utf8');
+        if (/relationships\/externalLink(?:Path)?["']/i.test(xml)) {
+          errors.push(`External workbook relationship metadata is not allowed: ${packagePath}.`);
+        }
+      }
+    }
+  } catch {
+    // The workbook parser below reports malformed or unsupported packages.
+  }
+  return [...new Set(errors)];
+}
+
+function validateTranslationWorkbook({ workbookBytes, curriculum, courseId, requireCompleteApproval }) {
+  const errors = workbookPackageSafetyErrors(workbookBytes);
   let workbook;
   try {
     workbook = XLSX.read(workbookBytes, { type: 'buffer', cellFormula: true, bookVBA: true });

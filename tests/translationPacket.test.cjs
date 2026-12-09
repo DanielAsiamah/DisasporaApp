@@ -35,6 +35,21 @@ function completedRows(packet) {
   }));
 }
 
+function withExternalWorkbookRelationship(bytes) {
+  const archive = XLSX.CFB.read(bytes, { type: 'buffer' });
+  XLSX.CFB.utils.cfb_add(
+    archive,
+    'xl/externalLinks/externalLink1.xml',
+    Buffer.from('<?xml version="1.0"?><externalLink xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><externalBook xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:id="rId1"/></externalLink>')
+  );
+  XLSX.CFB.utils.cfb_add(
+    archive,
+    'xl/externalLinks/_rels/externalLink1.xml.rels',
+    Buffer.from('<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLinkPath" Target="file:///tmp/untrusted.xlsx" TargetMode="External"/></Relationships>')
+  );
+  return XLSX.CFB.write(archive, { type: 'buffer', fileType: 'zip' });
+}
+
 for (const courseId of ['nobiin', 'belizean-kriol']) {
   test(`${courseId} packet owns exactly 39 blank contributor rows`, () => {
     const packet = buildTranslationPacket(GENERATED_CURRICULUM, courseId);
@@ -180,6 +195,23 @@ test('validation rejects hyperlinks and macro-enabled workbooks', () => {
   });
   assert.equal(macro.valid, false);
   assert.match(macro.errors.join('\n'), /macro|vba/i);
+});
+
+test('validation rejects raw OOXML external workbook relationships before SheetJS discards them', () => {
+  const packet = buildTranslationPacket(GENERATED_CURRICULUM, 'nobiin');
+  const safeBytes = workbookBytes(completedRows(packet), packet.metadata);
+  const externalBytes = withExternalWorkbookRelationship(safeBytes);
+  const parsed = XLSX.read(externalBytes, { type: 'buffer' });
+  assert.deepEqual(parsed.SheetNames, ['Translations', 'Packet']);
+
+  const result = validateTranslationPacket({
+    workbookBytes: externalBytes,
+    curriculum: GENERATED_CURRICULUM,
+    courseId: 'nobiin',
+  });
+  assert.equal(result.valid, false);
+  assert.equal(result.approvedRows.length, 0);
+  assert.match(result.errors.join('\n'), /external workbook relationship/i);
 });
 
 test('translation packets are restricted to untranslated 39-concept course shells', () => {
