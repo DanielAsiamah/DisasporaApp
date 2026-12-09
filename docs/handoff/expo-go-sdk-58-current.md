@@ -24,12 +24,19 @@ Expo Go uses the app's email/password authentication path. Native Google and
 Apple sign-in remain development-build features and are intentionally not
 offered inside Expo Go.
 
+The founder language picker needs no preview environment variable. Jamaican
+Patois, Swahili, Wolof, Haitian Creole, Sudanese Arabic, Igbo, and AAVE are
+playable in this development session. Nobiin and Belizean Kriol remain disabled
+until reviewed native translation packets are imported.
+
 ## Verification
 
-Local dependency, Expo Doctor, type, test, and bundle checks are required after
-the SDK 58 migration. Physical iPhone interaction remains unverified until the
-QR session is opened on the user's phone and the Welcome, Onboarding, Learn,
-Lesson, Completion, reload, and Leaderboard journey is completed there.
+On 2026-12-09 TypeScript passed, Expo Doctor passed all 20 checks, the iOS export
+completed, and the isolated browser regression completed one lesson in all seven
+playable founder courses with saved XP, reload, re-authentication, Progress, and
+leaderboard checks. Physical iPhone interaction remains unverified until the QR
+session is opened on the user's phone and the Welcome, Onboarding, Learn, Lesson,
+Completion, reload, and Leaderboard journey is completed there.
 
 ## Scope
 

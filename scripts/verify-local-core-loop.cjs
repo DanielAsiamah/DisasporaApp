@@ -12,12 +12,15 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const makeMistakes = process.env.DIASPORA_TEST_PERFECT !== 'true';
   const muteEffects = process.env.DIASPORA_TEST_MUTED === 'true';
   const useCoursePicker = process.env.DIASPORA_TEST_COURSE_PICKER === 'true';
-  const previewCourses = ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave'];
-  if (!previewCourses.includes(courseId)) throw new Error('This course does not have an implemented lesson preview.');
-  const { getCourseById } = require('../src/data/courseCatalog.cjs');
+  const founderCourses = ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave'];
+  if (!founderCourses.includes(courseId)) throw new Error('This course does not have source-backed founder lessons.');
+  const { COURSE_CATALOG, getCourseById } = require('../src/data/courseCatalog.cjs');
+  const { buildCoursePickerOptions } = require('../src/lessonExperience/coursePickerModel.cjs');
   const { buildCourseTopicExercises } = require('../src/lessonEngine/patoisLessonSteps.cjs');
   const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
   const { getPromptGuideName } = require('../src/lessonExperience/lessonGuidePresentation.cjs');
+  const pickerOptions = buildCoursePickerOptions(COURSE_CATALOG, { isDevelopment: true });
+  const pickerOption = id => pickerOptions.find(option => option.id === id);
   const courseTopics = id => getRuntimeCurriculum(id).topics.filter(topic => topic.courseId === id).sort((a, b) => a.order - b.order);
   const curriculum = getRuntimeCurriculum(courseId);
   const topics = courseTopics(courseId);
@@ -127,7 +130,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       });
       if (await activeCourse.isVisible().catch(() => false)) return;
       await page.getByRole('button', { name: /^Change language, current course / }).click({ timeout: 60000 });
-      await page.getByRole('button', { name: `${label}, Draft lessons`, exact: true }).click();
+      await page.getByRole('button', { name: `${label}, ${pickerOption(id).statusLabel}`, exact: true }).click();
       await activeCourse.waitFor();
     }
     await page.addInitScript(() => {
@@ -192,12 +195,12 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (useCoursePicker) {
       await page.getByRole('button', { name: /^Change language, current course / }).click();
       for (const id of ['nobiin', 'belizean-kriol']) {
-        const option = page.getByRole('button', { name: `${getCourseById(id).label}, Content in preparation`, exact: true });
+        const option = page.getByRole('button', { name: `${getCourseById(id).label}, Translation pack needed`, exact: true });
         if (await option.isEnabled()) throw new Error(`Incomplete course ${id} must stay disabled.`);
       }
       await page.screenshot({ path: 'outputs/browser-smoke/language-picker.png' });
       await page.getByRole('button', { name: 'Close language picker', exact: true }).click();
-      for (const id of previewCourses) {
+      for (const id of founderCourses) {
         await selectCourse(id);
         const available = courseTopics(id);
         await page.getByText(`0 of ${available.length} topics complete`, { exact: true }).waitFor();
@@ -211,7 +214,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         await page.getByRole('button', { name: 'Leave lesson', exact: true }).click();
       }
       await selectCourse(courseId);
-      console.log('All seven draft courses opened their own lesson; two incomplete courses stayed disabled.');
+      console.log('All seven founder courses opened their own lesson; two translation-needed courses stayed disabled.');
     }
     console.log(JSON.stringify({ stage: 'learn', text: await page.locator('body').innerText() }));
     if (courseId === 'igbo') {
@@ -523,7 +526,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       if (await page.getByText('Available drafts complete', { exact: true }).count()) throw new Error('A fully available planned chapter must use the complete state.');
     }
     if (useCoursePicker) {
-      const untouchedCourseId = previewCourses.find(id => id !== courseId);
+      const untouchedCourseId = founderCourses.find(id => id !== courseId);
       await selectCourse(untouchedCourseId);
       await page.getByText(`0 of ${courseTopics(untouchedCourseId).length} topics complete`, { exact: true }).waitFor();
       await selectCourse(courseId);

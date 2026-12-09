@@ -9,13 +9,7 @@ const {
 } = require('./lib/phone-preview-prewarm.cjs');
 
 const expoExecutable = path.join(process.cwd(), 'node_modules', '.bin', 'expo');
-const child = spawn(expoExecutable, buildExpoStartArgs(process.argv.slice(2)), {
-  env: {
-    ...process.env,
-    EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW: 'true',
-  },
-  stdio: 'inherit',
-});
+const child = spawn(expoExecutable, buildExpoStartArgs(process.argv.slice(2)), { stdio: 'inherit' });
 
 child.on('error', (error) => {
   console.error(`Unable to start Expo: ${error.message}`);

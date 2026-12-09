@@ -2,6 +2,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createBrowserLessonPlayer } = require('../src/audio/browserLessonPlayer.cjs');
 const { createLessonAudioController } = require('../src/audio/lessonAudioController.cjs');
+const fs = require('node:fs');
+const path = require('node:path');
+const packageJson = require('../package.json');
+
+const root = path.join(__dirname, '..');
 
 test('interrupted browser playback reaches the controller error handler', async () => {
   const interruption = new Error('play interrupted by pause');
@@ -29,4 +34,21 @@ test('cleanup before playback creates no media and replacement reuses the player
   player.replace({ uri: '/two.mp3' });
   assert.equal(created, 1);
   assert.equal(media.src, '/two.mp3');
+});
+
+test('the browser founder regression completes all seven sourced courses without a preview opt-in', () => {
+  assert.equal(packageJson.scripts['test:app:browser'], 'node scripts/verify-all-founder-courses.cjs');
+  const orchestrator = fs.readFileSync(path.join(root, 'scripts', 'verify-all-founder-courses.cjs'), 'utf8');
+  const runner = fs.readFileSync(path.join(root, 'scripts', 'verify-local-core-loop.cjs'), 'utf8');
+
+  for (const courseId of [
+    'jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave',
+  ]) {
+    assert.match(orchestrator, new RegExp(`['\"]${courseId}['\"]`));
+  }
+  assert.match(orchestrator, /DIASPORA_TEST_COURSE_PICKER/);
+  assert.match(orchestrator, /DIASPORA_TEST_PERFECT/);
+  assert.match(runner, /Translation pack needed/);
+  assert.doesNotMatch(orchestrator, /ENABLE_UNRELEASED_COURSE_PREVIEW/);
+  assert.doesNotMatch(runner, /ENABLE_UNRELEASED_COURSE_PREVIEW/);
 });

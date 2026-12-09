@@ -67,7 +67,8 @@ not all courses, failure scenarios, native devices, or production authentication
 ## Repeatable Browser Regression
 
 With the emulators and `web:emulators` running, run `npm run test:app:browser`.
-This optional test requires Playwright and a browser installed separately:
+This command tests all seven source-backed founder courses in sequence. It
+requires Playwright and a browser installed separately:
 
 ```sh
 npm install --no-save --package-lock=false playwright@1.48.2
@@ -78,11 +79,12 @@ Alternatively, omit the executable override to use Playwright's installed
 Chromium. `DIASPORA_PLAYWRIGHT_MODULE` can point at an existing Playwright
 installation instead of installing it into this repository.
 
-The test creates a disposable emulator account, completes onboarding, deliberately
-answers incorrectly and mismatches one phrase pair before retrying, completes the
-first topic, checks saved XP and accuracy derived from its current exercises,
-reloads to verify progress, and joins/leaves the leaderboard. It blocks production Auth/Firestore requests
-before opening the app and fails if any are attempted. Screenshots are written
+For each course, the test creates a disposable emulator account, completes
+onboarding and one lesson, checks saved XP and accuracy, verifies another
+language still has zero progress, reloads, joins/leaves the leaderboard, and
+signs out and back in. It opens every selectable language and confirms Nobiin
+and Belizean Kriol remain disabled with `Translation pack needed`. Production
+Auth/Firestore requests are blocked and fail the run. Screenshots are written
 under ignored `outputs/browser-smoke/`. Do not point this test at a live backend.
 
 The wrong-answer regression exposed an unhandled interrupted-playback promise
@@ -92,93 +94,34 @@ and the approved-phrase policy remain unchanged. After a clean Metro restart,
 the full retry, completion, reload, and leaderboard regression passed with no
 page errors or production requests.
 
-## Switching Draft Languages
+## Founder Language Switching
 
-`npm run phone:preview` starts the Expo Go tunnel with the draft language picker
-enabled. After signing in, tap **Change** below the Learn header. Jamaican Patois,
-Swahili, Wolof, Haitian Creole, Sudanese Arabic, and Igbo have workbook-backed
-draft lessons. Igbo uses the master workbook's four Greetings lessons (27
-exercises); its translations remain pending native review. Nobiin, Belizean
-Kriol, and AAVE remain disabled because their lesson steps are not implemented.
-The picker displays each course's status.
+Development and Expo Go founder builds expose every source-backed playable
+course without a preview opt-in: Jamaican Patois, Swahili, Wolof, Haitian
+Creole, Sudanese Arabic, Igbo, and AAVE. After signing in, tap **Change** below
+the Learn header. Nobiin and Belizean Kriol stay disabled until their native
+translation packets are completed and imported. Public builds still require an
+exact verified course release.
 
-The picker requires both development mode and
-`EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW=true`. It does not publish courses or
-change onboarding availability. A selected draft lasts for the current session;
-it does not replace the saved profile's course. Topic progress remains scoped to
-the authenticated user and the selected language. Reloading selects the saved
-course, or `EXPO_PUBLIC_PREVIEW_COURSE_ID` if explicitly provided.
-
-To test the picker with the local Firebase emulators, start a web preview with
-both `EXPO_PUBLIC_USE_FIREBASE_EMULATORS=true` and
-`EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW=true`. Then run:
+The selected course lasts for the current session and does not replace the
+profile's onboarding language. Topic progress, XP, and mistake state remain
+scoped to both learner and course. For a focused single-course browser run use:
 
 ```sh
 DIASPORA_TEST_COURSE_PICKER=true DIASPORA_TEST_COURSE=sudanese-arabic \
-DIASPORA_APP_URL=http://localhost:8091 npm run test:app:browser
+npm run test:app:browser:single
 ```
 
-This opens each of the six draft courses, checks the three unavailable choices,
-completes the requested course's first topic, and verifies separate course
-progress before and after reload. Use the Playwright and Chrome overrides above
-if they are not installed in the repository.
-
-On 2026-10-17, the 390px browser test opened a lesson in all five drafts and
-confirmed the other four choices were disabled. Sudanese Arabic's first topic
-completed with seven exercises, two mistake-review questions, 70 saved XP, and
-82% accuracy. Switching to another language showed zero completed topics;
-switching back restored one completed topic. Reload, sign-out/sign-in, sound
-settings, and leaderboard membership passed with no page errors or production
-Firebase requests. This evidence covers the local browser, not a physical phone.
-
-The full Sudanese Arabic chapter also passed on 2026-10-17: nine topics, 65
-exercises, and 650 saved XP. The browser regression first reproduced an Arabic
-sentence tray flowing left-to-right, then passed after the answer-based RTL
-layout fix. It checks selected chip coordinates, removal/reinsertion, English
-answer ordering, course isolation, reload, sign-in, and leaderboard membership.
-Run with `DIASPORA_TEST_FULL_CHAPTER=true DIASPORA_TEST_PERFECT=true` in addition
-to the picker settings above. This validates interaction and persistence, not
-native-speaker approval of the draft wording.
-
-## Swahili Developer Preview
-
-With the same local emulators running, start a separate preview:
-
-```sh
-EXPO_PUBLIC_USE_FIREBASE_EMULATORS=true \
-EXPO_PUBLIC_PREVIEW_COURSE_ID=swahili \
-EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW=true \
-npx expo start --web --go --port 8087
-```
-
-Run the browser regression with the Playwright/browser overrides above if needed:
-
-```sh
-DIASPORA_TEST_COURSE=swahili DIASPORA_APP_URL=http://localhost:8087 \
-npm run test:app:browser
-```
-
-The runner accepts only loopback HTTP app URLs and derives exercises, XP, accuracy,
-and topic counts from the selected runtime curriculum. Onboarding still selects
-Patois; the explicit development override selects Swahili for the lesson screen.
-This is not proof that Swahili is selectable through normal onboarding or ready
-for publication. Its native-speaker review gate remains unchanged.
-
-On 2026-09-22, Swahili's first-topic regression passed: wrong-answer retry, six
-completed exercises, 60 confirmed XP, 86% accuracy, progress retained after reload,
-and leaderboard join/leave. No page errors or production Auth/Firestore requests
-were recorded. This verifies the local web preview, not Expo Go on a device.
-
-The subsequent friendly-lesson refresh changes the introduction to seven Patois
-exercises and eight Swahili exercises, including workbook-backed phrase practice.
-Current regression totals are 70 XP / 78% accuracy for Patois and 80 XP / 80%
-accuracy for Swahili after one wrong answer and one mismatched pair. The earlier
-six-exercise figures above describe the previous build, not the current course.
-See `lesson-experience-refresh.md` for the content and presentation changes.
+On 2026-12-09 the all-course browser regression completed one lesson in all
+seven playable courses. It verified isolated progress, reload, sign-out/sign-in,
+sound preference, Progress, and leaderboard membership with no page errors or
+production Firebase requests. Nobiin and Belizean Kriol remained disabled.
+This evidence covers the local browser, not physical iPhone interaction or
+native-speaker approval of lesson wording.
 
 ## Full Chapter Regression
 
-Set `DIASPORA_TEST_FULL_CHAPTER=true` when running `npm run test:app:browser` to
+Set `DIASPORA_TEST_FULL_CHAPTER=true` when running `npm run test:app:browser:single` to
 walk every topic, including review and challenge, using the completion screen's
 Start Next Topic button. The default remains the shorter first-topic check.
 The course and local app URL overrides above still apply.

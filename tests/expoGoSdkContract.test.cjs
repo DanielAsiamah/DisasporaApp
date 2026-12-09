@@ -15,6 +15,7 @@ test('physical iPhone Expo Go stays on the supported SDK 58 runtime', () => {
   const previewSource = fs.readFileSync(path.join(root, 'scripts', 'start-phone-preview.js'), 'utf8');
   assert.match(previewSource, /buildExpoStartArgs/);
   assert.match(previewSource, /prewarmExpoIosBundle/);
+  assert.doesNotMatch(previewSource, /EXPO_PUBLIC_ENABLE_UNRELEASED_COURSE_PREVIEW/);
 });
 
 test('SDK 58 app config contains only valid config plugins', () => {
