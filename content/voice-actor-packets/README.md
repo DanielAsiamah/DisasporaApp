@@ -10,3 +10,21 @@ These files are the human-recording briefs for every currently playable founder-
 - A recording remains `human-casting-required` until the language reviewer and production owner approve the actor.
 
 Regenerate with `npm run voices:packets:build`. Verify committed packets with `npm run voices:packets:check`.
+
+## Returning recordings
+
+Return one directory containing `delivery.json` plus `recordings/<concept-id>.mp3` for every line in the packet. The delivery manifest must identify the exact course and packet `sourceHash`, the actor and usage-rights consent timestamp, an attributed native-language approval, an attributed production approval, and one approved line record per recording. Do not include API keys, provider voice IDs, payment data, or secrets.
+
+The producer checks a return without writing anything:
+
+```sh
+npm run voices:recordings:check -- --course swahili --delivery /path/to/actor-return
+```
+
+After a clean check, import the exact approved files and evidence:
+
+```sh
+npm run voices:recordings:import -- --course swahili --delivery /path/to/actor-return
+```
+
+Existing approved recordings are never replaced unless the producer repeats the import with `--force`. Importing recordings does not publish a course or bypass any release gate.
