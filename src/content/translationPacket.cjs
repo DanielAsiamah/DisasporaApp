@@ -135,17 +135,33 @@ function workbookFormulaLocations(workbook) {
   return locations;
 }
 
-function validateTranslationPacket({ workbookBytes, curriculum, courseId }) {
+function workbookHyperlinkLocations(workbook) {
+  const locations = [];
+  for (const sheetName of workbook.SheetNames) {
+    const sheet = workbook.Sheets[sheetName];
+    for (const [address, cell] of Object.entries(sheet || {})) {
+      if (!address.startsWith('!') && cell?.l) locations.push(`${sheetName}!${address}`);
+    }
+  }
+  return locations;
+}
+
+function validateTranslationWorkbook({ workbookBytes, curriculum, courseId, requireCompleteApproval }) {
   const errors = [];
   let workbook;
   try {
-    workbook = XLSX.read(workbookBytes, { type: 'buffer', cellFormula: true });
+    workbook = XLSX.read(workbookBytes, { type: 'buffer', cellFormula: true, bookVBA: true });
   } catch (error) {
     return { valid: false, errors: [`Workbook could not be read: ${error.message}`], approvedRows: [] };
   }
 
   const formulaLocations = workbookFormulaLocations(workbook);
   if (formulaLocations.length) errors.push(`Formula values are not allowed: ${formulaLocations.join(', ')}`);
+  const hyperlinkLocations = workbookHyperlinkLocations(workbook);
+  if (hyperlinkLocations.length) errors.push(`Hyperlinks are not allowed: ${hyperlinkLocations.join(', ')}`);
+  if (workbook.vbaraw?.length) errors.push('Macro/VBA payloads are not allowed.');
+  const externalNames = (workbook.Workbook?.Names || []).filter(name => /\[[^\]]+\]/.test(clean(name?.Ref)));
+  if (externalNames.length) errors.push('External workbook relationships are not allowed.');
   const sheet = workbook.Sheets.Translations;
   const metadataSheet = workbook.Sheets.Packet;
   if (!sheet) errors.push('Translations sheet is required.');
@@ -202,10 +218,20 @@ function validateTranslationPacket({ workbookBytes, curriculum, courseId }) {
     if (!seen.has(conceptId)) errors.push(`Missing concept_id ${conceptId}.`);
   }
 
-  const approvedRows = errors.length
-    ? []
-    : rows.filter(row => clean(row.approval_status).toLowerCase() === 'approved').map(row => ({ ...row }));
+  const approvalCandidates = rows.filter(row => clean(row.approval_status).toLowerCase() === 'approved');
+  if (requireCompleteApproval && approvalCandidates.length !== REQUIRED_ROW_COUNT) {
+    errors.push(`All ${REQUIRED_ROW_COUNT} rows must be approved; found ${approvalCandidates.length}.`);
+  }
+  const approvedRows = errors.length ? [] : approvalCandidates.map(row => ({ ...row }));
   return { valid: errors.length === 0, errors, approvedRows };
+}
+
+function validateTranslationTemplate(options) {
+  return validateTranslationWorkbook({ ...options, requireCompleteApproval: false });
+}
+
+function validateTranslationPacket(options) {
+  return validateTranslationWorkbook({ ...options, requireCompleteApproval: true });
 }
 
 module.exports = {
@@ -213,4 +239,5 @@ module.exports = {
   buildTranslationPacket,
   buildTranslationWorkbook,
   validateTranslationPacket,
+  validateTranslationTemplate,
 };

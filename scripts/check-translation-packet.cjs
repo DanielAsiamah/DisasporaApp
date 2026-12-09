@@ -14,9 +14,8 @@ function valueAfter(flag) {
 
 const courseId = valueAfter('--course');
 const filePath = valueAfter('--file');
-const requireApproved = process.argv.includes('--require-approved');
 if (!courseId || !filePath) {
-  console.error('Usage: node scripts/check-translation-packet.cjs --course <course-id> --file <packet.xlsx> [--require-approved]');
+  console.error('Usage: node scripts/check-translation-packet.cjs --course <course-id> --file <completed-packet.xlsx>');
   process.exit(2);
 }
 
@@ -26,12 +25,8 @@ const result = validateTranslationPacket({
   curriculum: GENERATED_CURRICULUM,
   courseId,
 });
-if (!result.valid || (requireApproved && result.approvedRows.length !== 39)) {
-  const errors = [...result.errors];
-  if (requireApproved && result.approvedRows.length !== 39) {
-    errors.push(`Expected 39 approved rows; found ${result.approvedRows.length}.`);
-  }
-  console.error(errors.join('\n'));
+if (!result.valid) {
+  console.error(result.errors.join('\n'));
   process.exit(1);
 }
 console.log(`${courseId} translation packet is valid (${result.approvedRows.length} approved rows).`);

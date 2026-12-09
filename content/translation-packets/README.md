@@ -14,8 +14,8 @@ These workbooks are the safe handoff for completing the Nobiin and Belizean Krio
 Before delivery, validate a completed workbook:
 
 ```sh
-node scripts/check-translation-packet.cjs --course nobiin --file path/to/nobiin.xlsx --require-approved
-node scripts/check-translation-packet.cjs --course belizean-kriol --file path/to/belizean-kriol.xlsx --require-approved
+node scripts/check-translation-packet.cjs --course nobiin --file path/to/nobiin.xlsx
+node scripts/check-translation-packet.cjs --course belizean-kriol --file path/to/belizean-kriol.xlsx
 ```
 
-The validator fails closed if source text or IDs changed, the source hash is stale, rows are missing or duplicated, formulas are present, review evidence is incomplete, or data belongs to another course. A valid intake file does not automatically publish a course; import and release review are separate controlled steps.
+Delivery validation requires all 39 rows to be approved and fails closed if source text or IDs changed, the source hash is stale, rows are missing or duplicated, formulas, hyperlinks, external workbook relationships, or macros are present, review evidence is incomplete, or data belongs to another course. A valid intake file does not automatically publish a course; import and release review are separate controlled steps.

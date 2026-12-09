@@ -10,7 +10,7 @@ const {
   TRANSLATION_COLUMNS,
   buildTranslationPacket,
   buildTranslationWorkbook,
-  validateTranslationPacket,
+  validateTranslationTemplate,
 } = require('../src/content/translationPacket.cjs');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -28,7 +28,7 @@ function checkPacket(courseId, packet, expectedBytes) {
   const outputPath = path.join(OUTPUT_DIRECTORY, `${courseId}.xlsx`);
   if (!fs.existsSync(outputPath)) throw new Error(`Missing translation packet: ${path.relative(ROOT, outputPath)}`);
   const actualBytes = fs.readFileSync(outputPath);
-  const result = validateTranslationPacket({
+  const result = validateTranslationTemplate({
     workbookBytes: actualBytes,
     curriculum: GENERATED_CURRICULUM,
     courseId,

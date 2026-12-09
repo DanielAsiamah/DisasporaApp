@@ -10,15 +10,17 @@ const {
   buildTranslationPacket,
   buildTranslationWorkbook,
   validateTranslationPacket,
+  validateTranslationTemplate,
 } = require('../src/content/translationPacket.cjs');
 
-function workbookBytes(rows, metadata) {
+function workbookBytes(rows, metadata, { mutateWorkbook, bookType = 'xlsx' } = {}) {
   const workbook = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet(rows, {
     header: TRANSLATION_COLUMNS,
   }), 'Translations');
   XLSX.utils.book_append_sheet(workbook, XLSX.utils.json_to_sheet([metadata]), 'Packet');
-  return XLSX.write(workbook, { type: 'buffer', bookType: 'xlsx', compression: true });
+  mutateWorkbook?.(workbook);
+  return XLSX.write(workbook, { type: 'buffer', bookType, bookVBA: true, compression: true });
 }
 
 function completedRows(packet) {
@@ -56,6 +58,14 @@ for (const courseId of ['nobiin', 'belizean-kriol']) {
     const rows = XLSX.utils.sheet_to_json(workbook.Sheets.Translations, { defval: '' });
     assert.equal(rows.length, 39);
     assert.deepEqual(Object.keys(rows[0]), TRANSLATION_COLUMNS);
+
+    const templateResult = validateTranslationTemplate({
+      workbookBytes: bytes,
+      curriculum: GENERATED_CURRICULUM,
+      courseId,
+    });
+    assert.equal(templateResult.valid, true);
+    assert.equal(templateResult.approvedRows.length, 0);
   });
 }
 
@@ -71,6 +81,30 @@ test('a complete native-reviewed packet validates and returns approved rows', ()
   assert.deepEqual(result.errors, []);
   assert.equal(result.valid, true);
   assert.equal(result.approvedRows.length, 39);
+});
+
+test('delivery validation rejects blank, partial, and changes-requested packets', () => {
+  const packet = buildTranslationPacket(GENERATED_CURRICULUM, 'nobiin');
+  const blank = validateTranslationPacket({
+    workbookBytes: buildTranslationWorkbook(packet),
+    curriculum: GENERATED_CURRICULUM,
+    courseId: 'nobiin',
+  });
+  assert.equal(blank.valid, false);
+  assert.equal(blank.approvedRows.length, 0);
+  assert.match(blank.errors.join('\n'), /all 39 rows must be approved/i);
+
+  const rows = completedRows(packet);
+  rows[0].approval_status = '';
+  rows[1].approval_status = 'changes-requested';
+  const partial = validateTranslationPacket({
+    workbookBytes: workbookBytes(rows, packet.metadata),
+    curriculum: GENERATED_CURRICULUM,
+    courseId: 'nobiin',
+  });
+  assert.equal(partial.valid, false);
+  assert.equal(partial.approvedRows.length, 0);
+  assert.match(partial.errors.join('\n'), /all 39 rows must be approved/i);
 });
 
 test('validation fails closed for duplicate IDs, changed source text, stale hashes, and cross-course rows', () => {
@@ -115,6 +149,37 @@ test('validation rejects unsafe formulas and incomplete approval evidence', () =
   assert.match(result.errors.join('\n'), /contributor_name/i);
   assert.match(result.errors.join('\n'), /reviewer_name/i);
   assert.match(result.errors.join('\n'), /approval_status/i);
+});
+
+test('validation rejects hyperlinks and macro-enabled workbooks', () => {
+  const packet = buildTranslationPacket(GENERATED_CURRICULUM, 'belizean-kriol');
+  const rows = completedRows(packet);
+  const linkedBytes = workbookBytes(rows, packet.metadata, {
+    mutateWorkbook(workbook) {
+      workbook.Sheets.Translations.H2.l = { Target: 'https://example.test/untrusted' };
+    },
+  });
+  const linked = validateTranslationPacket({
+    workbookBytes: linkedBytes,
+    curriculum: GENERATED_CURRICULUM,
+    courseId: 'belizean-kriol',
+  });
+  assert.equal(linked.valid, false);
+  assert.match(linked.errors.join('\n'), /hyperlink/i);
+
+  const macroBytes = workbookBytes(rows, packet.metadata, {
+    bookType: 'xlsm',
+    mutateWorkbook(workbook) {
+      workbook.vbaraw = Buffer.from('untrusted-vba-payload');
+    },
+  });
+  const macro = validateTranslationPacket({
+    workbookBytes: macroBytes,
+    curriculum: GENERATED_CURRICULUM,
+    courseId: 'belizean-kriol',
+  });
+  assert.equal(macro.valid, false);
+  assert.match(macro.errors.join('\n'), /macro|vba/i);
 });
 
 test('translation packets are restricted to untranslated 39-concept course shells', () => {
