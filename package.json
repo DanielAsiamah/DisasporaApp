@@ -75,6 +75,8 @@
     "voices:packets:check": "node scripts/generate-voice-actor-packets.cjs --check",
     "voices:recordings:check": "node scripts/import-human-voice-delivery.cjs",
     "voices:recordings:import": "node scripts/import-human-voice-delivery.cjs --apply",
+    "voices:registry:build": "node scripts/generate-human-audio-registry.cjs",
+    "voices:registry:check": "node scripts/generate-human-audio-registry.cjs --check",
     "translations:packets:build": "node scripts/generate-translation-packets.cjs",
     "translations:packets:check": "node scripts/generate-translation-packets.cjs --check",
     "env:check": "node scripts/check-public-env.js",
