@@ -1,0 +1,129 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const test = require('node:test');
+
+const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
+const {
+  auditCourseLessonQuality,
+  auditTopicExercises,
+} = require('../src/lessonEngine/lessonQualityAudit.cjs');
+
+const choice = (overrides = {}) => ({
+  id: 'choice-1',
+  type: 'translate-choice',
+  conceptId: 'greeting',
+  answer: 'hello',
+  choices: ['hello', 'goodbye'],
+  studyPhrase: 'jambo',
+  studyTranslation: 'hello',
+  ...overrides,
+});
+
+function rulesFor(exercises, topicId = 'topic-1') {
+  return auditTopicExercises({ courseId: 'fixture', topicId, exercises })
+    .map(failure => failure.rule);
+}
+
+test('all seven answerable runtime courses pass the rendered lesson quality rules', () => {
+  const courseIds = [
+    'jamaican-patois',
+    'swahili',
+    'wolof',
+    'haitian-creole',
+    'sudanese-arabic',
+    'igbo',
+    'aave',
+  ];
+
+  for (const courseId of courseIds) {
+    const report = auditCourseLessonQuality({
+      courseId,
+      curriculum: getRuntimeCurriculum(courseId),
+      hasAudio: () => false,
+      hasImage: () => false,
+    });
+
+    assert.ok(report.topicCount > 0, courseId);
+    assert.ok(report.exerciseCount > 0, courseId);
+    assert.deepEqual(report.failures, [], `${courseId}: ${JSON.stringify(report.failures)}`);
+  }
+});
+
+test('empty topics and conventional starters without phrase interactions fail clearly', () => {
+  assert.deepEqual(rulesFor([], 'topic-1'), ['topic-empty']);
+  assert.deepEqual(
+    rulesFor([choice()], 'getting-started'),
+    ['starter-matching-missing', 'starter-phrase-build-missing'],
+  );
+});
+
+test('weak or repeated standalone translation cards are rejected', () => {
+  const exercises = [
+    choice({ id: 'weak', conceptId: 'again', answer: 'again', choices: ['again', 'later'] }),
+    choice({ id: 'same', conceptId: 'same', studyPhrase: 'Okay', studyTranslation: ' okay ' }),
+    choice({ id: 'duplicate-a', conceptId: 'repeat' }),
+    choice({ id: 'duplicate-b', conceptId: 'repeat' }),
+  ];
+
+  assert.deepEqual(rulesFor(exercises), [
+    'standalone-low-value',
+    'standalone-identical',
+    'translation-concept-duplicate',
+  ]);
+});
+
+test('choice, build, matching, and image interaction shapes are validated', () => {
+  const exercises = [
+    choice({ id: 'missing-answer', conceptId: 'missing-answer', answer: 'hello', choices: ['goodbye'] }),
+    choice({ id: 'duplicate-choice', conceptId: 'duplicate-choice', choices: ['hello', 'hello'] }),
+    { id: 'short-build', type: 'sentence-build', answerTokens: ['hello'] },
+    { id: 'short-tray', type: 'word-tray', answerTokens: ['hello'] },
+    {
+      id: 'weak-match',
+      type: 'match-pairs',
+      pairs: [{ conceptId: 'again', localized: 'again', meaning: 'again' }],
+    },
+    {
+      id: 'bad-image',
+      type: 'image-choice',
+      answer: 'coffee',
+      imageChoices: [
+        { conceptId: 'tea' },
+        { conceptId: 'tea' },
+        { conceptId: 'taco' },
+      ],
+    },
+  ];
+
+  assert.deepEqual(rulesFor(exercises), [
+    'choice-answer-missing',
+    'choice-duplicate',
+    'build-too-short',
+    'build-too-short',
+    'match-pairs-too-few',
+    'match-pair-low-value',
+    'match-pair-identical',
+    'image-choice-count',
+    'image-choice-duplicate',
+    'image-answer-missing',
+  ]);
+});
+
+test('course reports count topics, exercises, and interaction types deterministically', () => {
+  const report = auditCourseLessonQuality({
+    courseId: 'aave',
+    curriculum: getRuntimeCurriculum('aave'),
+    hasAudio: () => false,
+    hasImage: () => false,
+  });
+
+  assert.equal(report.topicCount, 4);
+  assert.equal(report.exerciseCount, 24);
+  assert.deepEqual(report.typeCounts, {
+    'match-pairs': 4,
+    'sentence-build': 2,
+    'translate-choice': 12,
+    'word-tray': 6,
+  });
+});
