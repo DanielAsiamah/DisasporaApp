@@ -98,6 +98,19 @@ test('lesson prompts render inside a dedicated learning card with helper copy an
   assert.match(source, /promptHelper:\s*\{/);
 });
 
+test('vocabulary study cards compact their artwork and type on short phones', () => {
+  const source = fs.readFileSync(path.join(root, 'src/components/mvp/PatoisLessonModal.js'), 'utf8');
+
+  assert.match(source, /useWindowDimensions/);
+  assert.match(source, /const compactStudyCard = height <= 600/);
+  assert.match(source, /compact=\{compactStudyCard\}/);
+  assert.match(source, /compact && styles\.studyCardCompact/);
+  assert.match(source, /compact && styles\.studyImageCompact/);
+  assert.match(source, /compact && styles\.studyWordCompact/);
+  assert.match(source, /compact && styles\.studyMeaningCompact/);
+  assert.match(source, /compact && styles\.studyPronunciationCompact/);
+});
+
 test('leaderboard podium uses warm graphic shapes rather than the removed cloud treatment', () => {
   const source = fs.readFileSync(path.join(root, 'src/screens/MvpHomeScreen.js'), 'utf8');
 

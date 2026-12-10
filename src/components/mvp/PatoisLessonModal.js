@@ -11,6 +11,7 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -410,18 +411,18 @@ function AudioControls({ conceptId, controller, hasAudio }) {
   );
 }
 
-function VocabularyCardExercise({ exercise, imageRegistry, controller, hasAudio }) {
+function VocabularyCardExercise({ compact, exercise, imageRegistry, controller, hasAudio }) {
   const presentation = buildVocabularyCardPresentation(exercise);
   return (
-    <View style={styles.studyCard} testID="vocabulary-study-card">
-      <View accessible accessibilityLabel={presentation.accessibilityLabel} style={styles.studyContent}>
+    <View style={[styles.studyCard, compact && styles.studyCardCompact]} testID="vocabulary-study-card">
+      <View accessible accessibilityLabel={presentation.accessibilityLabel} style={[styles.studyContent, compact && styles.studyContentCompact]}>
         <Text style={[styles.speakerName, styles.studyCaptionColor]}>{presentation.eyebrow}</Text>
-        <Image accessible={false} resizeMode="contain" source={imageRegistry[exercise.imageConceptId]} style={styles.studyImage} />
-        <Text style={[styles.studyWord, { writingDirection: getAnswerTextDirection(presentation.localized) }]}>
+        <Image accessible={false} resizeMode="contain" source={imageRegistry[exercise.imageConceptId]} style={[styles.studyImage, compact && styles.studyImageCompact]} />
+        <Text style={[styles.studyWord, compact && styles.studyWordCompact, { writingDirection: getAnswerTextDirection(presentation.localized) }]}>
           {presentation.localized}
         </Text>
-        <Text style={styles.studyMeaning}>{presentation.meaningLabel}</Text>
-        {presentation.pronunciationLabel ? <Text style={[styles.studyPronunciation, styles.studyCaptionColor]}>{presentation.pronunciationLabel}</Text> : null}
+        <Text style={[styles.studyMeaning, compact && styles.studyMeaningCompact]}>{presentation.meaningLabel}</Text>
+        {presentation.pronunciationLabel ? <Text style={[styles.studyPronunciation, compact && styles.studyPronunciationCompact, styles.studyCaptionColor]}>{presentation.pronunciationLabel}</Text> : null}
       </View>
       <AudioControls conceptId={exercise.conceptId} controller={controller} hasAudio={hasAudio} />
     </View>
@@ -489,6 +490,8 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
 }
 
 export default function PatoisLessonModal({ courseId = 'jamaican-patois', heartsPresentation = { accessibilityLabel: '5 of 5 hearts remaining', countLabel: '5', segments: [true, true, true, true, true] }, onAdvance, onAwardCorrectAnswerXp, onClose, onCloseOutOfHearts, onComplete, onMistake, onRefillHearts, onWrongAnswer, previewCourseId = null, showOutOfHearts = false, soundEffectsEnabled = true, timeUntilNextHeartMs = 0, topic, visible }) {
+  const { height } = useWindowDimensions();
+  const compactStudyCard = height <= 600;
   const requestedCourse = getCourseById(courseId);
   const runtimeCourseId = canAccessRuntimeCourse(requestedCourse, previewCourseId)
     ? requestedCourse.id
@@ -955,7 +958,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
                 </View>
               ) : null}
               {isStudyCard ? (
-                <VocabularyCardExercise exercise={exercise} imageRegistry={imageRegistry} controller={audio} hasAudio={hasCourseAudio} />
+                <VocabularyCardExercise compact={compactStudyCard} exercise={exercise} imageRegistry={imageRegistry} controller={audio} hasAudio={hasCourseAudio} />
               ) : <>
               {!isMatch && !isImageChoice && !isMistakePractice && imageRegistry[exerciseVisualConceptId] ? <View style={styles.scene}>
                 <View style={styles.sceneHalo} />
@@ -1076,12 +1079,18 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
 
 const styles = StyleSheet.create({
   studyCard: { alignSelf: 'center', width: '100%', maxWidth: 440, backgroundColor: PALE, borderRadius: 24, padding: 20, marginVertical: 10 },
+  studyCardCompact: { borderRadius: 20, padding: 12, marginVertical: 4 },
   studyContent: { alignItems: 'center', gap: 6 },
+  studyContentCompact: { gap: 3 },
   studyImage: { width: '100%', height: 148 },
+  studyImageCompact: { height: 90 },
   studyWord: { color: NAVY, fontFamily: fonts.bold, fontSize: 30, textAlign: 'center' },
+  studyWordCompact: { fontSize: 24, lineHeight: 28 },
   studyMeaning: { color: NAVY, fontFamily: fonts.editorial, fontSize: 22, textAlign: 'center' },
+  studyMeaningCompact: { fontSize: 18, lineHeight: 22 },
   studyCaptionColor: { color: '#32584C' },
   studyPronunciation: { fontFamily: fonts.medium, fontSize: 14, textAlign: 'center' },
+  studyPronunciationCompact: { fontSize: 11, lineHeight: 14 },
   exitContent: { flexGrow: 1, justifyContent: 'center', padding: 24 },
   exitCard: { alignSelf: 'center', width: '100%', maxWidth: 440, gap: 16 },
   exitEyebrow: { color: SKY, fontFamily: fonts.extraBold, fontSize: 12, letterSpacing: 1, textAlign: 'center' },
