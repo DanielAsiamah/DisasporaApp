@@ -8,14 +8,48 @@ const { COURSE_CATALOG } = require('../src/data/courseCatalog.cjs');
 const { deriveCourseReadiness } = require('../src/data/courseReadiness.cjs');
 const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
 const { auditCourseLessonQuality } = require('../src/lessonEngine/lessonQualityAudit.cjs');
+const { collectHumanAudioEntries } = require('./generate-human-audio-registry.cjs');
 
 const projectRoot = path.join(__dirname, '..');
+
+function collectApprovedAudioConceptIds({ projectRoot: root = projectRoot } = {}) {
+  const approved = new Map();
+  const add = (courseId, conceptId) => {
+    if (!approved.has(courseId)) approved.set(courseId, new Set());
+    approved.get(courseId).add(conceptId);
+  };
+
+  for (const entry of collectHumanAudioEntries({ projectRoot: root })) {
+    add(entry.courseId, entry.conceptId);
+  }
+
+  const manualRegistries = [
+    ['jamaican-patois', 'patoisProductionAudioRegistry.js'],
+    ['swahili', 'swahiliProductionAudioRegistry.js'],
+  ];
+  for (const [expectedCourseId, filename] of manualRegistries) {
+    const registryPath = path.join(root, 'src', 'audio', filename);
+    if (!fs.existsSync(registryPath)) continue;
+    const source = fs.readFileSync(registryPath, 'utf8');
+    const entries = source.matchAll(/['"]([a-z0-9]+(?:-[a-z0-9]+)*)['"]\s*:\s*require\(\s*['"]\.\.\/\.\.\/assets\/audio\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.mp3['"]\s*\)/g);
+    for (const match of entries) {
+      const [, keyConceptId, courseId, pathConceptId] = match;
+      const assetPath = path.join(root, 'assets', 'audio', courseId, `${pathConceptId}.mp3`);
+      if (courseId === expectedCourseId && keyConceptId === pathConceptId && fs.existsSync(assetPath)) {
+        add(courseId, keyConceptId);
+      }
+    }
+  }
+
+  return approved;
+}
 
 function runLessonQualityCheck({ write = line => process.stdout.write(`${line}\n`) } = {}) {
   let playable = 0;
   let passed = 0;
   let blocked = 0;
   let failed = 0;
+  const approvedAudio = collectApprovedAudioConceptIds({ projectRoot });
 
   for (const course of COURSE_CATALOG) {
     const curriculum = getRuntimeCurriculum(course.id);
@@ -30,7 +64,7 @@ function runLessonQualityCheck({ write = line => process.stdout.write(`${line}\n
     const report = auditCourseLessonQuality({
       courseId: course.id,
       curriculum,
-      hasAudio: () => false,
+      hasAudio: conceptId => approvedAudio.get(course.id)?.has(conceptId) === true,
       hasImage: conceptId => fs.existsSync(path.join(
         projectRoot,
         'assets',
@@ -63,4 +97,7 @@ if (require.main === module) {
   process.exitCode = runLessonQualityCheck();
 }
 
-module.exports = { runLessonQualityCheck };
+module.exports = {
+  collectApprovedAudioConceptIds,
+  runLessonQualityCheck,
+};

@@ -16,7 +16,7 @@ const BUILD_TYPES = new Set([
   LESSON_EXERCISE_TYPES.WORD_TRAY,
 ]);
 
-function auditTopicExercises({ courseId, topicId, exercises }) {
+function auditTopicExercises({ courseId, topicId, exercises, localizedConceptIds }) {
   const failures = [];
   const addFailure = (rule, message, exerciseId) => failures.push({
     courseId,
@@ -44,6 +44,13 @@ function auditTopicExercises({ courseId, topicId, exercises }) {
   const translationConceptIds = new Set();
   for (const exercise of topicExercises) {
     const exerciseId = exercise?.id;
+
+    if (localizedConceptIds instanceof Set
+      && exercise?.type !== LESSON_EXERCISE_TYPES.MATCH_PAIRS
+      && exercise?.conceptId
+      && !localizedConceptIds.has(exercise.conceptId)) {
+      addFailure('localized-source-missing', 'Exercise has no verified target-language vocabulary row.', exerciseId);
+    }
 
     if (exercise?.type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE) {
       if (LOW_VALUE_STANDALONE_CONCEPT_IDS.has(exercise.conceptId)) {
@@ -75,6 +82,7 @@ function auditTopicExercises({ courseId, topicId, exercises }) {
 
     if (exercise?.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS) {
       const pairs = Array.isArray(exercise.pairs) ? exercise.pairs : [];
+      const pairConceptIds = pairs.map(pair => pair.conceptId).filter(Boolean);
       if (pairs.length < 2) {
         addFailure('match-pairs-too-few', 'Matching exercise needs at least two valid pairs.', exerciseId);
       }
@@ -86,6 +94,9 @@ function auditTopicExercises({ courseId, topicId, exercises }) {
           && normalizeAnswer(pair.localized) === normalizeAnswer(pair.meaning)) {
           addFailure('match-pair-identical', 'Matching pair has identical target and meaning text.', exerciseId);
         }
+      }
+      if (new Set(pairConceptIds).size !== pairConceptIds.length) {
+        addFailure('match-pair-duplicate', 'Matching exercise repeats a concept ID.', exerciseId);
       }
     }
 
@@ -101,6 +112,9 @@ function auditTopicExercises({ courseId, topicId, exercises }) {
       if (!conceptIds.includes(exercise.answer)) {
         addFailure('image-answer-missing', 'Image question does not include its answer.', exerciseId);
       }
+      if (conceptIds.length !== imageChoices.length) {
+        addFailure('image-choice-concept-missing', 'Every image choice must identify its source concept.', exerciseId);
+      }
     }
   }
 
@@ -113,8 +127,23 @@ function auditCourseLessonQuality({
   hasAudio = () => false,
   hasImage = () => false,
 }) {
-  const topics = (curriculum?.topics || []).filter(topic => topic.courseId === courseId);
+  const declaredTopics = (curriculum?.topics || []).filter(topic => topic.courseId === courseId);
+  const declaredTopicIds = new Set(declaredTopics.map(topic => topic.id));
+  const answerableTopicIds = new Set((curriculum?.lessonSteps || [])
+    .filter(step => (
+      step.courseId === courseId
+      && declaredTopicIds.has(step.topicId)
+      && step.exerciseType !== 'match-pairs'
+      && String(step.prompt || '').trim()
+      && String(step.answer || '').trim()
+      && step.answer !== '__matched__'
+    ))
+    .map(step => step.topicId));
+  const topics = declaredTopics.filter(topic => answerableTopicIds.has(topic.id));
   const vocabulary = (curriculum?.courseVocabulary || []).filter(row => row.courseId === courseId);
+  const localizedConceptIds = new Set(vocabulary
+    .filter(row => String(row.localized || '').trim())
+    .map(row => row.conceptId));
   const typeCounts = {};
   const failures = [];
   let exerciseCount = 0;
@@ -131,7 +160,12 @@ function auditCourseLessonQuality({
     for (const exercise of exercises) {
       typeCounts[exercise.type] = (typeCounts[exercise.type] || 0) + 1;
     }
-    failures.push(...auditTopicExercises({ courseId, topicId: topic.id, exercises }));
+    failures.push(...auditTopicExercises({
+      courseId,
+      topicId: topic.id,
+      exercises,
+      localizedConceptIds,
+    }));
   }
 
   return {

@@ -85,6 +85,14 @@ test('choice, build, matching, and image interaction shapes are validated', () =
       pairs: [{ conceptId: 'again', localized: 'again', meaning: 'again' }],
     },
     {
+      id: 'duplicate-match',
+      type: 'match-pairs',
+      pairs: [
+        { conceptId: 'hello', localized: 'Jambo', meaning: 'hello' },
+        { conceptId: 'hello', localized: 'Habari', meaning: 'greetings' },
+      ],
+    },
+    {
       id: 'bad-image',
       type: 'image-choice',
       answer: 'coffee',
@@ -92,6 +100,17 @@ test('choice, build, matching, and image interaction shapes are validated', () =
         { conceptId: 'tea' },
         { conceptId: 'tea' },
         { conceptId: 'taco' },
+      ],
+    },
+    {
+      id: 'missing-image-id',
+      type: 'image-choice',
+      answer: 'coffee',
+      imageChoices: [
+        { conceptId: 'coffee' },
+        { conceptId: 'tea' },
+        { conceptId: 'taco' },
+        {},
       ],
     },
   ];
@@ -104,10 +123,66 @@ test('choice, build, matching, and image interaction shapes are validated', () =
     'match-pairs-too-few',
     'match-pair-low-value',
     'match-pair-identical',
+    'match-pair-duplicate',
     'image-choice-count',
     'image-choice-duplicate',
     'image-answer-missing',
+    'image-choice-concept-missing',
   ]);
+});
+
+test('course audit rejects rendered exercises whose target-language row is missing', () => {
+  const report = auditCourseLessonQuality({
+    courseId: 'fixture',
+    curriculum: {
+      concepts: [{ id: 'hello', meaning: 'hello' }, { id: 'unrelated', meaning: 'other' }],
+      topics: [{ courseId: 'fixture', id: 'lesson-1' }],
+      courseVocabulary: [{ courseId: 'fixture', conceptId: 'unrelated', localized: 'verified' }],
+      lessonSteps: [{
+        courseId: 'fixture',
+        topicId: 'lesson-1',
+        id: 'missing-row',
+        order: 1,
+        exerciseType: 'translate-to-meaning',
+        conceptId: 'hello',
+        conceptRefs: ['hello'],
+        prompt: 'Translate this.',
+        answer: 'hello',
+        distractors: ['other'],
+      }],
+    },
+  });
+
+  assert.deepEqual(report.failures.map(failure => failure.rule), ['localized-source-missing']);
+});
+
+test('course audit scopes empty-topic failures to topics with answerable source steps', () => {
+  const report = auditCourseLessonQuality({
+    courseId: 'fixture',
+    curriculum: {
+      concepts: [{ id: 'hello', meaning: 'hello' }],
+      topics: [
+        { courseId: 'fixture', id: 'lesson-1' },
+        { courseId: 'fixture', id: 'future-shell' },
+      ],
+      courseVocabulary: [{ courseId: 'fixture', conceptId: 'hello', localized: 'Jambo' }],
+      lessonSteps: [{
+        courseId: 'fixture',
+        topicId: 'lesson-1',
+        id: 'hello-step',
+        order: 1,
+        exerciseType: 'translate-to-meaning',
+        conceptId: 'hello',
+        conceptRefs: ['hello'],
+        prompt: 'Translate this.',
+        answer: 'hello',
+        distractors: ['goodbye'],
+      }],
+    },
+  });
+
+  assert.equal(report.topicCount, 1);
+  assert.deepEqual(report.failures, []);
 });
 
 test('course reports count topics, exercises, and interaction types deterministically', () => {
