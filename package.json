@@ -79,6 +79,7 @@
     "voices:registry:check": "node scripts/generate-human-audio-registry.cjs --check",
     "translations:packets:build": "node scripts/generate-translation-packets.cjs",
     "translations:packets:check": "node scripts/generate-translation-packets.cjs --check",
+    "lessons:quality:check": "node scripts/check-lesson-quality.cjs",
     "env:check": "node scripts/check-public-env.js",
     "firebase:config:check": "node scripts/check-firebase-deploy-config.js",
     "firebase:rules:deploy": "firebase deploy --only firestore:rules,firestore:indexes",
