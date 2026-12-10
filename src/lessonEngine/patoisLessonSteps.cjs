@@ -64,14 +64,13 @@ function buildWordBank(answer, distractors, seed) {
   return stableShuffle([...answerTokens, ...extras], `${seed}-bank`);
 }
 
-function createMatchExercise(step, conceptById, vocabularyById, courseId) {
+function createMatchExercise(step, conceptById, vocabularyById) {
   const pairs = step.conceptRefs.map((conceptId) => ({
     conceptId,
     localized: vocabularyById.get(conceptId)?.localized,
     meaning: conceptById.get(conceptId)?.meaning,
   })).filter(({ conceptId, localized, meaning }) => {
     if (!localized || !meaning) return false;
-    if (courseId !== 'jamaican-patois') return true;
     return !LOW_VALUE_STANDALONE_CONCEPT_IDS.has(conceptId)
       && normalizeAnswer(localized) !== normalizeAnswer(meaning);
   });
@@ -170,7 +169,7 @@ function createVocabularyCardExercise(step, row, concept) {
 function isLowValueStandaloneTranslation(courseId, step, row, concept, isListening) {
   if (isListening || !row || !concept) return false;
   if (normalizeAnswer(row.localized) === normalizeAnswer(concept.meaning)) return true;
-  return courseId === 'jamaican-patois' && LOW_VALUE_STANDALONE_CONCEPT_IDS.has(step.conceptId);
+  return LOW_VALUE_STANDALONE_CONCEPT_IDS.has(step.conceptId);
 }
 
 function createExercise(step, conceptById, vocabularyById, hasAudio, courseDisplayName = 'Jamaican Patois', courseId = 'jamaican-patois') {

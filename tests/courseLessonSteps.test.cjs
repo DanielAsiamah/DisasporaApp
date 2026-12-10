@@ -14,30 +14,64 @@ const swahiliVocabulary = GENERATED_CURRICULUM.courseVocabulary
 const igboVocabulary = GENERATED_CURRICULUM.courseVocabulary
   .filter(({ courseId }) => courseId === 'igbo');
 
-test('Swahili derives the complete silent interaction flow from the verified course vocabulary', () => {
+test('Swahili starts with source-backed phrases instead of weak isolated starter words', () => {
   const exercises = buildCourseTopicExercises('swahili', 'getting-started', {
     vocabulary: swahiliVocabulary,
     hasAudio: () => false,
   });
 
-  assert.equal(exercises.length, 8);
+  assert.equal(exercises.length, 3);
   assert.deepEqual(exercises.map(({ type }) => type), [
-    LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE,
-    LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE,
     LESSON_EXERCISE_TYPES.MATCH_PAIRS,
-    LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE,
-    LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE,
-    LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE,
     LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
     LESSON_EXERCISE_TYPES.WORD_TRAY,
   ]);
-  assert.equal(exercises[0].prompt, 'What does "Ndiyo" mean?');
-  assert.equal(exercises[1].answer, 'Hapana');
-  assert.match(exercises[1].prompt, /Swahili/);
-  assert.ok(exercises[2].pairs.every(({ localized }) => localized.split(/\s+/).length >= 2));
-  assert.equal(exercises[4].answer, 'Sawa');
-  assert.equal(exercises[5].answer, 'again');
+  assert.ok(exercises[0].pairs.every(({ localized }) => localized.split(/\s+/).length >= 2));
+  assert.equal(exercises[1].answer, 'Nimefurahi kukutana nawe');
+  assert.equal(exercises[2].answer, 'long time no see');
   assert.doesNotMatch(JSON.stringify(exercises), /\b(?:Nuh|Mebbe|Awright)\b/);
+});
+
+test('every conventional starter suppresses low-value silent cards and matching pairs', () => {
+  const courseIds = [
+    'jamaican-patois',
+    'swahili',
+    'wolof',
+    'haitian-creole',
+    'sudanese-arabic',
+  ];
+  const lowValueConceptIds = new Set(['yes', 'no', 'maybe', 'okay', 'again']);
+
+  for (const courseId of courseIds) {
+    const exercises = buildCourseTopicExercises(courseId, 'getting-started', {
+      hasAudio: () => false,
+    });
+
+    assert.ok(exercises.length >= 2, `${courseId} should retain phrase practice`);
+    for (const exercise of exercises) {
+      if (exercise.type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE) {
+        assert.equal(lowValueConceptIds.has(exercise.conceptId), false, `${courseId}/${exercise.id}`);
+      }
+      if (exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS) {
+        assert.ok(exercise.pairs.length >= 2, `${courseId}/${exercise.id}`);
+        assert.ok(
+          exercise.pairs.every(pair => !lowValueConceptIds.has(pair.conceptId)),
+          `${courseId}/${exercise.id} contains a weak pair`,
+        );
+      }
+    }
+  }
+});
+
+test('approved audio keeps short starter concepts as listening practice', () => {
+  const exercises = buildCourseTopicExercises('swahili', 'getting-started', {
+    hasAudio: conceptId => conceptId === 'again',
+  });
+
+  assert.ok(exercises.some(exercise => (
+    exercise.type === LESSON_EXERCISE_TYPES.LISTEN_CHOICE
+    && exercise.conceptId === 'again'
+  )));
 });
 
 test('all nine Swahili topics are deterministic and contain exercises', () => {

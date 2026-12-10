@@ -7,22 +7,12 @@ const { buildCourseTopicExercises } = require('../src/lessonEngine/patoisLessonS
 const { buildPhraseWordHintModel } = require('../src/lessonExperience/phraseWordHint.cjs');
 const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
 
-test('lesson exercises expose the verified translation in the direction being studied', () => {
+test('phrase-first lesson exercises expose verified translations in both study directions', () => {
   const exercises = buildCourseTopicExercises('swahili', 'getting-started');
-  const targetToEnglish = exercises.find(({ id }) => id === 'swahili-getting-started-01-yes');
-  const englishToTarget = exercises.find(({ id }) => id === 'swahili-getting-started-02-no');
   const sentenceBuild = exercises.find(({ type }) => type === 'sentence-build');
   const wordTray = exercises.find(({ type }) => type === 'word-tray');
   const matching = exercises.find(({ type }) => type === 'match-pairs');
 
-  assert.deepEqual(
-    [targetToEnglish.studyPhrase, targetToEnglish.studyTranslation],
-    ['Ndiyo', 'yes']
-  );
-  assert.deepEqual(
-    [englishToTarget.studyPhrase, englishToTarget.studyTranslation],
-    ['no', 'Hapana']
-  );
   assert.deepEqual(
     [sentenceBuild.studyPhrase, sentenceBuild.studyTranslation],
     ['nice to meet you', 'Nimefurahi kukutana nawe']
