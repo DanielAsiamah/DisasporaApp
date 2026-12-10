@@ -8,7 +8,7 @@ const { auditMp3Buffer } = require('./audit-mp3.cjs');
 
 const SAFE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const SHA256 = /^[a-f0-9]{64}$/;
-const SECRET_KEY = /(?:api[_-]?key|secret|password|payment|card[_-]?(?:number|token)|provider[_-]?voice[_-]?id|voice[_-]?id)/i;
+const PRIVATE_KEY = /(?:api[_-]?key|secret|password|token|email|phone|address|payment|card|bank|routing|account|tax|identity|date[_-]?of[_-]?birth|provider[_-]?voice[_-]?id|voice[_-]?id)/i;
 
 const clean = value => String(value ?? '').normalize('NFC').trim();
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -54,16 +54,16 @@ function isSafeDestination(filename, courseId, conceptId) {
   return clean(filename).replaceAll('\\', '/') === `assets/audio/${courseId}/${conceptId}.mp3`;
 }
 
-function findSecretKeys(value, prefix = '', found = []) {
+function findPrivateKeys(value, prefix = '', found = []) {
   if (!value || typeof value !== 'object') return found;
   if (Array.isArray(value)) {
-    value.forEach((item, index) => findSecretKeys(item, `${prefix}[${index}]`, found));
+    value.forEach((item, index) => findPrivateKeys(item, `${prefix}[${index}]`, found));
     return found;
   }
   for (const [key, nested] of Object.entries(value)) {
     const location = prefix ? `${prefix}.${key}` : key;
-    if (SECRET_KEY.test(key)) found.push(location);
-    findSecretKeys(nested, location, found);
+    if (PRIVATE_KEY.test(key)) found.push(location);
+    findPrivateKeys(nested, location, found);
   }
   return found;
 }
@@ -136,8 +136,8 @@ function validateHumanVoiceDelivery({
   ) {
     failures.push('Production approval requires approved status, approver, and approval timestamp.');
   }
-  for (const secretKey of findSecretKeys(delivery)) {
-    failures.push(`Delivery contains secret-like metadata field ${secretKey}.`);
+  for (const privateKey of findPrivateKeys(delivery)) {
+    failures.push(`Delivery contains private or secret-like metadata field ${privateKey}.`);
   }
 
   const packetLines = Array.isArray(packet?.lines) ? packet.lines : [];
@@ -193,6 +193,15 @@ function validateHumanVoiceDelivery({
     }
 
     const absolute = path.resolve(root, ...relativeFilename.split('/'));
+    try {
+      if (fs.lstatSync(absolute).isSymbolicLink()) {
+        failures.push(`${relativeFilename} must not be a symlink.`);
+        continue;
+      }
+    } catch (error) {
+      failures.push(`${relativeFilename} could not be inspected: ${error.message}`);
+      continue;
+    }
     let realFile;
     try {
       realFile = realpath(absolute);
@@ -247,9 +256,22 @@ function buildHumanVoiceEvidence({ packet, delivery, clips = [] } = {}) {
     schemaVersion: 1,
     courseId: clean(packet?.courseId),
     sourceHash: clean(packet?.sourceHash).toLowerCase(),
-    actor: Object.freeze({ ...(delivery?.actor || {}) }),
-    nativeReview: Object.freeze({ ...(delivery?.nativeReview || {}) }),
-    productionApproval: Object.freeze({ ...(delivery?.productionApproval || {}) }),
+    actor: Object.freeze({
+      name: clean(delivery?.actor?.name),
+      ...(clean(delivery?.actor?.creditName) ? { creditName: clean(delivery.actor.creditName) } : {}),
+      usageRightsStatus: clean(delivery?.actor?.usageRightsStatus),
+      consentedAt: clean(delivery?.actor?.consentedAt),
+    }),
+    nativeReview: Object.freeze({
+      status: clean(delivery?.nativeReview?.status),
+      reviewedBy: clean(delivery?.nativeReview?.reviewedBy),
+      reviewedAt: clean(delivery?.nativeReview?.reviewedAt),
+    }),
+    productionApproval: Object.freeze({
+      status: clean(delivery?.productionApproval?.status),
+      approvedBy: clean(delivery?.productionApproval?.approvedBy),
+      approvedAt: clean(delivery?.productionApproval?.approvedAt),
+    }),
     clips: Object.freeze(sortedClips),
   });
 }

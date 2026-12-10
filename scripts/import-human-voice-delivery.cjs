@@ -10,6 +10,13 @@ const {
   parseHumanVoiceDeliveryArgs,
   validateHumanVoiceDelivery,
 } = require('./lib/human-voice-delivery.cjs');
+const { buildHumanAudioRegistrySource } = require('./generate-human-audio-registry.cjs');
+const {
+  assertSafeDestination,
+  canonicalRoot,
+  ensureSafeDestinationParent,
+  resolveContainedFile,
+} = require('./lib/safe-local-path.cjs');
 
 const clean = value => String(value ?? '').trim();
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
@@ -33,16 +40,6 @@ function relativeEvidencePath(courseId, sourceHash) {
   );
 }
 
-function assertWithinProject(projectRoot, relativeFilename) {
-  const normalized = clean(relativeFilename).replaceAll('\\', '/');
-  const absolute = path.resolve(projectRoot, ...normalized.split('/'));
-  const root = path.resolve(projectRoot);
-  if (absolute === root || !absolute.startsWith(`${root}${path.sep}`)) {
-    throw new Error(`Refusing to write outside the project: ${normalized || '(blank)'}.`);
-  }
-  return absolute;
-}
-
 function runHumanVoiceDeliveryImport({
   options,
   projectRoot = path.resolve(__dirname, '..'),
@@ -52,10 +49,11 @@ function runHumanVoiceDeliveryImport({
     throw new Error('A parsed --course and --delivery are required.');
   }
   const courseId = clean(options.courseId);
-  const root = path.resolve(projectRoot);
-  const deliveryRoot = path.resolve(options.deliveryRoot);
-  const packetPath = path.join(root, 'content', 'voice-actor-packets', `${courseId}.json`);
-  const deliveryPath = path.join(deliveryRoot, 'delivery.json');
+  const root = canonicalRoot(projectRoot, 'Project', fsImpl);
+  const deliveryRoot = canonicalRoot(options.deliveryRoot, 'Delivery directory', fsImpl);
+  const packetRelative = path.join('content', 'voice-actor-packets', `${courseId}.json`);
+  const packetPath = resolveContainedFile(root, packetRelative, 'Voice actor packet', fsImpl);
+  const deliveryPath = resolveContainedFile(deliveryRoot, 'delivery.json', 'Actor delivery manifest', fsImpl);
   const packet = readJson(packetPath, 'Voice actor packet', fsImpl);
   const delivery = readJson(deliveryPath, 'Actor delivery manifest', fsImpl);
   const validation = validateHumanVoiceDelivery({ packet, delivery, deliveryRoot });
@@ -74,10 +72,11 @@ function runHumanVoiceDeliveryImport({
 
   const targets = evidence.clips.map(clip => ({
     clip,
-    source: path.resolve(deliveryRoot, ...clip.sourceFilename.split('/')),
-    destination: assertWithinProject(root, clip.destinationFilename),
+    destination: assertSafeDestination(root, clip.destinationFilename, clip.destinationFilename, fsImpl),
   }));
-  const evidenceDestination = assertWithinProject(root, evidenceRelative);
+  const evidenceDestination = assertSafeDestination(root, evidenceRelative, 'Human-audio evidence', fsImpl);
+  const registryRelative = path.join('src', 'audio', 'humanProductionAudioRegistry.js');
+  const registryDestination = assertSafeDestination(root, registryRelative, 'Human audio registry', fsImpl);
   const collisions = [...targets.map(item => item.destination), evidenceDestination]
     .filter(filename => fsImpl.existsSync(filename));
   if (collisions.length && !options.force) {
@@ -90,7 +89,13 @@ function runHumanVoiceDeliveryImport({
   const committed = [];
   try {
     for (const [index, item] of targets.entries()) {
-      const bytes = fsImpl.readFileSync(item.source);
+      const source = resolveContainedFile(
+        deliveryRoot,
+        item.clip.sourceFilename,
+        item.clip.sourceFilename,
+        fsImpl
+      );
+      const bytes = fsImpl.readFileSync(source);
       if (sha256(bytes) !== item.clip.fileSha256) {
         throw new Error(`${item.clip.sourceFilename} changed after validation; import stopped.`);
       }
@@ -102,8 +107,13 @@ function runHumanVoiceDeliveryImport({
     fsImpl.writeFileSync(stagedEvidence, `${JSON.stringify(evidence, null, 2)}\n`, { flag: 'wx' });
     staged.push({ stagedPath: stagedEvidence, destination: evidenceDestination });
 
-    for (const [index, item] of staged.entries()) {
-      fsImpl.mkdirSync(path.dirname(item.destination), { recursive: true });
+    const commitStaged = (item, index) => {
+      ensureSafeDestinationParent(
+        root,
+        path.relative(root, item.destination),
+        path.relative(root, item.destination),
+        fsImpl
+      );
       if (fsImpl.existsSync(item.destination)) {
         const backup = path.join(stagingRoot, `.backup-${String(index).padStart(3, '0')}`);
         fsImpl.renameSync(item.destination, backup);
@@ -111,7 +121,13 @@ function runHumanVoiceDeliveryImport({
       }
       fsImpl.renameSync(item.stagedPath, item.destination);
       committed.push(item.destination);
-    }
+    };
+    staged.forEach(commitStaged);
+
+    const registrySource = buildHumanAudioRegistrySource({ projectRoot: root });
+    const stagedRegistry = path.join(stagingRoot, 'humanProductionAudioRegistry.js');
+    fsImpl.writeFileSync(stagedRegistry, registrySource, { flag: 'wx' });
+    commitStaged({ stagedPath: stagedRegistry, destination: registryDestination }, staged.length);
   } catch (error) {
     for (const filename of [...committed].reverse()) {
       if (fsImpl.existsSync(filename)) fsImpl.rmSync(filename, { force: true });

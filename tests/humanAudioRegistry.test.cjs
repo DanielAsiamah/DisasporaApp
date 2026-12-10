@@ -121,6 +121,23 @@ test('unsafe or packet-mismatched destination filenames fail closed', (t) => {
   assert.throws(() => buildHumanAudioRegistrySource({ projectRoot: root }), /destination|safe|packet/i);
 });
 
+test('symlinked actor packets and evidence manifests are rejected', (t) => {
+  const packetRoot = createProject(t);
+  const packetFixture = addApprovedCourse(packetRoot, { courseId: 'swahili' });
+  const packetPath = path.join(packetRoot, 'content', 'voice-actor-packets', 'swahili.json');
+  const packetTarget = path.join(packetRoot, 'packet-target.json');
+  fs.renameSync(packetPath, packetTarget);
+  fs.symlinkSync(packetTarget, packetPath);
+  assert.throws(() => buildHumanAudioRegistrySource({ projectRoot: packetRoot }), /packet.*symlink/i);
+
+  const evidenceRoot = createProject(t);
+  const evidenceFixture = addApprovedCourse(evidenceRoot, { courseId: 'swahili' });
+  const evidenceTarget = path.join(evidenceRoot, 'evidence-target.json');
+  fs.renameSync(evidenceFixture.manifestPath, evidenceTarget);
+  fs.symlinkSync(evidenceTarget, evidenceFixture.manifestPath);
+  assert.throws(() => buildHumanAudioRegistrySource({ projectRoot: evidenceRoot }), /evidence.*symlink/i);
+});
+
 test('missing assets and asset hash drift fail closed', (t) => {
   const missingRoot = createProject(t);
   const missing = addApprovedCourse(missingRoot, { courseId: 'swahili' });

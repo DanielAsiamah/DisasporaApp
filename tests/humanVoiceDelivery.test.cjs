@@ -52,6 +52,7 @@ function delivery(overrides = {}) {
     sourceHash: 'a'.repeat(64),
     actor: {
       name: 'Amina Voice Actor',
+      creditName: 'Amina V.',
       usageRightsStatus: 'granted',
       consentedAt: '2026-12-09T10:00:00.000Z',
     },
@@ -201,7 +202,7 @@ test('recording traversal and symlink escape attempts are rejected', (t) => {
   fs.symlinkSync(outside, path.join(symlinkRoot, 'recordings', 'yes.mp3'));
   assert.match(
     validateHumanVoiceDelivery({ packet: packet(), delivery: delivery(), deliveryRoot: symlinkRoot }).failures.join('\n'),
-    /outside.*delivery/i
+    /must not be a symlink|outside.*delivery/i
   );
 });
 
@@ -231,6 +232,37 @@ test('secret-like delivery metadata is rejected without rejecting normal attribu
     validateHumanVoiceDelivery({ packet: packet(), delivery: unsafe, deliveryRoot: root }).failures.join('\n'),
     /secret-like.*apiKey/i
   );
+});
+
+test('public attribution is retained while contact banking and nested private fields are rejected', (t) => {
+  const safeRoot = makeDeliveryDirectory(t);
+  const safeResult = validateHumanVoiceDelivery({
+    packet: packet(),
+    delivery: delivery(),
+    deliveryRoot: safeRoot,
+  });
+  const evidence = buildHumanVoiceEvidence({ packet: packet(), delivery: delivery(), clips: safeResult.clips });
+  assert.deepEqual(evidence.actor, {
+    name: 'Amina Voice Actor',
+    creditName: 'Amina V.',
+    usageRightsStatus: 'granted',
+    consentedAt: '2026-12-09T10:00:00.000Z',
+  });
+
+  for (const actorPatch of [
+    { email: 'actor@example.com' },
+    { phone: '+44 0000 000000' },
+    { address: 'Private address' },
+    { bankAccount: '12345678' },
+    { payment: { routingNumber: '000000' } },
+  ]) {
+    const unsafe = delivery({ actor: { ...delivery().actor, ...actorPatch } });
+    const root = makeDeliveryDirectory(t, unsafe);
+    assert.match(
+      validateHumanVoiceDelivery({ packet: packet(), delivery: unsafe, deliveryRoot: root }).failures.join('\n'),
+      /private|secret-like|email|phone|address|bank|routing/i
+    );
+  }
 });
 
 test('malformed too-short and too-long MP3 recordings are rejected', (t) => {

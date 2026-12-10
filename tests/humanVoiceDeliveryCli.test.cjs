@@ -37,7 +37,7 @@ function delivery() {
     schemaVersion: 1,
     courseId: 'swahili',
     sourceHash: 'a'.repeat(64),
-    actor: { name: 'Amina Actor', usageRightsStatus: 'granted', consentedAt: '2026-12-09T10:00:00.000Z' },
+    actor: { name: 'Amina Actor', creditName: 'Amina V.', usageRightsStatus: 'granted', consentedAt: '2026-12-09T10:00:00.000Z' },
     nativeReview: { status: 'approved', reviewedBy: 'Baraka Reviewer', reviewedAt: '2026-12-09T11:00:00.000Z' },
     productionApproval: { status: 'approved', approvedBy: 'Daniel Asiamah', approvedAt: '2026-12-09T12:00:00.000Z' },
     lines: [
@@ -138,6 +138,39 @@ test('apply imports exact clips and canonical evidence without leaving temporary
     fs.readdirSync(path.join(fixture.projectRoot, 'assets', 'audio', 'swahili')).sort(),
     ['no.mp3', 'yes.mp3']
   );
+  const registry = fs.readFileSync(
+    path.join(fixture.projectRoot, 'src', 'audio', 'humanProductionAudioRegistry.js'),
+    'utf8'
+  );
+  assert.match(registry, /'yes': require\('\.\.\/\.\.\/assets\/audio\/swahili\/yes\.mp3'\)/);
+  assert.match(registry, /'no': require\('\.\.\/\.\.\/assets\/audio\/swahili\/no\.mp3'\)/);
+});
+
+test('symlinked destination parents are rejected before writes leave the project', (t) => {
+  const fixture = createFixture(t);
+  const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'diaspora-human-outside-'));
+  t.after(() => fs.rmSync(outside, { recursive: true, force: true }));
+  fs.symlinkSync(outside, path.join(fixture.projectRoot, 'assets'));
+
+  assert.throws(() => runHumanVoiceDeliveryImport({
+    options: options(fixture.deliveryRoot, { apply: true }),
+    projectRoot: fixture.projectRoot,
+  }), /symlink|outside.*project|destination/i);
+  assert.deepEqual(fs.readdirSync(outside), []);
+  assert.equal(fs.existsSync(evidencePath(fixture.projectRoot)), false);
+});
+
+test('symlinked delivery manifests are rejected even when their target stays readable', (t) => {
+  const fixture = createFixture(t);
+  const manifestPath = path.join(fixture.deliveryRoot, 'delivery.json');
+  const outsideManifest = path.join(fixture.projectRoot, 'outside-delivery.json');
+  fs.renameSync(manifestPath, outsideManifest);
+  fs.symlinkSync(outsideManifest, manifestPath);
+
+  assert.throws(() => runHumanVoiceDeliveryImport({
+    options: options(fixture.deliveryRoot),
+    projectRoot: fixture.projectRoot,
+  }), /delivery.*symlink|outside.*delivery/i);
 });
 
 test('existing destination assets or evidence refuse import without force', (t) => {
@@ -156,21 +189,68 @@ test('existing destination assets or evidence refuse import without force', (t) 
 
 test('force atomically replaces collisions only after the whole delivery validates', (t) => {
   const fixture = createFixture(t);
-  const destination = path.join(fixture.projectRoot, 'assets', 'audio', 'swahili', 'yes.mp3');
-  fs.mkdirSync(path.dirname(destination), { recursive: true });
-  fs.writeFileSync(destination, Buffer.from('old recording'));
+  const audioDirectory = path.join(fixture.projectRoot, 'assets', 'audio', 'swahili');
+  const destinations = ['yes.mp3', 'no.mp3'].map(filename => path.join(audioDirectory, filename));
+  fs.mkdirSync(audioDirectory, { recursive: true });
+  fs.writeFileSync(destinations[0], Buffer.from('old yes recording'));
+  fs.writeFileSync(destinations[1], Buffer.from('old no recording'));
+  fs.mkdirSync(path.dirname(evidencePath(fixture.projectRoot)), { recursive: true });
+  fs.writeFileSync(evidencePath(fixture.projectRoot), '{"old":true}\n');
+  const registryPath = path.join(fixture.projectRoot, 'src', 'audio', 'humanProductionAudioRegistry.js');
+  fs.mkdirSync(path.dirname(registryPath), { recursive: true });
+  fs.writeFileSync(registryPath, '// old registry\n');
 
   const result = runHumanVoiceDeliveryImport({
     options: options(fixture.deliveryRoot, { apply: true, force: true }),
     projectRoot: fixture.projectRoot,
   });
   assert.equal(result.applied, true);
-  assert.deepEqual(
-    fs.readFileSync(destination),
-    fs.readFileSync(path.join(fixture.deliveryRoot, 'recordings', 'yes.mp3'))
-  );
+  const evidence = JSON.parse(fs.readFileSync(evidencePath(fixture.projectRoot), 'utf8'));
+  for (const clip of evidence.clips) {
+    const imported = fs.readFileSync(path.join(fixture.projectRoot, ...clip.destinationFilename.split('/')));
+    assert.equal(require('node:crypto').createHash('sha256').update(imported).digest('hex'), clip.fileSha256);
+  }
   assert.equal(
-    fs.readdirSync(path.dirname(destination)).some(filename => filename.includes('.tmp-') || filename.includes('.backup-')),
+    fs.readdirSync(audioDirectory).some(filename => filename.includes('.tmp-') || filename.includes('.backup-')),
     false
   );
+  assert.notEqual(fs.readFileSync(registryPath, 'utf8'), '// old registry\n');
+});
+
+test('a mid-commit failure restores every previous asset evidence and registry', (t) => {
+  const fixture = createFixture(t);
+  const audioDirectory = path.join(fixture.projectRoot, 'assets', 'audio', 'swahili');
+  const yesPath = path.join(audioDirectory, 'yes.mp3');
+  const noPath = path.join(audioDirectory, 'no.mp3');
+  const registryPath = path.join(fixture.projectRoot, 'src', 'audio', 'humanProductionAudioRegistry.js');
+  fs.mkdirSync(audioDirectory, { recursive: true });
+  fs.mkdirSync(path.dirname(evidencePath(fixture.projectRoot)), { recursive: true });
+  fs.mkdirSync(path.dirname(registryPath), { recursive: true });
+  fs.writeFileSync(yesPath, Buffer.from('old yes'));
+  fs.writeFileSync(noPath, Buffer.from('old no'));
+  fs.writeFileSync(evidencePath(fixture.projectRoot), '{"old":true}\n');
+  fs.writeFileSync(registryPath, '// old registry\n');
+
+  let failed = false;
+  const failingFs = new Proxy(fs, {
+    get(target, property) {
+      if (property !== 'renameSync') return target[property];
+      return (source, destination) => {
+        if (!failed && String(source).includes('.human-voice-import-') && String(destination).endsWith('/no.mp3')) {
+          failed = true;
+          throw new Error('injected rename failure');
+        }
+        return target.renameSync(source, destination);
+      };
+    },
+  });
+  assert.throws(() => runHumanVoiceDeliveryImport({
+    options: options(fixture.deliveryRoot, { apply: true, force: true }),
+    projectRoot: fixture.projectRoot,
+    fsImpl: failingFs,
+  }), /injected rename failure/);
+  assert.equal(fs.readFileSync(yesPath, 'utf8'), 'old yes');
+  assert.equal(fs.readFileSync(noPath, 'utf8'), 'old no');
+  assert.equal(fs.readFileSync(evidencePath(fixture.projectRoot), 'utf8'), '{"old":true}\n');
+  assert.equal(fs.readFileSync(registryPath, 'utf8'), '// old registry\n');
 });
