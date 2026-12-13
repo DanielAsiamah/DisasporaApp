@@ -446,7 +446,7 @@ test('the local browser journey proves one wrong attempt spends one heart and re
   assert.match(verifierSource, /page\.getByLabel\(heartLabelPattern\(expected\)\)/);
   assert.match(verifierSource, /await page\.getByLabel\(initialHeartLabel,[\s\S]*?\.waitFor\(\)/s);
   assert.match(verifierSource, /await page\.getByRole\(['"]button['"], \{ name: ['"]Check answer['"][\s\S]*?await currentHeartCount\(4\)[\s\S]*?name: ['"]Try again['"][\s\S]*?await currentHeartCount\(4\)/s);
-  assert.match(verifierSource, /async function refillHeartsIfEmpty\(\)[\s\S]*?name: ['"]Refill hearts['"][\s\S]*?await currentHeartCount\(5\)/s);
+  assert.match(verifierSource, /async function refillHeartsIfEmpty\(\)[\s\S]*?name: ['"]Refill to 5 hearts['"][\s\S]*?await currentHeartCount\(5\)/s);
 });
 
 test('loading progress stays visually neutral and small labels use accessible text tokens', () => {

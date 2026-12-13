@@ -95,7 +95,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       await refillNote.scrollIntoViewIfNeeded();
       const bottomBounds = await refillNote.boundingBox();
       if (!bottomBounds || bottomBounds.y + bottomBounds.height > 568) throw new Error('The bottom of the refill card must remain reachable on a short phone.');
-      await page.getByRole('button', { name: 'Refill hearts', exact: true }).click();
+      await page.getByRole('button', { name: 'Refill to 5 hearts', exact: true }).click();
       await currentHeartCount(5);
       await page.setViewportSize({ width: 390, height: 844 });
       console.log('Refill restored five hearts on a 320px phone without leaving the lesson.');
@@ -469,6 +469,14 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
           await phraseButton.click();
           await meaningButton.scrollIntoViewIfNeeded();
           await meaningButton.click();
+          await page.getByRole('button', {
+            name: `Phrase: ${pair.localized}, matched`,
+            exact: true,
+          }).waitFor();
+          await page.getByRole('button', {
+            name: `Meaning: ${pair.meaning}, matched`,
+            exact: true,
+          }).waitFor();
         }
       }
       await page.getByRole('button', { name: 'Check answer', exact: true }).click();
@@ -495,7 +503,18 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         await page.getByText('Correct!', { exact: true }).waitFor();
       }
       if (isRecall) await page.getByText('You already saved XP for this answer.', { exact: true }).waitFor();
-      await page.getByRole('button', { name: 'Continue lesson', exact: true }).click({ timeout: 20000 });
+      const continueButton = page.getByRole('button', { name: 'Continue lesson', exact: true });
+      await continueButton.waitFor({ state: 'visible' });
+      await page.waitForFunction(() => {
+        const button = [...document.querySelectorAll('button')]
+          .find(candidate => candidate.getAttribute('aria-label') === 'Continue lesson');
+        return button && !button.disabled && button.getAttribute('aria-disabled') !== 'true';
+      });
+      // The feedback tray enters with a transform animation. Invoke the visible
+      // control's native click without relying on moving screen coordinates, then
+      // prove the app actually advanced before interacting with the next exercise.
+      await continueButton.evaluate(button => button.click());
+      await continueButton.waitFor({ state: 'hidden' });
     }
     await page.getByText(/^(Topic|Review|Challenge) complete!$/).waitFor();
     await checkGuideImage('lesson-complete-guide');

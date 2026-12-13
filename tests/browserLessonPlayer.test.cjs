@@ -52,3 +52,15 @@ test('the browser founder regression completes all seven sourced courses without
   assert.doesNotMatch(orchestrator, /ENABLE_UNRELEASED_COURSE_PREVIEW/);
   assert.doesNotMatch(runner, /ENABLE_UNRELEASED_COURSE_PREVIEW/);
 });
+
+test('matching regression waits for both cards to settle into their accessible matched state', () => {
+  const runner = fs.readFileSync(path.join(root, 'scripts', 'verify-local-core-loop.cjs'), 'utf8');
+
+  assert.match(runner, /Phrase: \$\{pair\.localized\}, matched/);
+  assert.match(runner, /Meaning: \$\{pair\.meaning\}, matched/);
+  assert.match(runner, /continueButton\.waitFor\(\{ state: 'visible' \}\)/);
+  assert.match(runner, /button\.getAttribute\('aria-disabled'\) !== 'true'/);
+  assert.match(runner, /continueButton\.evaluate\(button => button\.click\(\)\)/);
+  assert.match(runner, /continueButton\.waitFor\(\{ state: 'hidden' \}\)/);
+  assert.match(runner, /name: 'Refill to 5 hearts'/);
+});
