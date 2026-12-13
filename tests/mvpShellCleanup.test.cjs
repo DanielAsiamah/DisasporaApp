@@ -74,14 +74,14 @@ test('legacy product destinations and exercises are absent from visible MVP copy
   }
 });
 
-test('founder courses disclose concrete language-review and voice-recording readiness', () => {
-  assert.match(source, /const courseReviewPending = runtimeCourse\?\.published !== true/);
-  assert.match(source, /coreLoopView\.courseIdentity\.reviewLabel/);
-  assert.match(source, /language review and voice recording are pending/i);
+test('playable founder courses do not expose preview or production-readiness banners', () => {
+  assert.doesNotMatch(source, /courseReviewPending/);
+  assert.doesNotMatch(source, /coreLoopView\.courseIdentity\.reviewLabel/);
+  assert.doesNotMatch(source, /language review and voice recording are pending/i);
   assert.doesNotMatch(source, />\s*Preview:/i);
   assert.doesNotMatch(source, /This preview content/i);
-  assert.match(lessonSource, /const courseReviewPending = runtimeCourse\?\.published !== true/);
-  assert.match(lessonSource, /Language review and voice recording pending/);
+  assert.doesNotMatch(lessonSource, /courseReviewPending/);
+  assert.doesNotMatch(lessonSource, /Language review and voice recording pending/);
   assert.doesNotMatch(lessonSource, /Preview: Native review pending/);
   assert.doesNotMatch(lessonSource, /Preview content is still awaiting/i);
 });

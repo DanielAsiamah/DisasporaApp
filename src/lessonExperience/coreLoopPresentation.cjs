@@ -62,7 +62,7 @@ function buildCoreLoopViewModel({
       title: course.displayName || course.label || 'Diaspora',
       flag: course.flag || '',
       category: course.category || 'Language course',
-      reviewLabel: course.published === true ? '' : 'Native review pending',
+      reviewLabel: '',
     },
     progress: {
       completed: completedCount,

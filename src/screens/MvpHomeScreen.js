@@ -342,7 +342,6 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   const [activeTopic, setActiveTopic] = useState(null);
   const [mistakeQueue, setMistakeQueue] = useState(null);
   const runtimeCourse = getCourseById(storageCourseId);
-  const courseReviewPending = runtimeCourse?.published !== true;
   const courseConfig = getCoursePresentation(storageCourseId) || {};
   const curriculum = getRuntimeCurriculum(storageCourseId);
   const courseImageRegistry = useMemo(() => getCourseImageRegistry(storageCourseId), [storageCourseId]);
@@ -697,14 +696,6 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
                         </View>
                       </Pressable>
                       {!progressReady ? <Text accessibilityLiveRegion="polite" style={styles.progressLoading}>Loading your saved progress…</Text> : null}
-                      {courseReviewPending ? (
-                        <View style={styles.reviewBanner}>
-                          <Text style={styles.reviewBannerTitle}>{coreLoopView.courseIdentity.reviewLabel}</Text>
-                      <Text style={styles.reviewBannerBody}>
-                        Language review and voice recording are pending before public release.
-                      </Text>
-                    </View>
-                  ) : null}
                 </View>
                 <View style={styles.topicGrid}>
               {topicStates.map((topic) => (

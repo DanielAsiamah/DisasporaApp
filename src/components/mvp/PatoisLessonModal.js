@@ -496,8 +496,6 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
   const runtimeCourseId = canAccessRuntimeCourse(requestedCourse, previewCourseId)
     ? requestedCourse.id
     : null;
-  const runtimeCourse = getCourseById(runtimeCourseId || 'jamaican-patois');
-  const courseReviewPending = runtimeCourse?.published !== true;
   const phraseRegistry = getCourseProductionAudioRegistry(runtimeCourseId);
   const audio = useControlledLessonAudio({ phraseRegistry, soundEffectsEnabled });
   const reducedMotion = useReducedMotion();
@@ -952,11 +950,6 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
                     <Text style={styles.lessonSummaryValue}>{currentExerciseLabel}</Text>
                   </View>
                 </View>}
-                {courseReviewPending ? (
-                  <View style={styles.reviewBanner}>
-                    <Text accessibilityLabel="Language review and voice recording are pending before public release." style={styles.reviewBannerTitle}>Language review and voice recording pending</Text>
-                </View>
-              ) : null}
               {isStudyCard ? (
                 <VocabularyCardExercise compact={compactStudyCard} exercise={exercise} imageRegistry={imageRegistry} controller={audio} hasAudio={hasCourseAudio} />
               ) : <>

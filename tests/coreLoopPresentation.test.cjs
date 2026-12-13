@@ -28,7 +28,7 @@ test('core loop highlights the next unfinished lesson as a large active card', (
     title: 'Swahili',
     flag: '🇰🇪',
     category: 'East African Bantu',
-    reviewLabel: 'Native review pending',
+    reviewLabel: '',
   });
   assert.equal(view.progress.completed, 1);
   assert.equal(view.progress.total, 4);
