@@ -62,3 +62,59 @@ test('phone preview rejects a manifest without an iOS launch asset', async () =>
     /launch asset/i
   );
 });
+
+test('phone preview verifies the public Expo Go tunnel and its iOS bundle', async () => {
+  assert.equal(typeof phonePreview.verifyExpoGoTunnel, 'function');
+  const requests = [];
+  const fetchImpl = async (url, options = {}) => {
+    requests.push({ url: String(url), options });
+    if (String(url).includes('/_expo/link?')) {
+      return new Response(null, {
+        status: 307,
+        headers: { location: 'exps://fresh.on.expo.app' },
+      });
+    }
+    if (String(url) === 'https://fresh.on.expo.app/') {
+      return Response.json({
+        runtimeVersion: 'exposdk:58.0.0',
+        launchAsset: { url: 'index.bundle?platform=ios&dev=true' },
+      }, { headers: { 'content-type': 'application/expo+json' } });
+    }
+    if (String(url) === 'https://fresh.on.expo.app/index.bundle?platform=ios&dev=true') {
+      return new Response('public-bundle');
+    }
+    return new Response('missing', { status: 404 });
+  };
+
+  const result = await phonePreview.verifyExpoGoTunnel({
+    fetchImpl,
+    sleep: async () => {},
+    maxAttempts: 1,
+  });
+
+  assert.deepEqual(result, {
+    tunnelUrl: 'exps://fresh.on.expo.app',
+    runtimeVersion: 'exposdk:58.0.0',
+    bundleBytes: 13,
+  });
+  assert.equal(requests[0].options.redirect, 'manual');
+  assert.equal(requests[0].options.headers['expo-platform'], 'ios');
+  assert.equal(requests[1].options.headers['expo-platform'], 'ios');
+});
+
+test('phone preview rejects a development-client or local-only redirect', async () => {
+  assert.equal(typeof phonePreview.verifyExpoGoTunnel, 'function');
+  for (const location of ['diaspora://dev-client', 'exp://127.0.0.1:8085', '']) {
+    await assert.rejects(
+      phonePreview.verifyExpoGoTunnel({
+        fetchImpl: async () => new Response(null, {
+          status: location ? 307 : 200,
+          headers: location ? { location } : {},
+        }),
+        sleep: async () => {},
+        maxAttempts: 1,
+      }),
+      /public Expo Go tunnel/i
+    );
+  }
+});

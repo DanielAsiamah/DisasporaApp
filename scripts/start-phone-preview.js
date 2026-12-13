@@ -6,6 +6,7 @@ const { spawn } = require('node:child_process');
 const {
   buildExpoStartArgs,
   prewarmExpoIosBundle,
+  verifyExpoGoTunnel,
 } = require('./lib/phone-preview-prewarm.cjs');
 
 const expoExecutable = path.join(process.cwd(), 'node_modules', '.bin', 'expo');
@@ -27,10 +28,13 @@ child.on('exit', (code, signal) => {
 
 console.log('Preparing the Expo Go iOS bundle. Wait for READY TO SCAN before opening the QR code.');
 prewarmExpoIosBundle()
-  .then(({ runtimeVersion, bundleBytes }) => {
+  .then(async ({ runtimeVersion, bundleBytes }) => {
+    const tunnel = await verifyExpoGoTunnel();
     const megabytes = (bundleBytes / 1_000_000).toFixed(1);
-    console.log(`READY TO SCAN: ${runtimeVersion} iOS bundle warmed (${megabytes} MB).`);
+    const publicMegabytes = (tunnel.bundleBytes / 1_000_000).toFixed(1);
+    console.log(`READY TO SCAN: ${runtimeVersion} iOS bundle warmed (${megabytes} MB); public tunnel verified (${publicMegabytes} MB).`);
+    console.log(`EXPO GO URL: ${tunnel.tunnelUrl}`);
   })
   .catch((error) => {
-    console.warn(`Phone preview started, but automatic iOS prewarm failed: ${error.message}`);
+    console.warn(`Phone preview started, but automatic iOS/tunnel verification failed: ${error.message}`);
   });
