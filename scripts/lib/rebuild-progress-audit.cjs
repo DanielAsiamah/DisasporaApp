@@ -42,6 +42,7 @@ function auditRebuildProgress({
     const courseTopics = topics.filter((row) => text(row.course_id) === courseId);
     const uniqueConcepts = new Set(rows.map((row) => text(row.concept_id))).size;
     const uniqueTopics = new Set(courseTopics.map((row) => text(row.topic_id))).size;
+    const translatedRows = rows.filter((row) => text(row.localized_form)).length;
     const approvedRows = rows.filter(
       (row) => text(row.review_status).toLowerCase() === 'approved'
     ).length;
@@ -55,13 +56,16 @@ function auditRebuildProgress({
       const expectedPath = `assets/audio/${courseId}/${conceptId}.mp3`;
       return text(row.audio_path).replace(/\\/g, '/') === expectedPath && fileExists(expectedPath);
     }).length;
-    const structurallyComplete = rows.length === 39 && uniqueConcepts === 39 && uniqueTopics === 9;
+    const structurallyComplete = rows.length === 39
+      && uniqueConcepts === 39
+      && uniqueTopics === 9
+      && translatedRows === 39;
     const releaseAssetsComplete = approvedRows === 39 && illustrations === 39 && audioFiles === 39;
     const name = displayName(courseId);
     if (!structurallyComplete || !releaseAssetsComplete) {
       errors.push(
         `${name}: ${rows.length}/39 rows, ${uniqueConcepts}/39 unique concepts, `
-        + `${uniqueTopics}/9 topics, ${approvedRows}/39 approved, `
+        + `${uniqueTopics}/9 topics, ${translatedRows}/39 translated, ${approvedRows}/39 approved, `
         + `${illustrations}/39 illustrations, ${audioFiles}/39 audio files.`
       );
     }
@@ -70,6 +74,7 @@ function auditRebuildProgress({
       vocabularyRows: rows.length,
       uniqueConcepts,
       topics: uniqueTopics,
+      translatedRows,
       approvedRows,
       illustrations,
       audioFiles,
@@ -81,6 +86,7 @@ function auditRebuildProgress({
   const totals = Object.freeze({
     courses: normalizedCourseIds.length,
     vocabularyRows: courseReports.reduce((sum, course) => sum + course.vocabularyRows, 0),
+    translatedRows: courseReports.reduce((sum, course) => sum + course.translatedRows, 0),
     approvedRows: courseReports.reduce((sum, course) => sum + course.approvedRows, 0),
     topics: courseReports.reduce((sum, course) => sum + course.topics, 0),
     illustrations: courseReports.reduce((sum, course) => sum + course.illustrations, 0),
@@ -89,6 +95,7 @@ function auditRebuildProgress({
   const complete = errors.length === 0
     && totals.courses === 9
     && totals.vocabularyRows === 351
+    && totals.translatedRows === 351
     && totals.approvedRows === 351
     && totals.topics === 81
     && totals.illustrations === 351

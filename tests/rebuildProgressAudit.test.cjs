@@ -29,6 +29,7 @@ function fixture() {
       vocabulary.push({
         course_id: courseId,
         concept_id: conceptId,
+        localized_form: `Target ${index}`,
         review_status: 'approved',
         image_path: imagePath,
         audio_path: audioPath,
@@ -55,6 +56,7 @@ test('whole-plan audit proves the exact nine-course 351-row and 351-asset target
   assert.deepEqual(report.totals, {
     courses: 9,
     vocabularyRows: 351,
+    translatedRows: 351,
     approvedRows: 351,
     topics: 81,
     illustrations: 351,
@@ -86,4 +88,20 @@ test('whole-plan audit identifies the exact review, image, audio, and duplicate 
   assert.equal(patois.illustrations, 37);
   assert.equal(patois.audioFiles, 37);
   assert.match(report.errors.join('\n'), /Jamaican Patois/i);
+});
+
+test('course shells with blank target text are not structurally complete', () => {
+  const input = fixture();
+  for (const row of input.vocabulary) {
+    if (row.course_id === 'nobiin') row.localized_form = '';
+  }
+
+  const report = auditRebuildProgress(input);
+  const nobiin = report.courses.find((course) => course.courseId === 'nobiin');
+
+  assert.equal(report.complete, false);
+  assert.equal(nobiin.translatedRows, 0);
+  assert.equal(nobiin.structurallyComplete, false);
+  assert.equal(report.totals.translatedRows, 312);
+  assert.match(report.errors.join('\n'), /Nobiin:.*0\/39 translated/i);
 });
