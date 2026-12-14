@@ -8,7 +8,7 @@ const { buildPhraseWordHintModel } = require('../src/lessonExperience/phraseWord
 const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
 
 test('phrase-first lesson exercises expose verified translations in both study directions', () => {
-  const exercises = buildCourseTopicExercises('swahili', 'getting-started');
+  const exercises = buildCourseTopicExercises('swahili', 'easy-greetings');
   const sentenceBuild = exercises.find(({ type }) => type === 'sentence-build');
   const wordTray = exercises.find(({ type }) => type === 'word-tray');
   const matching = exercises.find(({ type }) => type === 'match-pairs');

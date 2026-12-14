@@ -103,15 +103,19 @@ test('runtime curriculum adapters expose only workbook-generated content', () =>
   const runtimeSteps = TOPICS.flatMap(({ id }) => buildPatoisTopicExercises(id, { hasAudio: () => true }));
   const workbookSteps = GENERATED_CURRICULUM.lessonSteps.filter(({ courseId }) => courseId === 'jamaican-patois');
   const workbookById = new Map(workbookSteps.map(step => [step.id, step]));
+  const conceptById = new Map(GENERATED_CURRICULUM.concepts.map(concept => [concept.id, concept]));
   for (const exercise of runtimeSteps) {
     const source = workbookById.get(exercise.sourceStepId);
     assert.ok(source, `${exercise.id} must trace to a real workbook step`);
     if (exercise.type === 'vocabulary-card') {
       assert.ok(exercise.localized && exercise.meaning);
+    } else if (exercise.id.endsWith('-beginner-check') && source.exerciseType === 'match-pairs') {
+      assert.equal(exercise.answer, conceptById.get(exercise.conceptId).meaning);
     } else {
       assert.equal(exercise.answer, source.answer);
     }
-    if (exercise.type === 'vocabulary-card' && source.exerciseType === 'match-pairs') {
+    if ((exercise.type === 'vocabulary-card' || exercise.id.endsWith('-beginner-check'))
+      && source.exerciseType === 'match-pairs') {
       assert.ok(source.conceptRefs.includes(exercise.conceptId));
     } else {
       assert.equal(exercise.conceptId ?? null, source.conceptId);

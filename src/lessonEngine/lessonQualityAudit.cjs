@@ -16,7 +16,7 @@ const BUILD_TYPES = new Set([
   LESSON_EXERCISE_TYPES.WORD_TRAY,
 ]);
 
-function auditTopicExercises({ courseId, topicId, exercises, localizedConceptIds }) {
+function auditTopicExercises({ courseId, topicId, exercises, isFirstTopic = topicId === 'getting-started', localizedConceptIds }) {
   const failures = [];
   const addFailure = (rule, message, exerciseId) => failures.push({
     courseId,
@@ -32,12 +32,35 @@ function auditTopicExercises({ courseId, topicId, exercises, localizedConceptIds
     return failures;
   }
 
-  if (topicId === 'getting-started') {
-    if (!topicExercises.some(exercise => exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS)) {
-      addFailure('starter-matching-missing', 'Starter topic must include phrase matching.');
+  if (isFirstTopic) {
+    const conceptIds = new Set(topicExercises.flatMap(exercise => (
+      exercise?.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS
+        ? (exercise.pairs || []).map(pair => pair.conceptId)
+        : [exercise?.conceptId]
+    )).filter(Boolean));
+    if (topicExercises.length < 6 || topicExercises.length > 10) {
+      addFailure('starter-interaction-count', 'First lesson must contain 6–10 short interactions.');
     }
-    if (!topicExercises.some(exercise => BUILD_TYPES.has(exercise.type))) {
-      addFailure('starter-phrase-build-missing', 'Starter topic must include phrase building.');
+    if (conceptIds.size < 2 || conceptIds.size > 4) {
+      addFailure('starter-concept-count', 'First lesson must introduce 2–4 concepts.');
+    }
+    if (topicExercises.some(exercise => (
+      exercise?.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS || BUILD_TYPES.has(exercise?.type)
+    ))) {
+      addFailure('starter-high-load-exercise', 'First lesson must defer matching and phrase construction.');
+    }
+    const introduced = new Set();
+    for (const exercise of topicExercises) {
+      if (exercise?.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD) {
+        if (exercise.conceptId) introduced.add(exercise.conceptId);
+        continue;
+      }
+      if (exercise?.conceptId && !introduced.has(exercise.conceptId)) {
+        addFailure('starter-unintroduced-concept', 'First lesson grades a concept before introducing it.', exercise.id);
+      }
+      if (CHOICE_TYPES.has(exercise?.type) && exercise.choices?.length !== 2) {
+        addFailure('starter-choice-count', 'First-lesson recognition must render exactly two choices.', exercise.id);
+      }
     }
   }
 
@@ -148,7 +171,8 @@ function auditCourseLessonQuality({
   const failures = [];
   let exerciseCount = 0;
 
-  for (const topic of topics) {
+  const orderedTopics = [...topics].sort((left, right) => left.order - right.order);
+  for (const topic of orderedTopics) {
     const exercises = buildCourseTopicExercises(courseId, topic.id, {
       concepts: curriculum?.concepts || [],
       vocabulary,
@@ -164,6 +188,7 @@ function auditCourseLessonQuality({
       courseId,
       topicId: topic.id,
       exercises,
+      isFirstTopic: Number.isFinite(topic.order) && topic.id === orderedTopics[0]?.id,
       localizedConceptIds,
     }));
   }

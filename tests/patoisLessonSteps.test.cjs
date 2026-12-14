@@ -39,13 +39,15 @@ test('a fresh learner is explicitly taught every concept before any graded Patoi
   });
 
   assertTeachBeforePractice(exercises);
-  assert.ok(exercises.some(({ type }) => type === LESSON_EXERCISE_TYPES.MATCH_PAIRS));
-  assert.ok(exercises.some(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD));
-  assert.ok(exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD)
-    .every(({ imageConceptId }) => imageConceptId));
+  const studyCards = exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
+  const graded = exercises.filter(({ type }) => type !== LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
+  assert.equal(studyCards.length, 4);
+  assert.equal(graded.length, 4);
+  assert.ok(studyCards.every(({ imageConceptId }) => imageConceptId));
+  assert.ok(graded.every(({ choices }) => choices.length === 2));
 });
 
-test('the starter topic keeps rich silent interactions without forcing an obvious translation card', () => {
+test('the starter topic uses low-load recognition and defers construction and matching', () => {
   const exercises = buildPatoisTopicExercises('getting-started', {
     concepts: CONCEPTS,
     vocabulary: JAMAICAN_PATOIS_VOCABULARY,
@@ -53,10 +55,11 @@ test('the starter topic keeps rich silent interactions without forcing an obviou
   });
   const types = new Set(exercises.map(({ type }) => type));
 
-  assert.ok(types.has(LESSON_EXERCISE_TYPES.MATCH_PAIRS));
-  assert.ok(types.has(LESSON_EXERCISE_TYPES.SENTENCE_BUILD));
-  assert.ok(types.has(LESSON_EXERCISE_TYPES.WORD_TRAY));
-  assert.ok(!types.has(LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE));
+  assert.ok(types.has(LESSON_EXERCISE_TYPES.VOCABULARY_CARD));
+  assert.ok(types.has(LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE));
+  assert.ok(!types.has(LESSON_EXERCISE_TYPES.MATCH_PAIRS));
+  assert.ok(!types.has(LESSON_EXERCISE_TYPES.SENTENCE_BUILD));
+  assert.ok(!types.has(LESSON_EXERCISE_TYPES.WORD_TRAY));
   assert.ok(!types.has(LESSON_EXERCISE_TYPES.LISTEN_CHOICE));
 });
 
@@ -104,11 +107,18 @@ test('the introductory topic progresses to workbook-backed phrases instead of Ag
     exercise.type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE
     && exercise.conceptId === 'yes'
   )));
-  const builds = exercises.filter(exercise => exercise.answerTokens);
-  assert.ok(builds.length >= 2);
-  assert.ok(builds.every(exercise => exercise.answerTokens.length >= 3));
-  const matching = exercises.find(exercise => exercise.type === 'match-pairs');
-  assert.ok(matching.pairs.every(pair => tokenizeAnswer(pair.localized).length >= 2));
+  const studyCards = exercises.filter(exercise => exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
+  assert.deepEqual(studyCards.map(({ conceptId }) => conceptId), [
+    'good-afternoon',
+    'nice-to-meet-you',
+    'long-time-no-see',
+    'how-is-your-day',
+  ]);
+  assert.ok(studyCards.every(({ localized }) => tokenizeAnswer(localized).length >= 2));
+  assert.ok(studyCards.every((card) => exercises.some(exercise => (
+    exercise.type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE
+    && exercise.conceptId === card.conceptId
+  ))));
   assert.ok(exercises.some(exercise => exercise.sourceStepId.includes('easy-greetings')));
   assert.equal(new Set(exercises.map(exercise => exercise.id)).size, exercises.length);
 });
@@ -228,6 +238,17 @@ test('every Patois topic receives two distinct visual questions without losing i
     });
     const imageChoices = withImages.filter(({ type }) => type === LESSON_EXERCISE_TYPES.IMAGE_CHOICE);
     const studyCards = withImages.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
+
+    if (topicId === 'getting-started') {
+      assert.equal(imageChoices.length, 0, `${topicId} should defer four-picture quizzes`);
+      assert.equal(studyCards.length, 4, `${topicId} should show four large mapped introductions`);
+      assert.ok(studyCards.every(({ imageConceptId }) => imageConceptId));
+      assert.equal(withImages.some(({ type }) => [
+        LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
+        LESSON_EXERCISE_TYPES.WORD_TRAY,
+      ].includes(type)), false);
+      continue;
+    }
 
     assert.equal(imageChoices.length, 2, `${topicId} should contain two visual questions`);
     assert.ok(studyCards.length >= imageChoices.length, `${topicId} should teach every graded concept`);

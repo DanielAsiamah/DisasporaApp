@@ -40,22 +40,57 @@ test('every sourced course teaches each verified concept before grading it', () 
   }
 });
 
-test('Swahili starts with source-backed phrases instead of weak isolated starter words', () => {
+test('every sourced course starts with a short one-concept-at-a-time beginner lesson', () => {
+  for (const courseId of ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave']) {
+    const curriculum = require('../src/data/runtimeCurriculum.cjs').getRuntimeCurriculum(courseId);
+    const firstTopic = curriculum.topics
+      .filter(candidate => candidate.courseId === courseId)
+      .sort((left, right) => left.order - right.order)[0];
+    const exercises = buildCourseTopicExercises(courseId, firstTopic.id, {
+      hasAudio: () => false,
+      hasImage: () => true,
+    });
+    const conceptIds = exercises.flatMap(exercise => (
+      exercise.pairs?.map(({ conceptId }) => conceptId) || [exercise.conceptId]
+    )).filter(Boolean);
+    const uniqueConceptIds = new Set(conceptIds);
+
+    assert.ok(exercises.length >= 6 && exercises.length <= 10, `${courseId} has ${exercises.length} interactions`);
+    assert.ok(uniqueConceptIds.size >= 2 && uniqueConceptIds.size <= 4, `${courseId} introduces ${uniqueConceptIds.size} concepts`);
+    assert.equal(exercises.some(({ type }) => [
+      LESSON_EXERCISE_TYPES.MATCH_PAIRS,
+      LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
+      LESSON_EXERCISE_TYPES.WORD_TRAY,
+    ].includes(type)), false, `${courseId} starts with a high-load exercise`);
+    assert.ok(exercises.every(exercise => (
+      exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD
+      || !Array.isArray(exercise.choices)
+      || exercise.choices.length === 2
+    )), `${courseId} recognition should have two choices`);
+    for (const conceptId of uniqueConceptIds) {
+      assert.ok(conceptIds.filter(id => id === conceptId).length >= 2, `${courseId}/${conceptId} lacks repeated exposure`);
+    }
+    assertCourseTeachesBeforePractice(courseId, firstTopic.id, exercises);
+  }
+});
+
+test('Swahili starts with four source-backed phrases and simple two-choice recognition', () => {
   const exercises = buildCourseTopicExercises('swahili', 'getting-started', {
     vocabulary: swahiliVocabulary,
     hasAudio: () => false,
   });
   const graded = exercises.filter(({ type }) => type !== LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
 
-  assert.equal(graded.length, 3);
-  assert.deepEqual(graded.map(({ type }) => type), [
-    LESSON_EXERCISE_TYPES.MATCH_PAIRS,
-    LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
-    LESSON_EXERCISE_TYPES.WORD_TRAY,
+  assert.equal(graded.length, 4);
+  assert.ok(graded.every(({ type }) => type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE));
+  assert.ok(graded.every(({ choices }) => choices.length === 2));
+  assert.deepEqual(graded.map(({ answer }) => answer), [
+    'good afternoon',
+    'nice to meet you',
+    'long time no see',
+    'how is your day',
   ]);
-  assert.ok(graded[0].pairs.every(({ localized }) => localized.split(/\s+/).length >= 2));
-  assert.equal(graded[1].answer, 'Nimefurahi kukutana nawe');
-  assert.equal(graded[2].answer, 'long time no see');
+  assert.match(JSON.stringify(exercises), /Nimefurahi kukutana nawe/);
   assert.doesNotMatch(JSON.stringify(exercises), /\b(?:Nuh|Mebbe|Awright)\b/);
 });
 
@@ -90,15 +125,17 @@ test('every conventional starter suppresses low-value silent cards and matching 
   }
 });
 
-test('approved audio keeps short starter concepts as listening practice', () => {
+test('approved audio turns a selected beginner concept into optional listening recognition', () => {
   const exercises = buildCourseTopicExercises('swahili', 'getting-started', {
-    hasAudio: conceptId => conceptId === 'again',
+    hasAudio: conceptId => conceptId === 'good-afternoon',
   });
 
   assert.ok(exercises.some(exercise => (
     exercise.type === LESSON_EXERCISE_TYPES.LISTEN_CHOICE
-    && exercise.conceptId === 'again'
+    && exercise.conceptId === 'good-afternoon'
+    && exercise.choices.length === 2
   )));
+  assert.equal(exercises.some(({ conceptId }) => conceptId === 'again'), false);
 });
 
 test('all nine Swahili topics are deterministic and contain exercises', () => {
@@ -166,6 +203,12 @@ test('every available Igbo lesson uses only same-course mapped artwork for two v
     const visuals = exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.IMAGE_CHOICE);
     const studyCards = exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
 
+    if (topicId === 'igbo_u01_l01') {
+      assert.equal(visuals.length, 0, `${topicId} should reserve image quizzes until after the introduction`);
+      assert.equal(studyCards.length, 3, `${topicId} should show one large illustrated card per concept`);
+      assert.ok(studyCards.every(({ imageConceptId }) => mappedConceptIds.has(imageConceptId)));
+      continue;
+    }
     assert.equal(visuals.length, 2, `${topicId} should contain two visual questions`);
     assert.ok(studyCards.length >= visuals.length, `${topicId} should teach every graded concept`);
     assert.equal(new Set(visuals.map(({ answer }) => answer)).size, 2);

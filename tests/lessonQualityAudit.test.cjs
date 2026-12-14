@@ -50,11 +50,11 @@ test('all seven answerable runtime courses pass the rendered lesson quality rule
   }
 });
 
-test('empty topics and conventional starters without phrase interactions fail clearly', () => {
+test('empty topics and overloaded or incomplete first lessons fail clearly', () => {
   assert.deepEqual(rulesFor([], 'topic-1'), ['topic-empty']);
   assert.deepEqual(
     rulesFor([choice()], 'getting-started'),
-    ['starter-matching-missing', 'starter-phrase-build-missing'],
+    ['starter-interaction-count', 'starter-concept-count', 'starter-unintroduced-concept'],
   );
 });
 
@@ -194,12 +194,12 @@ test('course reports count topics, exercises, and interaction types deterministi
   });
 
   assert.equal(report.topicCount, 4);
-  assert.equal(report.exerciseCount, 36);
+  assert.equal(report.exerciseCount, 33);
   assert.deepEqual(report.typeCounts, {
-    'match-pairs': 4,
+    'match-pairs': 3,
     'sentence-build': 2,
     'translate-choice': 12,
     'vocabulary-card': 12,
-    'word-tray': 6,
+    'word-tray': 4,
   });
 });
