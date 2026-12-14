@@ -5,6 +5,7 @@ import { HAITIAN_CREOLE_IMAGE_REGISTRY } from './haitianCreoleImageRegistry';
 import { SUDANESE_ARABIC_IMAGE_REGISTRY } from './sudaneseArabicImageRegistry';
 import { NOBIIN_IMAGE_REGISTRY } from './nobiinImageRegistry';
 import { IGBO_IMAGE_REGISTRY } from './igboImageRegistry';
+import { SCENARIO_CONCEPT_IMAGE_REGISTRY } from './scenarioImageRegistry';
 
 const COURSE_IMAGE_REGISTRIES = Object.freeze({
   'jamaican-patois': JAMAICAN_PATOIS_IMAGE_REGISTRY,
@@ -17,5 +18,9 @@ const COURSE_IMAGE_REGISTRIES = Object.freeze({
 });
 
 export function getCourseImageRegistry(courseId) {
-  return COURSE_IMAGE_REGISTRIES[courseId] || Object.freeze({});
+  const courseRegistry = COURSE_IMAGE_REGISTRIES[courseId] || {};
+  return Object.freeze({
+    ...courseRegistry,
+    ...SCENARIO_CONCEPT_IMAGE_REGISTRY,
+  });
 }
