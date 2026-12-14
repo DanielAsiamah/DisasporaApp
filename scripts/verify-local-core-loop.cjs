@@ -12,6 +12,8 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const makeMistakes = process.env.DIASPORA_TEST_PERFECT !== 'true';
   const muteEffects = process.env.DIASPORA_TEST_MUTED === 'true';
   const useCoursePicker = process.env.DIASPORA_TEST_COURSE_PICKER === 'true';
+  const requestedTopicCount = Number.parseInt(process.env.DIASPORA_TEST_TOPIC_COUNT || '1', 10);
+  if (!Number.isInteger(requestedTopicCount) || requestedTopicCount < 1) throw new Error('DIASPORA_TEST_TOPIC_COUNT must be a positive integer.');
   const founderCourses = ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave'];
   if (!founderCourses.includes(courseId)) throw new Error('This course does not have source-backed founder lessons.');
   const { COURSE_CATALOG, getCourseById } = require('../src/data/courseCatalog.cjs');
@@ -35,6 +37,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   ));
   const firstLessonName = new RegExp(`${escapePattern(topics[0].title)}\\. Lesson`);
   require('node:fs').mkdirSync('outputs/browser-smoke', { recursive: true });
+  require('node:fs').mkdirSync('outputs/browser-smoke/beginner-audit', { recursive: true });
   const hub = await fetch('http://127.0.0.1:4400/emulators', { signal: AbortSignal.timeout(5000) }).then(response => response.json());
   if (!hub.auth || !hub.firestore) throw new Error('Start the local Firebase emulators first.');
   const browser = await chromium.launch({ headless: true, executablePath: process.env.DIASPORA_CHROMIUM_EXECUTABLE || undefined });
@@ -53,14 +56,20 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       await page.getByLabel(heartLabelPattern(expected)).last().waitFor();
     }
     let capturedStudyCard = false;
+    let activeAuditTopicId = null;
+    const capturedStudyTopics = new Set();
+    const capturedPracticeTopics = new Set();
     async function studyCard(exercise) {
       const card = page.getByTestId('vocabulary-study-card');
       await card.getByText(exercise.localized, { exact: true }).first().waitFor();
       await card.getByText(exercise.meaning, { exact: true }).first().waitFor();
-      await page.waitForFunction(() => {
-        const image = document.querySelector('[data-testid="vocabulary-study-card"] img');
-        return image?.complete && image.naturalWidth > 0;
-      });
+      const expectsImage = hasCourseImage(exercise.imageConceptId);
+      if (expectsImage) {
+        await page.waitForFunction(() => {
+          const image = document.querySelector('[data-testid="vocabulary-study-card"] img');
+          return image?.complete && image.naturalWidth > 0;
+        });
+      }
       const next = page.getByRole('button', { name: 'Continue learning', exact: true });
       const hearts = await page.getByLabel(/^\d+ of 5 hearts remaining/).last().getAttribute('aria-label');
       if (!capturedStudyCard) {
@@ -68,7 +77,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         await next.scrollIntoViewIfNeeded();
         await page.screenshot({ path: `outputs/browser-smoke/vocabulary-${courseId}.png` });
         const footer = await next.boundingBox();
-        const art = await card.locator('img').boundingBox();
+        const art = expectsImage ? await card.locator('img').boundingBox() : { width: 1, x: 0 };
         const meaning = await card.getByText(exercise.meaning, { exact: true }).first().boundingBox();
         if (!art || art.width <= 0 || art.x < 0 || art.x + art.width > 320
           || !meaning || !footer || meaning.y + meaning.height > footer.y) {
@@ -77,9 +86,18 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         await page.setViewportSize({ width: 390, height: 844 });
         capturedStudyCard = true;
       }
+      if (activeAuditTopicId && !capturedStudyTopics.has(activeAuditTopicId)) {
+        await next.scrollIntoViewIfNeeded();
+        await page.screenshot({
+          path: `outputs/browser-smoke/beginner-audit/${courseId}-${activeAuditTopicId}-study.png`,
+          fullPage: true,
+        });
+        capturedStudyTopics.add(activeAuditTopicId);
+      }
+      const progressLabel = page.getByText(/^\d+\/\d+$/, { exact: true }).first();
+      const currentStep = await progressLabel.textContent();
       await next.click();
-      await card.waitFor({ state: 'detached' });
-      await page.getByRole('radio', { name: new RegExp(`^${escapePattern(exercise.meaning)}, image answer `) }).waitFor();
+      await page.getByText(currentStep, { exact: true }).waitFor({ state: 'detached' });
       await currentHeartCount(parseInt(hearts, 10));
     }
     async function refillHeartsIfEmpty() {
@@ -232,6 +250,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const firstScoredIndex = introductorySteps.findIndex(exercise => !isUnscoredExercise(exercise));
     const firstHintExercise = introductorySteps[firstScoredIndex];
     const leadingCards = introductorySteps.slice(0, firstScoredIndex);
+    activeAuditTopicId = topics[0].id;
     for (const card of leadingCards) await studyCard(card);
     let selectedResponse;
     if (firstHintExercise.choices || firstHintExercise.imageChoices) {
@@ -316,10 +335,13 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       console.log('Guide breathing animates and stops at rest when reduced motion is enabled.');
     }
     const { CORRECT_ANSWER_XP } = require('../src/lessonEngine/lessonXpReward.cjs');
-    const testedTopics = process.env.DIASPORA_TEST_FULL_CHAPTER === 'true' ? topics : topics.slice(0, 1);
+    const testedTopics = process.env.DIASPORA_TEST_FULL_CHAPTER === 'true'
+      ? topics
+      : topics.slice(0, Math.min(requestedTopicCount, topics.length));
     let totalXp = 0;
     const seenGuides = new Set();
     for (const [topicIndex, topic] of testedTopics.entries()) {
+    activeAuditTopicId = topic.id;
     const exercises = buildCourseTopicExercises(courseId, topic.id, {
       concepts: curriculum.concepts,
       vocabulary: curriculum.courseVocabulary.filter(row => row.courseId === courseId),
@@ -361,6 +383,13 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       }
       const speakingGuide = await checkGuideImage('lesson-prompt-guide');
       seenGuides.add(speakingGuide);
+      if (!capturedPracticeTopics.has(topic.id)) {
+        await page.screenshot({
+          path: `outputs/browser-smoke/beginner-audit/${courseId}-${topic.id}-practice.png`,
+          fullPage: true,
+        });
+        capturedPracticeTopics.add(topic.id);
+      }
       if (speakingGuide === 'Ayo guide' || speakingGuide === 'Safiya guide') {
         await page.getByTestId('lesson-prompt-guide').scrollIntoViewIfNeeded();
         await page.screenshot({ path: `outputs/browser-smoke/guide-${speakingGuide.split(' ')[0].toLowerCase()}.png` });
@@ -391,10 +420,11 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         const used = new Set();
         const selected = [];
         for (const token of exercise.answerTokens) {
-          const index = exercise.wordBank.findIndex((word, index) => word === token && !used.has(index));
+          const index = exercise.wordBank.findIndex((word) => word.value === token && !used.has(word.id));
           if (index < 0) throw new Error(`Missing word-bank token: ${token}`);
-          used.add(index);
-          const duplicate = exercise.wordBank.filter(word => word === token).length > 1;
+          const bankToken = exercise.wordBank[index];
+          used.add(bankToken.id);
+          const duplicate = exercise.wordBank.filter(word => word.value === token).length > 1;
           const name = `Add word: ${token}${duplicate ? `, option ${index + 1}` : ''}`;
           await page.getByRole('button', { name, exact: true }).click();
           selected.push({ token, name });

@@ -265,7 +265,7 @@ function buildBeginnerFirstLesson(exercises, { conceptById, hasAudio = () => fal
       sourceStepId,
       type: recognitionType,
       title: recognitionType === LESSON_EXERCISE_TYPES.LISTEN_CHOICE ? 'Listen and choose' : 'Choose the meaning',
-      prompt: `What does "${row.localized}" mean?`,
+      prompt: sourceExercise?.prompt || `What does "${row.localized}" mean?`,
       answer: concept.meaning,
       choices: stableShuffle([concept.meaning, distractor], `${recognitionId}-choices`),
       conceptId,

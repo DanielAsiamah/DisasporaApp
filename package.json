@@ -38,6 +38,7 @@
     "content:aave:check": "node scripts/generate-aave-preview.cjs --check",
     "test:app:font-recovery": "node scripts/verify-font-recovery.cjs",
     "test:app:browser": "node scripts/verify-all-founder-courses.cjs",
+    "test:app:browser:first-three": "DIASPORA_TEST_TOPIC_COUNT=3 node scripts/verify-all-founder-courses.cjs",
     "test:app:browser:single": "node scripts/verify-local-core-loop.cjs",
     "firebase:emulators": "npx --yes firebase-tools@14.17.0 emulators:start --config firebase.emulators.json --project demo-diaspora-app --only auth,firestore,storage",
     "web:emulators": "EXPO_PUBLIC_USE_FIREBASE_EMULATORS=true expo start --web --go --localhost --port 8086 --clear",

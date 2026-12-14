@@ -7,7 +7,7 @@ const GENERATED_AAVE_PREVIEW = {
     "sourcePath": "content/source-intake/quizlet/raw/aave-notes.csv",
     "sourceSha256": "9f85301ba92fabc41af0b8c0e01b32ddefde5824dbf863a3d1305499b83466cf",
     "manifestPath": "content/aave-preview/aave-grammar.json",
-    "manifestSha256": "1f5b94c6f232f5f33527b65c12d696834bee28e59c400b758a51d20b93b5ca7d",
+    "manifestSha256": "e51b037b3b0ef8098e6ebbe9723d05b9d060c7312ad9db66156ad0c5692d6713",
     "reviewStatus": "needs-community-review"
   },
   "courses": [
@@ -109,7 +109,7 @@ const GENERATED_AAVE_PREVIEW = {
     {
       "courseId": "aave",
       "conceptId": "aave-rules-systematic",
-      "localized": "AAVE",
+      "localized": "Does AAVE have rules",
       "pronunciation": "",
       "scriptAid": "",
       "image": "",

@@ -47,7 +47,7 @@ test('AAVE source lessons teach rules and aspect contrasts without borrowing gre
   assert.equal(graded(aspect).length, 6);
   assert.equal(graded(soundPatterns).length, 6);
   assert.equal(graded(styleContext).length, 6);
-  assert.equal(graded(rules)[0].prompt, 'What does "AAVE" mean?');
+  assert.equal(graded(rules)[0].prompt, 'Does AAVE have rules?');
   assert.equal(graded(rules)[0].answer, 'Yes');
   assert.equal(graded(aspect)[0].prompt, 'What does “She BE working” communicate?');
   assert.equal(graded(aspect)[0].answer, 'habitual state');

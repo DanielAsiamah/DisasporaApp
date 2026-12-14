@@ -12,7 +12,7 @@
       "items": [
         {
           "id": "aave-rules-systematic",
-          "term": "AAVE",
+          "term": "Does AAVE have rules",
           "prompt": "Does AAVE have rules?",
           "answer": "Yes",
           "distractors": ["Covert prestige", "ongoing (current)"],

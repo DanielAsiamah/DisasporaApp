@@ -24,6 +24,7 @@ function runCourse(courseId) {
         DIASPORA_TEST_COURSE: courseId,
         DIASPORA_TEST_COURSE_PICKER: 'true',
         DIASPORA_TEST_PERFECT: 'true',
+        DIASPORA_TEST_TOPIC_COUNT: process.env.DIASPORA_TEST_TOPIC_COUNT || '1',
       },
       stdio: 'inherit',
     });

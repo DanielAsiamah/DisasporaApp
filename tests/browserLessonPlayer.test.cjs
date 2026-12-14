@@ -64,3 +64,14 @@ test('matching regression waits for both cards to settle into their accessible m
   assert.match(runner, /continueButton\.waitFor\(\{ state: 'hidden' \}\)/);
   assert.match(runner, /name: 'Refill to 5 hearts'/);
 });
+
+test('fresh-profile browser audit can inspect three lessons and selects word tokens by stable id', () => {
+  const runner = fs.readFileSync(path.join(root, 'scripts', 'verify-local-core-loop.cjs'), 'utf8');
+
+  assert.match(runner, /DIASPORA_TEST_TOPIC_COUNT/);
+  assert.match(runner, /beginner-audit/);
+  assert.match(runner, /word\.value === token/);
+  assert.match(runner, /used\.has\(word\.id\)/);
+  assert.match(runner, /used\.add\(bankToken\.id\)/);
+  assert.doesNotMatch(runner, /word === token/);
+});

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const test = require('node:test');
 
 const { buildAavePreview } = require('../scripts/lib/aave-preview-curriculum.cjs');
+const { GENERATED_AAVE_PREVIEW } = require('../src/data/generatedAavePreview.cjs');
 
 function sourceRowsFor(items) {
   return items.flatMap(item => [
@@ -58,4 +59,16 @@ test('AAVE generator accepts curated distractors and excludes equivalent sibling
   const first = curriculum.lessonSteps.find(step => step.id === 'topic-meaning-one');
   assert.deepEqual(first.distractors, ['Covert prestige', 'ongoing action']);
   assert.equal(curriculum.lessonSteps.length, 6);
+});
+
+test('the opening AAVE study card presents a coherent question and answer', () => {
+  const opening = GENERATED_AAVE_PREVIEW.courseVocabulary.find(
+    row => row.conceptId === 'aave-rules-systematic'
+  );
+
+  assert.equal(opening.localized, 'Does AAVE have rules');
+  assert.equal(
+    GENERATED_AAVE_PREVIEW.concepts.find(concept => concept.id === opening.conceptId).meaning,
+    'Yes'
+  );
 });

@@ -10,6 +10,13 @@ This log distinguishes obsolete representation assumptions from genuine product 
 
 No learning-quality, answerability, accessibility, or deterministic-generation assertion was removed.
 
+## Fresh-profile first-three audit
+
+- `tests/browserLessonPlayer.test.cjs`: added a source contract requiring the browser audit to accept an explicit topic count, save per-topic visual evidence, and select repeated word-bank values by stable token ID. No former assertion was removed or weakened.
+- `tests/aavePreviewCurriculum.test.cjs`: added a regression assertion that the opening AAVE teaching card forms a coherent source-backed question and answer (`Does AAVE have rules` → `Yes`). This was a genuine visual/learning regression discovered during manual inspection, not an outdated test assumption.
+- The browser runner no longer assumes every teaching card is followed immediately by an image-choice radio. That assumption became obsolete when teach-before-practice introduced consecutive study cards and text-safe fallbacks. The replacement assertion waits for the learner-visible progress counter to advance, preserving the stronger invariant that Continue must move to the next interaction.
+- `tests/runtimeCurriculum.test.cjs`: changed the opening AAVE prompt assertion from the generated but incoherent `What does "AAVE" mean?` to the exact source-backed question `Does AAVE have rules?`. The preserved invariant is that AAVE uses its own source material rather than greeting templates; the obsolete assumption was that every beginner recognition item must use a translation-shaped prompt.
+
 ## Absolute-beginner first lesson
 
 - `tests/courseLessonSteps.test.cjs` Swahili starter: replaced the former exact expectation of one four-pair match plus two construction exercises with exact source-backed phrase and two-choice recognition expectations. The preserved invariant is that the starter uses real workbook phrases and excludes weak isolated words; the obsolete assumption was that advanced interaction types belong in lesson one.
