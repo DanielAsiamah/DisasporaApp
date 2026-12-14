@@ -432,7 +432,7 @@ function VocabularyCardExercise({ compact, exercise, imageRegistry, controller, 
 }
 
 function WordTrayExercise({ exercise, feedback, response, setResponse }) {
-  const usedIndexes = new Set(response.builtWords.map(({ index }) => index));
+  const usedTokenIds = new Set(response.builtWords.map(({ id }) => id));
   const answerProgressLabel = response.builtWords.length === 1 ? '1 word placed' : `${response.builtWords.length} words placed`;
   const writingDirection = getAnswerTextDirection(exercise.answer);
   const wordLayout = { direction: 'ltr', flexDirection: writingDirection === 'rtl' ? 'row-reverse' : 'row' };
@@ -450,7 +450,7 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
             accessibilityRole="button"
             accessibilityState={{ disabled: Boolean(feedback) }}
             disabled={Boolean(feedback)}
-            key={`built-${word.index}`}
+            key={`built-${word.id}`}
             onPress={() => setResponse(toggleWordBankItem(response, word))}
             style={styles.selectedWord}
           >
@@ -463,9 +463,10 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
         <Text style={styles.sectionMeta}>Tap a word to add it</Text>
       </View>
       <View style={[styles.wordBank, wordLayout]}>
-        {exercise.wordBank.map((value, index) => {
-          const used = usedIndexes.has(index);
-          const duplicateCount = exercise.wordBank.filter((word) => word === value).length;
+        {exercise.wordBank.map((token, index) => {
+          const { id, value } = token;
+          const used = usedTokenIds.has(id);
+          const duplicateCount = exercise.wordBank.filter((candidate) => candidate.value === value).length;
           const duplicateLabel = duplicateCount > 1 ? `, option ${index + 1}` : '';
           const bankWordLabel = `Add word: ${value}${duplicateLabel}`;
           return (
@@ -475,10 +476,10 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
               accessibilityRole="button"
               accessibilityState={{ disabled: Boolean(feedback) || used, selected: used }}
               disabled={Boolean(feedback) || used}
-              key={`${value}-${index}`}
+              key={id}
               onPress={() => {
                 Haptics.selectionAsync().catch(() => {});
-                setResponse(toggleWordBankItem(response, { index, value }));
+                setResponse(toggleWordBankItem(response, token));
               }}
               style={[styles.wordChip, used && styles.wordChipUsed]}
             >

@@ -61,7 +61,11 @@ function buildWordBank(answer, distractors, seed) {
   const extras = unique(distractors.flatMap(tokenizeAnswer))
     .filter((token) => !answerKeys.has(token.toLowerCase()))
     .slice(0, Math.max(2, 7 - answerTokens.length));
-  return stableShuffle([...answerTokens, ...extras], `${seed}-bank`);
+  const tokens = [
+    ...answerTokens.map((value, index) => ({ id: `${seed}-answer-${index}`, value })),
+    ...extras.map((value, index) => ({ id: `${seed}-distractor-${index}`, value })),
+  ];
+  return stableShuffle(tokens, `${seed}-bank`);
 }
 
 function createMatchExercise(step, conceptById, vocabularyById) {
@@ -512,9 +516,11 @@ function buildPatoisTopicExercises(topicId, options = {}) {
 
 module.exports = {
   LESSON_EXERCISE_TYPES,
+  buildWordBank,
   buildCourseTopicExercises,
   buildPatoisTopicExercises,
   ensureConceptsIntroduced,
   materializeCourseLessonSteps,
+  stableShuffle,
   tokenizeAnswer,
 };

@@ -284,6 +284,8 @@ test('sentence and word-tray exercises expose the exact answer tokens', () => {
     LESSON_EXERCISE_TYPES.WORD_TRAY,
   ].includes(type))) {
     assert.deepEqual(exercise.answerTokens, tokenizeAnswer(exercise.answer));
-    assert.ok(exercise.answerTokens.every((token) => exercise.wordBank.includes(token)));
+    assert.ok(exercise.answerTokens.every((token) => (
+      exercise.wordBank.some((bankToken) => bankToken.value === token)
+    )));
   }
 });

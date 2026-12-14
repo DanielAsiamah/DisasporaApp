@@ -1,8 +1,12 @@
-function normalizeAnswer(value) {
-  return String(value || '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[.,!?;:…]/g, '')
+function normalizeAnswer(value, policy = {}) {
+  let normalized = String(value ?? '')
+    .normalize('NFKC')
+    .replace(/[‘’ʼ]/g, "'");
+  if (policy.foldDiacritics === true) {
+    normalized = normalized.normalize('NFKD').replace(/\p{M}/gu, '').normalize('NFC');
+  }
+  return normalized
+    .replace(/[.,!?;:…،؛؟]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase();
@@ -53,9 +57,11 @@ function selectMatchItem(response, item) {
 
 function toggleWordBankItem(response, item) {
   const builtWords = [...(response?.builtWords || [])];
-  const existingIndex = builtWords.findIndex(({ index }) => index === item.index);
+  const tokenId = item?.id ?? (Number.isInteger(item?.index) ? `legacy-${item.index}` : null);
+  if (!tokenId) return { ...response, builtWords };
+  const existingIndex = builtWords.findIndex(({ id }) => id === tokenId);
   if (existingIndex >= 0) builtWords.splice(existingIndex, 1);
-  else builtWords.push({ index: item.index, value: item.value });
+  else builtWords.push({ id: tokenId, value: item.value });
   return { ...response, builtWords };
 }
 
@@ -79,9 +85,9 @@ function evaluateExerciseResponse(exercise, response = {}) {
   }
   if (exercise.type === 'sentence-build' || exercise.type === 'word-tray') {
     const answer = (response.builtWords || []).map(({ value }) => value).join(' ');
-    return normalizeAnswer(answer) === normalizeAnswer(exercise.answer);
+    return normalizeAnswer(answer, exercise.answerPolicy) === normalizeAnswer(exercise.answer, exercise.answerPolicy);
   }
-  return normalizeAnswer(response.selectedChoice) === normalizeAnswer(exercise.answer);
+  return normalizeAnswer(response.selectedChoice, exercise.answerPolicy) === normalizeAnswer(exercise.answer, exercise.answerPolicy);
 }
 
 module.exports = {

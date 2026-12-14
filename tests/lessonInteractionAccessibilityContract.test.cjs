@@ -32,8 +32,9 @@ test('word-tray controls clearly add and remove words with accessible state', ()
   assert.match(lessonSource, /response\.builtWords\.map\(\(word, position\) => \(/);
   assert.match(lessonSource, /accessibilityLabel=\{`Remove word: \$\{word\.value\}, position \$\{position \+ 1\} of \$\{response\.builtWords\.length\}`\}/);
   assert.match(lessonSource, /accessibilityRole=['"]button['"][\s\S]*?accessibilityState=\{\{ disabled: Boolean\(feedback\) \}\}[\s\S]*?key=\{`built-/s);
-  assert.match(lessonSource, /const duplicateCount = exercise\.wordBank\.filter\(\(word\) => word === value\)\.length/);
+  assert.match(lessonSource, /const duplicateCount = exercise\.wordBank\.filter\(\(candidate\) => candidate\.value === value\)\.length/);
   assert.match(lessonSource, /const bankWordLabel = `Add word: \$\{value\}\$\{duplicateLabel\}`/);
+  assert.match(lessonSource, /key=\{id\}/);
   assert.match(lessonSource, /accessibilityLabel=\{used \? `\$\{bankWordLabel\}, already used` : bankWordLabel\}[\s\S]*?accessibilityRole=['"]button['"][\s\S]*?accessibilityState=\{\{ disabled: Boolean\(feedback\) \|\| used, selected: used \}\}/s);
 });
 

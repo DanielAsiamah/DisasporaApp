@@ -42,12 +42,14 @@ function completeCorrectly(exercise) {
     LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
     LESSON_EXERCISE_TYPES.WORD_TRAY,
   ].includes(exercise.type)) {
-    const unusedIndexes = new Set(exercise.wordBank.map((_, index) => index));
+    const unusedTokenIds = new Set(exercise.wordBank.map(({ id }) => id));
     for (const token of exercise.answerTokens) {
-      const index = [...unusedIndexes].find((candidate) => exercise.wordBank[candidate] === token);
-      assert.notEqual(index, undefined, `${exercise.id} exposes answer token ${token}`);
-      response = toggleWordBankItem(response, { index, value: exercise.wordBank[index] });
-      unusedIndexes.delete(index);
+      const bankToken = exercise.wordBank.find((candidate) => (
+        unusedTokenIds.has(candidate.id) && candidate.value === token
+      ));
+      assert.notEqual(bankToken, undefined, `${exercise.id} exposes answer token ${token}`);
+      response = toggleWordBankItem(response, bankToken);
+      unusedTokenIds.delete(bankToken.id);
     }
   } else {
     assert.ok(exercise.choices.includes(exercise.answer), `${exercise.id} exposes the correct choice`);

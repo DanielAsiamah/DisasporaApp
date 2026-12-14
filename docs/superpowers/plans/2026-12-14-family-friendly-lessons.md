@@ -18,6 +18,9 @@
 - Read Expo SDK 58 versioned documentation before changing Expo APIs.
 - Keep family mode optional and do not claim legal compliance.
 - Make each increment independently testable and push it to both maintained branches.
+- Bound every first lesson to 2–4 new concepts and 6–10 short interactions, with no sentence build or four-pair unfamiliar matching.
+- Prefer repeated exposure over inserting a separate study card before every graded exercise.
+- Record every changed test assertion in `docs/quality/family-friendly-assertion-changes.md` with the preserved invariant and obsolete assumption.
 
 ## Review Focus
 

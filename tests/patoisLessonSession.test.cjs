@@ -6,9 +6,42 @@ const {
   evaluateExerciseResponse,
   isResponseReady,
   isUnscoredExercise,
+  normalizeAnswer,
   selectMatchItem,
   toggleWordBankItem,
 } = require('../src/lessonEngine/patoisLessonSession.cjs');
+
+const {
+  buildWordBank,
+  stableShuffle,
+} = require('../src/lessonEngine/patoisLessonSteps.cjs');
+
+test('answer normalization preserves scripts and meaningful diacritics by default', () => {
+  assert.equal(normalizeAnswer('  مَرْحَبًا!  '), 'مَرْحَبًا');
+  assert.notEqual(normalizeAnswer('مَرْحَبًا'), normalizeAnswer('مرحبا'));
+  assert.equal(normalizeAnswer('Café'), 'café');
+  assert.notEqual(normalizeAnswer('Café'), normalizeAnswer('Cafe'));
+  assert.equal(normalizeAnswer('Café', { foldDiacritics: true }), normalizeAnswer('Cafe'));
+});
+
+test('answer normalization keeps apostrophes meaningful while accepting typographic variants', () => {
+  assert.equal(normalizeAnswer('’Sak pase?’'), "'sak pase'");
+  assert.equal(normalizeAnswer('Mwen pa konnen'), 'mwen pa konnen');
+  assert.notEqual(normalizeAnswer("don't"), normalizeAnswer('dont'));
+  assert.equal(normalizeAnswer('don’t'), normalizeAnswer("don't"));
+});
+
+test('word-bank tokens have stable unique identities even when visible values repeat', () => {
+  const first = buildWordBank('go go', ['now'], 'repeat-seed');
+  const second = buildWordBank('go go', ['now'], 'repeat-seed');
+  const repeated = first.filter(({ value }) => value === 'go');
+
+  assert.deepEqual(first, second);
+  assert.equal(repeated.length, 2);
+  assert.equal(new Set(first.map(({ id }) => id)).size, first.length);
+  assert.notEqual(repeated[0].id, repeated[1].id);
+  assert.deepEqual(stableShuffle(['a', 'b', 'c', 'd'], 'course-topic'), stableShuffle(['a', 'b', 'c', 'd'], 'course-topic'));
+});
 
 test('only vocabulary study cards bypass scoring', () => {
   assert.equal(isUnscoredExercise({ type: 'vocabulary-card' }), true);
@@ -54,25 +87,25 @@ test('a matching response completes only after every pair is accepted', () => {
   assert.equal(evaluateExerciseResponse(exercise, { matchedPairIds: ['yes', 'no'] }), true);
 });
 
-test('word-bank items move into and out of the answer tray by stable index', () => {
+test('word-bank items move into and out of the answer tray by stable token id', () => {
   const initial = createExerciseResponse({ type: 'sentence-build' });
-  const first = toggleWordBankItem(initial, { index: 1, value: 'name' });
-  const second = toggleWordBankItem(first, { index: 0, value: 'Mi' });
-  const removed = toggleWordBankItem(second, { index: 1, value: 'name' });
+  const first = toggleWordBankItem(initial, { id: 'token-name', value: 'name' });
+  const second = toggleWordBankItem(first, { id: 'token-mi', value: 'Mi' });
+  const removed = toggleWordBankItem(second, { id: 'token-name', value: 'name' });
 
   assert.deepEqual(second.builtWords, [
-    { index: 1, value: 'name' },
-    { index: 0, value: 'Mi' },
+    { id: 'token-name', value: 'name' },
+    { id: 'token-mi', value: 'Mi' },
   ]);
-  assert.deepEqual(removed.builtWords, [{ index: 0, value: 'Mi' }]);
+  assert.deepEqual(removed.builtWords, [{ id: 'token-mi', value: 'Mi' }]);
 });
 
 test('sentence and word-tray evaluation uses the learner order fairly', () => {
   const exercise = { type: 'sentence-build', answer: 'Mi name' };
   assert.equal(evaluateExerciseResponse(exercise, {
-    builtWords: [{ index: 4, value: 'Mi' }, { index: 1, value: 'name' }],
+    builtWords: [{ id: 'mi', value: 'Mi' }, { id: 'name', value: 'name' }],
   }), true);
   assert.equal(evaluateExerciseResponse(exercise, {
-    builtWords: [{ index: 1, value: 'name' }, { index: 4, value: 'Mi' }],
+    builtWords: [{ id: 'name', value: 'name' }, { id: 'mi', value: 'Mi' }],
   }), false);
 });

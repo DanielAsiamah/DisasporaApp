@@ -8,6 +8,10 @@ Teach first, practise second, review later. A graded question must not contain u
 
 ## Beginner lesson contract
 
+The first lesson in every supported course introduces 2–4 concepts and contains 6–10 short interactions intended to take 2–3 minutes. It presents one concept at a time, repeats introduced vocabulary, and excludes sentence construction and simultaneous four-phrase matching. Later lessons may increase complexity only after prerequisite exposure exists.
+
+Illustration-led introductions use large original artwork and minimal text. Optional replay and slow-pronunciation controls never block progress. The same progression rules apply to every supported language while preserving each language's verified content and writing system.
+
 - Introduce one concept at a time with target form, explicit meaning, image when available, and optional replayable audio.
 - Teach 2–4 new concepts through 6–10 short interactions before recall and celebration.
 - Recognition starts with two choices and grows to at most four when appropriate.
