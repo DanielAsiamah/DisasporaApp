@@ -10,6 +10,41 @@ const {
   tokenizeAnswer,
 } = require('../src/lessonEngine/patoisLessonSteps.cjs');
 
+function gradedConceptIds(exercise) {
+  if (exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS) {
+    return exercise.pairs.map(({ conceptId }) => conceptId);
+  }
+  return exercise.conceptId ? [exercise.conceptId] : [];
+}
+
+function assertTeachBeforePractice(exercises) {
+  const introduced = new Set();
+  for (const exercise of exercises) {
+    if (exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD) {
+      introduced.add(exercise.conceptId);
+      continue;
+    }
+    for (const conceptId of gradedConceptIds(exercise)) {
+      assert.ok(introduced.has(conceptId), `${conceptId} was graded before its study card`);
+    }
+  }
+}
+
+test('a fresh learner is explicitly taught every concept before any graded Patois interaction', () => {
+  const exercises = buildPatoisTopicExercises('getting-started', {
+    concepts: CONCEPTS,
+    vocabulary: JAMAICAN_PATOIS_VOCABULARY,
+    hasAudio: () => false,
+    hasImage: () => false,
+  });
+
+  assertTeachBeforePractice(exercises);
+  assert.ok(exercises.some(({ type }) => type === LESSON_EXERCISE_TYPES.MATCH_PAIRS));
+  assert.ok(exercises.some(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD));
+  assert.ok(exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD)
+    .every(({ imageConceptId }) => imageConceptId));
+});
+
 test('the starter topic keeps rich silent interactions without forcing an obvious translation card', () => {
   const exercises = buildPatoisTopicExercises('getting-started', {
     concepts: CONCEPTS,
@@ -159,7 +194,7 @@ test('image choice is generated only from a complete set of mapped workbook conc
     meaning: 'good afternoon',
   });
   assert.equal(withoutEnoughImages.some(({ type }) => type === LESSON_EXERCISE_TYPES.IMAGE_CHOICE), false);
-  assert.equal(withoutEnoughImages.some(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD), false);
+  assert.equal(withoutEnoughImages.some(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD), true);
 
   for (const missing of ['meaning', 'localized']) {
     const steps = buildPatoisTopicExercises('easy-greetings', {
@@ -169,8 +204,10 @@ test('image choice is generated only from a complete set of mapped workbook conc
         ? { ...row, localized: '  ' } : row),
       hasImage: conceptId => mappedConceptIds.has(conceptId),
     });
-    assert.ok(steps.every(({ type }) => ![LESSON_EXERCISE_TYPES.IMAGE_CHOICE, LESSON_EXERCISE_TYPES.VOCABULARY_CARD].includes(type)),
-      `Incomplete ${missing} must not count toward a four-picture set`);
+    assert.ok(steps.every(step => !(
+      step.conceptId === 'good-afternoon'
+      && [LESSON_EXERCISE_TYPES.IMAGE_CHOICE, LESSON_EXERCISE_TYPES.VOCABULARY_CARD].includes(step.type)
+    )), `Incomplete ${missing} must not create a teaching or image step`);
   }
 });
 
@@ -193,7 +230,7 @@ test('every Patois topic receives two distinct visual questions without losing i
     const studyCards = withImages.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
 
     assert.equal(imageChoices.length, 2, `${topicId} should contain two visual questions`);
-    assert.equal(studyCards.length, imageChoices.length, `${topicId} should teach each visual concept first`);
+    assert.ok(studyCards.length >= imageChoices.length, `${topicId} should teach every graded concept`);
     assert.equal(
       new Set(imageChoices.map(({ answer }) => answer)).size,
       2,
@@ -205,8 +242,10 @@ test('every Patois topic receives two distinct visual questions without losing i
     );
     for (const imageChoice of imageChoices) {
       const choiceIndex = withImages.indexOf(imageChoice);
-      assert.equal(withImages[choiceIndex - 1]?.type, LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
-      assert.equal(withImages[choiceIndex - 1]?.conceptId, imageChoice.conceptId);
+      assert.ok(withImages.slice(0, choiceIndex).some(step => (
+        step.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD
+        && step.conceptId === imageChoice.conceptId
+      )), `${topicId}/${imageChoice.conceptId} should be introduced before its picture question`);
     }
     for (const buildType of [LESSON_EXERCISE_TYPES.SENTENCE_BUILD, LESSON_EXERCISE_TYPES.WORD_TRAY]) {
       assert.ok(

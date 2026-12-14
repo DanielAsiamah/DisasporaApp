@@ -417,7 +417,9 @@ function VocabularyCardExercise({ compact, exercise, imageRegistry, controller, 
     <View style={[styles.studyCard, compact && styles.studyCardCompact]} testID="vocabulary-study-card">
       <View accessible accessibilityLabel={presentation.accessibilityLabel} style={[styles.studyContent, compact && styles.studyContentCompact]}>
         <Text style={[styles.speakerName, styles.studyCaptionColor]}>{presentation.eyebrow}</Text>
-        <Image accessible={false} resizeMode="contain" source={imageRegistry[exercise.imageConceptId]} style={[styles.studyImage, compact && styles.studyImageCompact]} />
+        {imageRegistry[exercise.imageConceptId] ? (
+          <Image accessible={false} resizeMode="contain" source={imageRegistry[exercise.imageConceptId]} style={[styles.studyImage, compact && styles.studyImageCompact]} />
+        ) : null}
         <Text style={[styles.studyWord, compact && styles.studyWordCompact, { writingDirection: getAnswerTextDirection(presentation.localized) }]}>
           {presentation.localized}
         </Text>

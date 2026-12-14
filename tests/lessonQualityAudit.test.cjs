@@ -194,11 +194,12 @@ test('course reports count topics, exercises, and interaction types deterministi
   });
 
   assert.equal(report.topicCount, 4);
-  assert.equal(report.exerciseCount, 24);
+  assert.equal(report.exerciseCount, 36);
   assert.deepEqual(report.typeCounts, {
     'match-pairs': 4,
     'sentence-build': 2,
     'translate-choice': 12,
+    'vocabulary-card': 12,
     'word-tray': 6,
   });
 });

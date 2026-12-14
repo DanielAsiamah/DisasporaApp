@@ -106,8 +106,16 @@ test('runtime curriculum adapters expose only workbook-generated content', () =>
   for (const exercise of runtimeSteps) {
     const source = workbookById.get(exercise.sourceStepId);
     assert.ok(source, `${exercise.id} must trace to a real workbook step`);
-    assert.equal(exercise.answer, source.answer);
-    assert.equal(exercise.conceptId ?? null, source.conceptId);
+    if (exercise.type === 'vocabulary-card') {
+      assert.ok(exercise.localized && exercise.meaning);
+    } else {
+      assert.equal(exercise.answer, source.answer);
+    }
+    if (exercise.type === 'vocabulary-card' && source.exerciseType === 'match-pairs') {
+      assert.ok(source.conceptRefs.includes(exercise.conceptId));
+    } else {
+      assert.equal(exercise.conceptId ?? null, source.conceptId);
+    }
     if (exercise.pairs) {
       const pairIds = exercise.pairs.map(pair => pair.conceptId);
       assert.ok(pairIds.length >= 2);

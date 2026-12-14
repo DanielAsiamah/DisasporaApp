@@ -21,6 +21,10 @@ const swahiliTopics = GENERATED_CURRICULUM.topics
   .sort((left, right) => left.order - right.order);
 
 function completeCorrectly(exercise) {
+  if (exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD) {
+    assert.ok(exercise.localized && exercise.meaning, `${exercise.id} teaches a complete concept`);
+    return;
+  }
   let response = createExerciseResponse(exercise);
   assert.equal(isResponseReady(exercise, response), false, `${exercise.id} starts unanswered`);
 

@@ -74,7 +74,10 @@ test('Igbo preview opens its master-workbook lessons while ordinary access stays
   for (const topic of topics) {
     const exercises = buildCourseTopicExercises('igbo', topic.id, { hasAudio: () => false });
     assert.ok(exercises.length >= 4, topic.id);
-    assert.ok(exercises.every(exercise => exercise.prompt && exercise.answer), topic.id);
+    assert.ok(exercises.every(exercise => (
+      exercise.prompt
+      && (exercise.type === 'vocabulary-card' ? exercise.localized && exercise.meaning : exercise.answer)
+    )), topic.id);
   }
 });
 

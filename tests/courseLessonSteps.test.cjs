@@ -14,21 +14,48 @@ const swahiliVocabulary = GENERATED_CURRICULUM.courseVocabulary
 const igboVocabulary = GENERATED_CURRICULUM.courseVocabulary
   .filter(({ courseId }) => courseId === 'igbo');
 
+function assertCourseTeachesBeforePractice(courseId, topicId, exercises) {
+  const introduced = new Set();
+  for (const exercise of exercises) {
+    if (exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD) {
+      introduced.add(exercise.conceptId);
+      continue;
+    }
+    const conceptIds = exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS
+      ? exercise.pairs.map(({ conceptId }) => conceptId)
+      : [exercise.conceptId].filter(Boolean);
+    for (const conceptId of conceptIds) {
+      assert.ok(introduced.has(conceptId), `${courseId}/${topicId} graded unseen ${conceptId}`);
+    }
+  }
+}
+
+test('every sourced course teaches each verified concept before grading it', () => {
+  for (const courseId of ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo', 'aave']) {
+    const curriculum = require('../src/data/runtimeCurriculum.cjs').getRuntimeCurriculum(courseId);
+    for (const topic of curriculum.topics.filter(candidate => candidate.courseId === courseId)) {
+      const exercises = buildCourseTopicExercises(courseId, topic.id, { hasAudio: () => false });
+      assertCourseTeachesBeforePractice(courseId, topic.id, exercises);
+    }
+  }
+});
+
 test('Swahili starts with source-backed phrases instead of weak isolated starter words', () => {
   const exercises = buildCourseTopicExercises('swahili', 'getting-started', {
     vocabulary: swahiliVocabulary,
     hasAudio: () => false,
   });
+  const graded = exercises.filter(({ type }) => type !== LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
 
-  assert.equal(exercises.length, 3);
-  assert.deepEqual(exercises.map(({ type }) => type), [
+  assert.equal(graded.length, 3);
+  assert.deepEqual(graded.map(({ type }) => type), [
     LESSON_EXERCISE_TYPES.MATCH_PAIRS,
     LESSON_EXERCISE_TYPES.SENTENCE_BUILD,
     LESSON_EXERCISE_TYPES.WORD_TRAY,
   ]);
-  assert.ok(exercises[0].pairs.every(({ localized }) => localized.split(/\s+/).length >= 2));
-  assert.equal(exercises[1].answer, 'Nimefurahi kukutana nawe');
-  assert.equal(exercises[2].answer, 'long time no see');
+  assert.ok(graded[0].pairs.every(({ localized }) => localized.split(/\s+/).length >= 2));
+  assert.equal(graded[1].answer, 'Nimefurahi kukutana nawe');
+  assert.equal(graded[2].answer, 'long time no see');
   assert.doesNotMatch(JSON.stringify(exercises), /\b(?:Nuh|Mebbe|Awright)\b/);
 });
 
@@ -140,7 +167,7 @@ test('every available Igbo lesson uses only same-course mapped artwork for two v
     const studyCards = exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
 
     assert.equal(visuals.length, 2, `${topicId} should contain two visual questions`);
-    assert.equal(studyCards.length, visuals.length, `${topicId} should teach both visual concepts`);
+    assert.ok(studyCards.length >= visuals.length, `${topicId} should teach every graded concept`);
     assert.equal(new Set(visuals.map(({ answer }) => answer)).size, 2);
     for (const visual of visuals) {
       const visualIndex = exercises.indexOf(visual);

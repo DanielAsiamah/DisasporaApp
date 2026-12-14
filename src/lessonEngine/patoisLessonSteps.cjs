@@ -149,9 +149,10 @@ function createImageChoiceExercise(step, row, concept, imageConceptIds, conceptB
 }
 
 function createVocabularyCardExercise(step, row, concept) {
+  const sourceStepId = step.sourceStepId || step.id;
   return {
-    id: `${step.id}-study`,
-    sourceStepId: step.sourceStepId || step.id,
+    id: `${step.id}-${step.conceptId}-study`,
+    sourceStepId,
     type: LESSON_EXERCISE_TYPES.VOCABULARY_CARD,
     title: 'New word',
     prompt: `Learn “${row.localized}”`,
@@ -164,6 +165,42 @@ function createVocabularyCardExercise(step, row, concept) {
     audioPath: row.audio,
     primary: false,
   };
+}
+
+function ensureConceptsIntroduced(exercises, { conceptById, vocabularyById }) {
+  const introduced = new Set();
+  const sequenced = [];
+
+  for (const exercise of exercises) {
+    if (exercise.type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD) {
+      if (!introduced.has(exercise.conceptId)) {
+        introduced.add(exercise.conceptId);
+        sequenced.push(exercise);
+      }
+      continue;
+    }
+
+    const conceptIds = exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS
+      ? exercise.pairs.map(({ conceptId }) => conceptId)
+      : [exercise.conceptId].filter(Boolean);
+    for (const conceptId of unique(conceptIds)) {
+      if (introduced.has(conceptId)) continue;
+      const row = vocabularyById.get(conceptId);
+      const concept = conceptById.get(conceptId);
+      if (!row?.localized?.trim() || !concept?.meaning?.trim()) continue;
+      sequenced.push(createVocabularyCardExercise({
+        id: exercise.id,
+        sourceStepId: exercise.sourceStepId || exercise.id,
+        conceptId,
+        primary: false,
+        voiceId: exercise.voiceId,
+      }, row, concept));
+      introduced.add(conceptId);
+    }
+    sequenced.push(exercise);
+  }
+
+  return sequenced;
 }
 
 function isLowValueStandaloneTranslation(courseId, step, row, concept, isListening) {
@@ -416,7 +453,7 @@ function buildCourseTopicExercises(courseId, topicId, {
   });
 
   if (imageChoiceConceptIds.size >= MAX_IMAGE_CHOICES_PER_TOPIC || availableImageConceptIds.length < 4) {
-    return distinctExercises;
+    return ensureConceptsIntroduced(distinctExercises, { conceptById, vocabularyById });
   }
 
   const visualConceptIds = availableImageConceptIds.filter((conceptId) => {
@@ -457,7 +494,10 @@ function buildCourseTopicExercises(courseId, topicId, {
     );
   }
 
-  return [...distinctExercises, ...fallbackImageExercises];
+  return ensureConceptsIntroduced(
+    [...distinctExercises, ...fallbackImageExercises],
+    { conceptById, vocabularyById }
+  );
 }
 
 function buildPatoisTopicExercises(topicId, options = {}) {
@@ -474,6 +514,7 @@ module.exports = {
   LESSON_EXERCISE_TYPES,
   buildCourseTopicExercises,
   buildPatoisTopicExercises,
+  ensureConceptsIntroduced,
   materializeCourseLessonSteps,
   tokenizeAnswer,
 };
