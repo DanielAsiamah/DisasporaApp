@@ -40,6 +40,15 @@ const APPROVED_ASSETS = Object.freeze({
   go: 257710,
   come: 421452,
   play: 369561,
+  friend: 384806,
+  brother: 388801,
+  sister: 399191,
+  student: 540908,
+  doctor: 227185,
+  angry: 475100,
+  scared: 491054,
+  hot: 558396,
+  cold: 539692,
 });
 
 // The roadmap is semantic rather than course-specific. Each language can map

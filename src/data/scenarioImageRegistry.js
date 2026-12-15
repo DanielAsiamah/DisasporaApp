@@ -40,6 +40,15 @@ export const SCENARIO_IMAGE_REGISTRY = Object.freeze({
   go: require('../../assets/images/scenarios/go.png'),
   come: require('../../assets/images/scenarios/come.png'),
   play: require('../../assets/images/scenarios/play.png'),
+  friend: require('../../assets/images/scenarios/friend.png'),
+  brother: require('../../assets/images/scenarios/brother.png'),
+  sister: require('../../assets/images/scenarios/sister.png'),
+  student: require('../../assets/images/scenarios/student.png'),
+  doctor: require('../../assets/images/scenarios/doctor.png'),
+  angry: require('../../assets/images/scenarios/angry.png'),
+  scared: require('../../assets/images/scenarios/scared.png'),
+  hot: require('../../assets/images/scenarios/hot.png'),
+  cold: require('../../assets/images/scenarios/cold.png'),
 });
 
 // Aliases let verified course vocabulary reuse one semantic asset. Keep this
@@ -85,6 +94,13 @@ export const SCENARIO_IMAGE_ALIAS_REGISTRY = Object.freeze({
   move: SCENARIO_IMAGE_REGISTRY.go,
   beckon: SCENARIO_IMAGE_REGISTRY.come,
   playing: SCENARIO_IMAGE_REGISTRY.play,
+  friends: SCENARIO_IMAGE_REGISTRY.friend,
+  learner: SCENARIO_IMAGE_REGISTRY.student,
+  physician: SCENARIO_IMAGE_REGISTRY.doctor,
+  mad: SCENARIO_IMAGE_REGISTRY.angry,
+  afraid: SCENARIO_IMAGE_REGISTRY.scared,
+  heat: SCENARIO_IMAGE_REGISTRY.hot,
+  chilly: SCENARIO_IMAGE_REGISTRY.cold,
 });
 
 export const getScenarioImage = (semanticId) => (
