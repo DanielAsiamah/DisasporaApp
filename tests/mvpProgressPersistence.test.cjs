@@ -8,6 +8,7 @@ const { mergeCompletedTopicIds } = require('../src/lessonEngine/topicProgress.cj
 const {
   createMutationProgressSnapshot,
   createProgressSnapshot,
+  getConceptExposureForKey,
   getCompletedTopicIdsForKey,
   isProgressSnapshotCurrent,
 } = require('../src/lessonEngine/mvpProgressState.cjs');
@@ -25,6 +26,17 @@ test('local and Firestore topic progress merge in curriculum order and reject st
     mergeCompletedTopicIds(TOPICS, ['easy-greetings', 'removed-topic'], ['getting-started', 'easy-greetings']),
     ['getting-started', 'easy-greetings']
   );
+});
+
+test('identity-keyed progress preserves additive concept exposure', () => {
+  const key = 'diaspora:mvp-topics:v1:aisha:swahili';
+  const exposure = { schemaVersion: 1, courseId: 'swahili', concepts: { hello: { stage: 'introduced' } } };
+  const snapshot = createProgressSnapshot(key, ['getting-started'], { conceptExposure: exposure });
+  const mutation = createMutationProgressSnapshot(snapshot, key, ['getting-started', 'easy-greetings']);
+
+  assert.equal(getConceptExposureForKey(snapshot, key), exposure);
+  assert.equal(mutation.conceptExposure, exposure);
+  assert.equal(getConceptExposureForKey(snapshot, 'another-key'), null);
 });
 
 test('MVP shell hydrates progress through the authenticated UID-aware Firestore loader', () => {

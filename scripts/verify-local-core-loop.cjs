@@ -100,6 +100,21 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       await page.getByText(currentStep, { exact: true }).waitFor({ state: 'detached' });
       await currentHeartCount(parseInt(hearts, 10));
     }
+    async function studyVisibleCards(candidates) {
+      const card = page.getByTestId('vocabulary-study-card');
+      await Promise.race([
+        card.waitFor({ state: 'visible' }),
+        page.getByRole('radio').first().waitFor({ state: 'visible' }),
+      ]);
+      while (await card.isVisible().catch(() => false)) {
+        const text = await card.innerText();
+        const exercise = candidates.find(candidate => (
+          text.includes(candidate.localized) && text.includes(candidate.meaning)
+        ));
+        if (!exercise) throw new Error(`Unexpected study card: ${text.slice(0, 120)}`);
+        await studyCard(exercise);
+      }
+    }
     async function refillHeartsIfEmpty() {
       const emptyDialog = page.getByRole('heading', { name: 'Your hearts need a refill', exact: true });
       if (!await emptyDialog.isVisible().catch(() => false)) return;
@@ -251,7 +266,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const firstHintExercise = introductorySteps[firstScoredIndex];
     const leadingCards = introductorySteps.slice(0, firstScoredIndex);
     activeAuditTopicId = topics[0].id;
-    for (const card of leadingCards) await studyCard(card);
+    await studyVisibleCards(leadingCards);
     let selectedResponse;
     if (firstHintExercise.choices || firstHintExercise.imageChoices) {
       const radio = page.getByRole('radio').first();
@@ -286,22 +301,33 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     await page.getByText(`0 of ${topics.length} topics complete`, { exact: true }).waitFor();
     await page.getByLabel('0 experience points', { exact: true }).waitFor();
     await page.getByRole('button', { name: firstLessonName }).click();
-    for (const card of leadingCards) await studyCard(card);
+    const returningSteps = buildCourseTopicExercises(courseId, topics[0].id, {
+      concepts: curriculum.concepts,
+      vocabulary: curriculum.courseVocabulary.filter(row => row.courseId === courseId),
+      hasAudio: () => false,
+      hasImage: hasCourseImage,
+      introducedConceptIds: leadingCards.map(card => card.conceptId),
+    });
+    const returningFirstScoredIndex = returningSteps.findIndex(exercise => !isUnscoredExercise(exercise));
+    const returningFirstHintExercise = returningSteps[returningFirstScoredIndex];
+    const returningLeadingCards = returningSteps.slice(0, returningFirstScoredIndex);
+    const consumedReturningCardIds = new Set(returningLeadingCards.map(card => card.id));
+    await studyVisibleCards(returningLeadingCards);
     if (await page.getByRole('radio', { checked: true }).count()
       || await page.getByRole('button', { name: /, selected$/ }).count()
       || await page.getByText('1 word placed', { exact: true }).count()) {
       throw new Error('An intentionally exited lesson must restart with a fresh response.');
     }
-    if (!firstHintExercise?.studyPhrase || !firstHintExercise?.studyTranslation) {
+    if (!returningFirstHintExercise?.studyPhrase || !returningFirstHintExercise?.studyTranslation) {
       throw new Error('The first lesson exercise must expose a verified phrase hint.');
     }
     const firstHintButton = page.getByRole('button', {
-      name: `Show translation of ${firstHintExercise.studyPhrase}`,
+      name: `Show translation of ${returningFirstHintExercise.studyPhrase}`,
       exact: true,
     });
     await firstHintButton.click();
     const phraseHintBubble = page.getByTestId('phrase-translation-bubble');
-    await phraseHintBubble.getByText(firstHintExercise.studyTranslation, { exact: true }).waitFor();
+    await phraseHintBubble.getByText(returningFirstHintExercise.studyTranslation, { exact: true }).waitFor();
     await phraseHintBubble.getByText('Full meaning', { exact: true }).waitFor();
     await page.screenshot({ path: `outputs/browser-smoke/phrase-hint-${courseId}.png` });
     await firstHintButton.click();
@@ -340,14 +366,16 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       : topics.slice(0, Math.min(requestedTopicCount, topics.length));
     let totalXp = 0;
     const seenGuides = new Set();
+    const auditIntroducedConceptIds = new Set(leadingCards.map(card => card.conceptId));
     for (const [topicIndex, topic] of testedTopics.entries()) {
     activeAuditTopicId = topic.id;
-    const exercises = buildCourseTopicExercises(courseId, topic.id, {
-      concepts: curriculum.concepts,
-      vocabulary: curriculum.courseVocabulary.filter(row => row.courseId === courseId),
-      hasAudio: () => false,
-      hasImage: hasCourseImage,
-    });
+    const exercises = topicIndex === 0 ? returningSteps : buildCourseTopicExercises(courseId, topic.id, {
+        concepts: curriculum.concepts,
+        vocabulary: curriculum.courseVocabulary.filter(row => row.courseId === courseId),
+        hasAudio: () => false,
+        hasImage: hasCourseImage,
+        introducedConceptIds: [...auditIntroducedConceptIds],
+      });
     const scoredExercises = exercises.filter(exercise => !isUnscoredExercise(exercise));
     const expectedXp = scoredExercises.length * CORRECT_ANSWER_XP;
     const first = scoredExercises[0];
@@ -378,7 +406,7 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     }
     for (const [stepIndex, exercise] of testSequence.entries()) {
       if (isUnscoredExercise(exercise)) {
-        if (topicIndex !== 0 || stepIndex >= firstScoredIndex) await studyCard(exercise);
+        if (topicIndex !== 0 || !consumedReturningCardIds.has(exercise.id)) await studyCard(exercise);
         continue;
       }
       const speakingGuide = await checkGuideImage('lesson-prompt-guide');
@@ -551,6 +579,10 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     await page.getByLabel(`${expectedXp} XP saved this lesson`, { exact: true }).waitFor();
     await page.getByLabel(`${expectedAccuracy} percent accuracy across ${checkedAnswers} checked answers`, { exact: true }).waitFor();
     console.log(JSON.stringify({ stage: 'completion', text: await page.locator('body').innerText() }));
+    exercises.forEach((completedExercise) => {
+      if (completedExercise.conceptId) auditIntroducedConceptIds.add(completedExercise.conceptId);
+      completedExercise.pairs?.forEach(({ conceptId }) => auditIntroducedConceptIds.add(conceptId));
+    });
     totalXp += expectedXp;
     console.log(`Completed ${topic.id}: ${exercises.length} exercises + ${missedExercises.length} recall questions, ${expectedXp} XP saved.`);
     if (topicIndex + 1 < testedTopics.length) {

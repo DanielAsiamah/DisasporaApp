@@ -171,8 +171,8 @@ function createVocabularyCardExercise(step, row, concept) {
   };
 }
 
-function ensureConceptsIntroduced(exercises, { conceptById, vocabularyById }) {
-  const introduced = new Set();
+function ensureConceptsIntroduced(exercises, { conceptById, introducedConceptIds = [], vocabularyById }) {
+  const introduced = new Set(introducedConceptIds);
   const sequenced = [];
 
   for (const exercise of exercises) {
@@ -218,7 +218,8 @@ function isFirstCourseTopic(courseId, topicId) {
   }
 }
 
-function buildBeginnerFirstLesson(exercises, { conceptById, hasAudio = () => false, vocabularyById }) {
+function buildBeginnerFirstLesson(exercises, { conceptById, hasAudio = () => false, introducedConceptIds = [], vocabularyById }) {
+  const previouslyIntroduced = new Set(introducedConceptIds);
   const orderedConceptIds = unique(exercises.flatMap((exercise) => (
     exercise.type === LESSON_EXERCISE_TYPES.MATCH_PAIRS
       ? exercise.pairs.map(({ conceptId }) => conceptId)
@@ -277,7 +278,7 @@ function buildBeginnerFirstLesson(exercises, { conceptById, hasAudio = () => fal
       studyPhrase: row.localized,
       studyTranslation: concept.meaning,
     };
-    return [studyCard, recognition];
+    return previouslyIntroduced.has(conceptId) ? [recognition] : [studyCard, recognition];
   });
 }
 
@@ -442,6 +443,7 @@ function buildCourseTopicExercises(courseId, topicId, {
   lessonSteps = getRuntimeCurriculum(courseId).lessonSteps,
   hasAudio = () => false,
   hasImage = () => false,
+  introducedConceptIds = [],
 } = {}) {
   const conceptById = new Map(concepts.map((concept) => [concept.id, concept]));
   const vocabularyById = new Map(vocabulary.map((row) => [row.conceptId, row]));
@@ -474,9 +476,9 @@ function buildCourseTopicExercises(courseId, topicId, {
   ]).filter(id => vocabularyById.get(id)?.localized?.trim() && conceptById.get(id)?.meaning?.trim() && hasImage(id));
   const imageChoiceConceptIds = new Set();
   const finalizeExercises = (candidateExercises) => {
-    const sequenced = ensureConceptsIntroduced(candidateExercises, { conceptById, vocabularyById });
+    const sequenced = ensureConceptsIntroduced(candidateExercises, { conceptById, introducedConceptIds, vocabularyById });
     return isFirstCourseTopic(courseId, topicId)
-      ? buildBeginnerFirstLesson(sequenced, { conceptById, hasAudio, vocabularyById })
+      ? buildBeginnerFirstLesson(sequenced, { conceptById, hasAudio, introducedConceptIds, vocabularyById })
       : sequenced;
   };
 
@@ -588,6 +590,7 @@ function buildPatoisTopicExercises(topicId, options = {}) {
     lessonSteps: options.lessonSteps || DEFAULT_STEPS,
     hasAudio: options.hasAudio || (() => false),
     hasImage: options.hasImage || (() => false),
+    introducedConceptIds: options.introducedConceptIds || [],
   });
 }
 

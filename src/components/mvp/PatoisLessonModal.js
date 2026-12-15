@@ -492,7 +492,7 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
   );
 }
 
-export default function PatoisLessonModal({ courseId = 'jamaican-patois', heartsPresentation = { accessibilityLabel: '5 of 5 hearts remaining', countLabel: '5', segments: [true, true, true, true, true] }, onAdvance, onAwardCorrectAnswerXp, onClose, onCloseOutOfHearts, onComplete, onMistake, onRefillHearts, onWrongAnswer, previewCourseId = null, showOutOfHearts = false, soundEffectsEnabled = true, timeUntilNextHeartMs = 0, topic, visible }) {
+export default function PatoisLessonModal({ courseId = 'jamaican-patois', heartsPresentation = { accessibilityLabel: '5 of 5 hearts remaining', countLabel: '5', segments: [true, true, true, true, true] }, introducedConceptIds = [], onAdvance, onAwardCorrectAnswerXp, onClose, onCloseOutOfHearts, onComplete, onExposure, onMistake, onRefillHearts, onWrongAnswer, previewCourseId = null, showOutOfHearts = false, soundEffectsEnabled = true, timeUntilNextHeartMs = 0, topic, visible }) {
   const { height } = useWindowDimensions();
   const compactStudyCard = height <= 600;
   const requestedCourse = getCourseById(courseId);
@@ -516,6 +516,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     () => (conceptId) => hasApprovedCourseAudio(runtimeCourseId, conceptId),
     [runtimeCourseId]
   );
+  const initialIntroducedConceptIds = useRef(introducedConceptIds).current;
   const exercises = useMemo(() => {
     if (!topic || !runtimeCourseId) return [];
     if (Array.isArray(topic?.exerciseOverrides)) return topic.exerciseOverrides;
@@ -525,8 +526,9 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
       vocabulary,
       hasAudio: hasCourseAudio,
       hasImage: conceptId => Boolean(imageRegistry[conceptId]),
+      introducedConceptIds: initialIntroducedConceptIds,
     });
-  }, [curriculum, hasCourseAudio, imageRegistry, runtimeCourseId, topic, vocabulary]);
+  }, [curriculum, hasCourseAudio, imageRegistry, initialIntroducedConceptIds, runtimeCourseId, topic, vocabulary]);
   const [mistakeIds, setMistakeIds] = useState([]);
   const [reviewStarted, setReviewStarted] = useState(false);
   const reviewExercises = useMemo(() => buildMistakeReview(exercises, mistakeIds), [exercises, mistakeIds]);
@@ -547,6 +549,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
   const matchAttempt = useRef(0);
   const lessonAttemptId = useRef(null);
   const pendingXpReward = useRef(null);
+  const pendingExposureEvents = useRef([]);
   const xpRequestGeneration = useRef(0);
   const exercise = lessonExercises[index];
   const isMistakePractice = index >= exercises.length && reviewStarted;
@@ -592,6 +595,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     setLessonSummary(createLessonSummary());
     setMatchMessage('');
     setXpAwardStatus(null);
+    pendingExposureEvents.current = [];
     celebration.setValue(0);
   }, [audio, audioEventGate, celebration, exercises, topic?.id, visible]);
 
@@ -614,6 +618,8 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     setExitRequested(false);
     xpRequestGeneration.current += 1;
     audio.dispatch({ event: 'lesson-exit' });
+    pendingExposureEvents.current.forEach((event) => onExposure?.(event));
+    pendingExposureEvents.current = [];
     onClose();
   }
 
@@ -697,6 +703,10 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     setFeedback(correct ? 'correct' : 'incorrect');
     AccessibilityInfo.announceForAccessibility(getFeedbackAnnouncement(correct, exercise));
     if (correct) {
+      const exposureType = topic.isAdaptiveReview ? 'review' : isMistakePractice ? 'recall' : 'practised';
+      const conceptIds = exercise.pairs?.map(({ conceptId }) => conceptId)
+        || [exercise.conceptId].filter(Boolean);
+      conceptIds.forEach((conceptId) => pendingExposureEvents.current.push({ conceptId, type: exposureType, at: Date.now() }));
       const rewardFields = {
         ...buildCorrectAnswerRewardRecord({
           attemptId: lessonAttemptId.current,
@@ -735,6 +745,9 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
       setXpAwardStatus(null);
       return;
     }
+    if (isUnscoredExercise(exercise) && exercise.conceptId) {
+      pendingExposureEvents.current.push({ conceptId: exercise.conceptId, type: 'introduced', at: Date.now() });
+    }
     audio.dispatch({ event: 'step-change' });
     let nextSequence = lessonExercises;
     if (!reviewStarted && index === exercises.length - 1 && reviewExercises.length) {
@@ -746,6 +759,8 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     }
     if (index >= nextSequence.length - 1) {
       setFinished(true);
+      pendingExposureEvents.current.forEach((event) => onExposure?.(event));
+      pendingExposureEvents.current = [];
       onComplete(topic.id, { mistakeExerciseIds: mistakeIds });
       return;
     }

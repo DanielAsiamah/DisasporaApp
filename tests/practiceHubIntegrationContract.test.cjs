@@ -11,7 +11,7 @@ test('home shell wires Progress into Practice and Practice into the persisted re
   assert.match(source, /activeTab === 'practice'[\s\S]*?<PracticeHub/s);
   assert.match(source, /onPractice=\{\(\) => setActiveTab\('practice'\)\}/);
   assert.match(source, /onStart=\{startPractice\}/);
-  assert.match(source, /setActiveTopic\(practiceTopic\)/);
+  assert.match(source, /openTopic\(practiceTopic\)/);
   assert.match(source, /setActiveTab\('learn'\)/);
 });
 

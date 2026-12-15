@@ -75,3 +75,16 @@ test('fresh-profile browser audit can inspect three lessons and selects word tok
   assert.match(runner, /used\.add\(bankToken\.id\)/);
   assert.doesNotMatch(runner, /word === token/);
 });
+
+test('browser regression follows the returning learner sequence after an interrupted lesson', () => {
+  const runner = fs.readFileSync(path.join(root, 'scripts', 'verify-local-core-loop.cjs'), 'utf8');
+
+  assert.match(runner, /introducedConceptIds: leadingCards\.map\(card => card\.conceptId\)/);
+  assert.match(runner, /const returningFirstHintExercise = returningSteps\[returningFirstScoredIndex\]/);
+  assert.match(runner, /topicIndex === 0 \? returningSteps/);
+  assert.match(runner, /consumedReturningCardIds\.has\(exercise\.id\)/);
+  assert.match(runner, /const auditIntroducedConceptIds = new Set/);
+  assert.match(runner, /introducedConceptIds: \[\.\.\.auditIntroducedConceptIds\]/);
+  assert.match(runner, /auditIntroducedConceptIds\.add\(completedExercise\.conceptId\)/);
+  assert.match(runner, /Unexpected study card/);
+});

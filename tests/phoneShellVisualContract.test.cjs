@@ -198,7 +198,8 @@ test('the lesson completion screen can launch the next unlocked topic directly f
   assert.match(modalSource, /completeActions:\s*\{/);
   assert.match(modalSource, /secondaryButton:\s*\{/);
   assert.match(modalSource, /secondaryButtonText:\s*\{/);
-  assert.match(homeSource, /<PatoisLessonModal[\s\S]*onAdvance=\{setActiveTopic\}[\s\S]*visible=\{Boolean\(activeTopic\) && progressReady\}/);
+  assert.match(homeSource, /const openTopic = useCallback\(\(topic\) => \{[\s\S]*exerciseOverrides: topic\.exerciseOverrides \|\| exercisesByTopic\.get\(topic\.id\)[\s\S]*\}, \[exercisesByTopic\]\)/);
+  assert.match(homeSource, /<PatoisLessonModal[\s\S]*onAdvance=\{openTopic\}[\s\S]*visible=\{Boolean\(activeTopic\) && progressReady\}/);
 });
 
 test('the lesson completion screen scrolls safely on short phones while preserving a centered celebration card', () => {
@@ -318,7 +319,7 @@ test('the Learn shell surfaces the active topic in a dedicated current-focus car
 
   assert.match(source, /function getTopicFocusDescription\(topic\)/);
   assert.match(source, /const activeLearnTopic = \(hasAdaptiveReview \? adaptiveReviewTopic : null\)[\s\S]*?\|\| topicStates\.find\(\(topic\) => topic\.id === coreLoopView\.activeCard\?\.id\)[\s\S]*?\|\| topicStates\.find\(\(topic\) => topic\.state === ['"]active['"]\)[\s\S]*?\|\| topicStates\[0\][\s\S]*?\|\| null/s);
-  assert.match(source, /<Pressable\s+accessibilityHint=\{currentFocusHint\}[\s\S]*?disabled=\{!progressReady \|\| !activeLearnTopic\}[\s\S]*?onPress=\{\(\) => progressReady && activeLearnTopic && setActiveTopic\(activeLearnTopic\)\}[\s\S]*?style=\{styles\.currentFocusCard\}\s*>/s);
+  assert.match(source, /<Pressable\s+accessibilityHint=\{currentFocusHint\}[\s\S]*?disabled=\{!progressReady \|\| !activeLearnTopic\}[\s\S]*?onPress=\{\(\) => progressReady && activeLearnTopic && openTopic\(activeLearnTopic\)\}[\s\S]*?style=\{styles\.currentFocusCard\}\s*>/s);
   assert.match(source, /<Text style=\{styles\.currentFocusEyebrow\}>CURRENT FOCUS<\/Text>/);
   assert.match(source, /<Text style=\{styles\.currentFocusTitle\}>\{currentFocusTitle\}<\/Text>/);
   assert.match(source, /<Text style=\{styles\.currentFocusBody\}>\{currentFocusBody\}<\/Text>/);

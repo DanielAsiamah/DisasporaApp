@@ -12,6 +12,7 @@ function createProgressSnapshot(storageKey, completedTopicIds = [], options = {}
   const remoteReadStatus = normalizeRemoteReadStatus(options.remoteReadStatus);
   return {
     completedTopicIds: Array.isArray(completedTopicIds) ? [...completedTopicIds] : [],
+    conceptExposure: options.conceptExposure || null,
     remoteReadStatus,
     shouldSyncRemote: Boolean(options.shouldSyncRemote && remoteReadStatus === 'success'),
     storageKey: normalizeStorageKey(storageKey),
@@ -23,6 +24,7 @@ function createMutationProgressSnapshot(current, storageKey, completedTopicIds =
   return createProgressSnapshot(storageKey, completedTopicIds, {
     remoteReadStatus,
     shouldSyncRemote: remoteReadStatus === 'success',
+    conceptExposure: current?.conceptExposure || null,
   });
 }
 
@@ -36,9 +38,14 @@ function getCompletedTopicIdsForKey(snapshot, storageKey) {
   return Array.isArray(snapshot.completedTopicIds) ? snapshot.completedTopicIds : EMPTY_TOPIC_IDS;
 }
 
+function getConceptExposureForKey(snapshot, storageKey) {
+  return isProgressSnapshotCurrent(snapshot, storageKey) ? snapshot.conceptExposure : null;
+}
+
 module.exports = {
   createMutationProgressSnapshot,
   createProgressSnapshot,
   getCompletedTopicIdsForKey,
+  getConceptExposureForKey,
   isProgressSnapshotCurrent,
 };

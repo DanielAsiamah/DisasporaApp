@@ -47,6 +47,19 @@ test('a fresh learner is explicitly taught every concept before any graded Patoi
   assert.ok(graded.every(({ choices }) => choices.length === 2));
 });
 
+test('a returning learner skips redundant cards only for concepts already introduced', () => {
+  const exercises = buildPatoisTopicExercises('getting-started', {
+    concepts: CONCEPTS,
+    vocabulary: JAMAICAN_PATOIS_VOCABULARY,
+    introducedConceptIds: ['good-afternoon', 'nice-to-meet-you'],
+  });
+  const cards = exercises.filter(({ type }) => type === LESSON_EXERCISE_TYPES.VOCABULARY_CARD);
+
+  assert.deepEqual(cards.map(({ conceptId }) => conceptId), ['long-time-no-see', 'how-is-your-day']);
+  assert.ok(exercises.some(({ conceptId, type }) => conceptId === 'good-afternoon'
+    && type === LESSON_EXERCISE_TYPES.TRANSLATE_CHOICE));
+});
+
 test('the starter topic uses low-load recognition and defers construction and matching', () => {
   const exercises = buildPatoisTopicExercises('getting-started', {
     concepts: CONCEPTS,

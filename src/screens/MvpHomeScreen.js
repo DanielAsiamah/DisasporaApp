@@ -37,9 +37,16 @@ const { buildLiveLeaderboard } = require('../lessonEngine/liveLeaderboard.cjs');
 const {
   createMutationProgressSnapshot,
   createProgressSnapshot,
+  getConceptExposureForKey,
   getCompletedTopicIdsForKey,
   isProgressSnapshotCurrent,
 } = require('../lessonEngine/mvpProgressState.cjs');
+const {
+  advanceConceptExposure,
+  getIntroducedConceptIds,
+  mergeExposureSnapshots,
+  migrateExposureSnapshot,
+} = require('../lessonEngine/conceptExposure.cjs');
 const { buildTopicStates, mergeCompletedTopicIds } = require('../lessonEngine/topicProgress.cjs');
 const { buildCoreLoopViewModel } = require('../lessonExperience/coreLoopPresentation.cjs');
 const { buildProgressDashboardViewModel } = require('../lessonExperience/progressDashboardPresentation.cjs');
@@ -53,7 +60,7 @@ const {
   resolveAdaptiveReview,
 } = require('../lessonExperience/adaptiveMistakeReview.cjs');
 const { saveProgressSnapshot } = require('../lessonEngine/progressSave.cjs');
-const { readLocalProgress } = require('../lessonEngine/localProgressRead.cjs');
+const { readLocalProgressSnapshot } = require('../lessonEngine/localProgressRead.cjs');
 const { readRemoteProgress } = require('../lessonEngine/remoteProgressRead.cjs');
 const { getLearningProgressPresentation, getStreakPresentation, orderPodiumEntries } = require('./mvpHomePresentation.cjs');
 const { MVP_TABS } = require('../navigation/mvpNavigation.cjs');
@@ -355,6 +362,10 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   ), [curriculum, storageCourseId]);
   const progressReady = isProgressSnapshotCurrent(progressSnapshot, storageKey);
   const completedTopicIds = getCompletedTopicIdsForKey(progressSnapshot, storageKey);
+  const conceptExposure = getConceptExposureForKey(progressSnapshot, storageKey);
+  const introducedConceptIds = useMemo(() => (
+    conceptExposure ? getIntroducedConceptIds(conceptExposure) : []
+  ), [conceptExposure]);
   const topicStates = useMemo(() => buildTopicStates(topics, completedTopicIds), [completedTopicIds, topics]);
   const coreLoopView = useMemo(() => buildCoreLoopViewModel({
     activeTopicId: topicStates.find((topic) => topic.state === 'active')?.id || null,
@@ -374,8 +385,19 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
       lessonSteps: curriculum.lessonSteps,
       vocabulary: curriculum.courseVocabulary.filter((row) => row.courseId === storageCourseId),
       hasImage: conceptId => Boolean(courseImageRegistry[conceptId]),
+      introducedConceptIds,
     }),
-  ])), [courseImageRegistry, curriculum, storageCourseId, topics]);
+  ])), [courseImageRegistry, curriculum, introducedConceptIds, storageCourseId, topics]);
+  const openTopic = useCallback((topic) => {
+    if (!topic) {
+      setActiveTopic(null);
+      return;
+    }
+    setActiveTopic({
+      ...topic,
+      exerciseOverrides: topic.exerciseOverrides || exercisesByTopic.get(topic.id),
+    });
+  }, [exercisesByTopic]);
   const adaptiveReviewTopic = useMemo(() => buildAdaptiveReviewTopic({
     courseId: storageCourseId,
     exercisesByTopic,
@@ -479,8 +501,8 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
       setActiveTab('learn');
       return;
     }
-    setActiveTopic(practiceTopic);
-  }, [practicePresentation.canStart, practicePresentation.mode, practiceTopic]);
+    openTopic(practiceTopic);
+  }, [openTopic, practicePresentation.canStart, practicePresentation.mode, practiceTopic]);
 
   useEffect(() => {
     setActiveTopic(null);
@@ -493,10 +515,11 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
     setProgressReadError(false);
 
     async function hydrateProgress() {
-      let localIds;
+      let localProgress;
       let localMistakes;
       try {
-        localIds = await readLocalProgress(() => AsyncStorage.getItem(storageKey));
+        localProgress = await readLocalProgressSnapshot(() => AsyncStorage.getItem(storageKey));
+        localProgress.conceptExposure = migrateExposureSnapshot(localProgress.conceptExposure, storageCourseId);
         const rawMistakes = await AsyncStorage.getItem(`${storageKey}:mistakes`);
         localMistakes = rawMistakes === null ? [] : JSON.parse(rawMistakes);
         if (!Array.isArray(localMistakes)) throw new Error('Saved mistake review is unreadable.');
@@ -514,13 +537,27 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
         : [];
       const merged = mergeCompletedTopicIds(
         topics,
-        Array.isArray(localIds) ? localIds : [],
+        localProgress.completedTopicIds,
         remoteIds
       );
+      let mergedExposure = localProgress.conceptExposure;
+      if (remoteResult.status === 'success') {
+        try {
+          mergedExposure = mergeExposureSnapshots(
+            localProgress.conceptExposure,
+            migrateExposureSnapshot(remoteResult.value?.conceptExposure, storageCourseId),
+            storageCourseId
+          );
+        } catch {
+          mergedExposure = localProgress.conceptExposure;
+        }
+      }
       setProgressSnapshot(createProgressSnapshot(storageKey, merged, {
+        conceptExposure: mergedExposure,
         remoteReadStatus: remoteResult.status,
         shouldSyncRemote: remoteResult.status === 'success'
-          && merged.some((topicId) => !remoteIds.includes(topicId)),
+          && (merged.some((topicId) => !remoteIds.includes(topicId))
+            || JSON.stringify(mergedExposure) !== JSON.stringify(remoteResult.value?.conceptExposure || null)),
       }));
       setMistakeQueue(mergeMistakeQueues(localMistakes, remoteResult.value?.mistakes));
     }
@@ -547,9 +584,13 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
       snapshot: progressSnapshot,
       storageKey,
       onUpdate: (result) => { if (current) setSaveStatus(result); },
-      saveLocal: () => AsyncStorage.setItem(storageKey, JSON.stringify(progressSnapshot.completedTopicIds)),
+      saveLocal: () => AsyncStorage.setItem(storageKey, JSON.stringify({
+        completedTopicIds: progressSnapshot.completedTopicIds,
+        conceptExposure: progressSnapshot.conceptExposure,
+      })),
       saveRemote: user?.uid && syncLanguageProgress ? () => syncLanguageProgress?.(storageCourseId, {
         completedTopicIds: progressSnapshot.completedTopicIds,
+        conceptExposure: progressSnapshot.conceptExposure,
         updatedAt: Date.now(),
       }) : null,
     }).then((result) => { if (current) setSaveStatus(result); });
@@ -584,6 +625,21 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   const recordLessonMistake = useCallback((mistake) => {
     setMistakeQueue((current) => recordPersistentMistake(current || [], mistake));
   }, []);
+
+  const recordConceptExposure = useCallback((event) => {
+    setProgressSnapshot((current) => {
+      if (!isProgressSnapshotCurrent(current, storageKey)) return current;
+      const nextExposure = advanceConceptExposure(
+        current.conceptExposure || migrateExposureSnapshot(null, storageCourseId),
+        event
+      );
+      return createProgressSnapshot(storageKey, current.completedTopicIds, {
+        conceptExposure: nextExposure,
+        remoteReadStatus: current.remoteReadStatus,
+        shouldSyncRemote: current.remoteReadStatus === 'success',
+      });
+    });
+  }, [storageCourseId, storageKey]);
 
   return (
     <SafeAreaView style={styles.root}>
@@ -684,7 +740,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
                         accessibilityRole="button"
                         accessibilityState={{ disabled: !progressReady || !activeLearnTopic }}
                         disabled={!progressReady || !activeLearnTopic}
-                        onPress={() => progressReady && activeLearnTopic && setActiveTopic(activeLearnTopic)}
+                        onPress={() => progressReady && activeLearnTopic && openTopic(activeLearnTopic)}
                         style={styles.currentFocusCard}
                       >
                         <Text style={styles.currentFocusEyebrow}>CURRENT FOCUS</Text>
@@ -701,7 +757,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
               {topicStates.map((topic) => (
                 <TopicButton
                   key={topic.id}
-                  onPress={setActiveTopic}
+                  onPress={openTopic}
                   progressReady={progressReady}
                   reducedMotion={reducedMotion}
                   topic={{ ...topic, ...topicCardsById.get(topic.id), state: topic.state }}
@@ -709,7 +765,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
               ))}
             </View>
             </View>
-            <CourseRoadmap courseId={storageCourseId} topics={topicStates} progressReady={progressReady} onOpenTopic={setActiveTopic} />
+            <CourseRoadmap courseId={storageCourseId} topics={topicStates} progressReady={progressReady} onOpenTopic={openTopic} />
           </ScrollView>
         ) : activeTab === 'practice' ? (
           <PracticeHub
@@ -749,13 +805,15 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
       <PatoisLessonModal
         courseId={storageCourseId}
         heartsPresentation={heartsPresentation}
+        introducedConceptIds={introducedConceptIds}
         key={`${storageKey}:${activeTopic?.id || 'closed'}`}
-        onAdvance={setActiveTopic}
+        onAdvance={openTopic}
         onAwardCorrectAnswerXp={awardCorrectAnswerXp}
         onClose={() => setActiveTopic(null)}
         onCloseOutOfHearts={game.closeOutOfHearts}
         onComplete={completeTopic}
         onMistake={recordLessonMistake}
+        onExposure={recordConceptExposure}
         onRefillHearts={game.refillHearts}
         onWrongAnswer={game.loseHeart}
         previewCourseId={previewCourseId}
