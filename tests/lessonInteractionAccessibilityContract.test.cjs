@@ -47,13 +47,13 @@ test('lesson navigation, progress, footer, and completion actions expose explici
   assert.match(lessonSource, /accessibilityLabel=\{footerActionLabel\}[\s\S]*?accessibilityRole=['"]button['"][\s\S]*?accessibilityState=\{\{ disabled: !footerReady \}\}/s);
 });
 
-test('lesson hearts are visible and only accepted wrong attempts spend one heart', () => {
+test('lesson hearts are visible and only unprotected accepted mistakes spend one heart', () => {
   const continueLessonSource = lessonSource.match(/function continueLesson\(\) \{([\s\S]*?)\n  \}\n\n  function/)?.[1] || '';
 
   assert.match(lessonSource, /export default function PatoisLessonModal\(\{[\s\S]*heartsPresentation[\s\S]*onWrongAnswer/s);
   assert.match(lessonSource, /accessibilityLabel=\{heartsPresentation\.accessibilityLabel\}[\s\S]*?\{heartsPresentation\.countLabel\}/s);
-  assert.match(lessonSource, /const correct = evaluateExerciseResponse\(exercise, response\);[\s\S]*?if \(!correct\) onWrongAnswer\?\.\(\);/s);
-  assert.match(lessonSource, /if \(audioEventGate\.claim\(['"]mismatch['"][\s\S]*?onWrongAnswer\?\.\(\);/s);
+  assert.match(lessonSource, /const correct = evaluateExerciseResponse\(exercise, response\);[\s\S]*?if \(!correct && spendsHearts\) onWrongAnswer\?\.\(\);/s);
+  assert.match(lessonSource, /if \(audioEventGate\.claim\(['"]mismatch['"][\s\S]*?if \(spendsHearts\) onWrongAnswer\?\.\(\);/s);
   assert.doesNotMatch(continueLessonSource, /onWrongAnswer\?\.\(\)/);
 });
 

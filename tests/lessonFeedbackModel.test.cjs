@@ -63,7 +63,7 @@ test('lesson feedback supports retry, wrong answer, and completion states', () =
       animationTone: 'shake',
       canContinue: true,
       guideTone: 'recover',
-      message: 'No stress. Study the answer and try again.',
+      message: 'That one is still new. Study the answer and try once more.',
       state: 'incorrect',
       title: 'Almost',
       xpLabel: '',
@@ -84,4 +84,12 @@ test('lesson feedback supports retry, wrong answer, and completion states', () =
       answerLabel: '',
     }
   );
+});
+
+test('incorrect feedback is encouraging without guilt or punishment language', () => {
+  const feedback = buildLessonFeedbackModel({ feedback: 'incorrect', answerLabel: 'jambo' });
+
+  assert.equal(feedback.canContinue, true);
+  assert.doesNotMatch(`${feedback.title} ${feedback.message}`, /failed|failure|lost|disappoint|bad|punish/i);
+  assert.match(feedback.message, /still new/i);
 });

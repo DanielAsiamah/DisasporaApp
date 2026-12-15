@@ -492,7 +492,7 @@ function WordTrayExercise({ exercise, feedback, response, setResponse }) {
   );
 }
 
-export default function PatoisLessonModal({ courseId = 'jamaican-patois', heartsPresentation = { accessibilityLabel: '5 of 5 hearts remaining', countLabel: '5', segments: [true, true, true, true, true] }, introducedConceptIds = [], onAdvance, onAwardCorrectAnswerXp, onClose, onCloseOutOfHearts, onComplete, onExposure, onMistake, onRefillHearts, onWrongAnswer, previewCourseId = null, showOutOfHearts = false, soundEffectsEnabled = true, timeUntilNextHeartMs = 0, topic, visible }) {
+export default function PatoisLessonModal({ courseId = 'jamaican-patois', heartsPresentation = { accessibilityLabel: '5 of 5 hearts remaining', countLabel: '5', segments: [true, true, true, true, true] }, introducedConceptIds = [], mistakeProtection = 'standard', onAdvance, onAwardCorrectAnswerXp, onClose, onCloseOutOfHearts, onComplete, onExposure, onMistake, onRefillHearts, onWrongAnswer, previewCourseId = null, showOutOfHearts = false, soundEffectsEnabled = true, timeUntilNextHeartMs = 0, topic, visible }) {
   const { height } = useWindowDimensions();
   const compactStudyCard = height <= 600;
   const requestedCourse = getCourseById(courseId);
@@ -553,6 +553,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
   const xpRequestGeneration = useRef(0);
   const exercise = lessonExercises[index];
   const isMistakePractice = index >= exercises.length && reviewStarted;
+  const spendsHearts = mistakeProtection !== 'beginner-grace';
   const promptGuide = getPromptGuideName(topic?.guide, index, runtimeCourseId);
   const nextTopic = useMemo(() => {
     if (topic?.isAdaptiveReview && topic?.nextTopicId) {
@@ -697,7 +698,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
     const answerKey = `${audioSessionId.current}:${exercise.id}`;
     if (!audioEventGate.claim('answer', answerKey)) return;
     const correct = evaluateExerciseResponse(exercise, response);
-    if (!correct) onWrongAnswer?.();
+    if (!correct && spendsHearts) onWrongAnswer?.();
     if (!correct && !reviewStarted) recordCurrentMistake();
     setLessonSummary((current) => recordCheckedAnswer(current, correct));
     setFeedback(correct ? 'correct' : 'incorrect');
@@ -976,12 +977,12 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
                 <Text style={styles.sceneMode}>LOOK • LISTEN • SPEAK</Text>
                 <BreathingVocabularyImage conceptId={exerciseVisualConceptId} imageRegistry={imageRegistry} reducedMotion={reducedMotion} />
               </View> : null}
-              <View style={styles.promptConversation}>
-                <BreathingGuidePortrait guideName={promptGuide} reducedMotion={reducedMotion} style={styles.promptGuide} tone="prompt" testID="lesson-prompt-guide" />
+              <View style={[styles.promptConversation, isMistakePractice && styles.promptConversationRecall]}>
+                <BreathingGuidePortrait guideName={promptGuide} reducedMotion={reducedMotion} style={[styles.promptGuide, isMistakePractice && styles.promptGuideRecall]} tone="prompt" testID="lesson-prompt-guide" />
                 <View style={styles.promptCard}>
                 <Text style={styles.speakerName}>{promptGuide.toUpperCase()}</Text>
                 <Text style={styles.prompt}>{exercise?.prompt}</Text>
-                <PhraseWordHint exercise={exercise} courseId={runtimeCourseId} key={exercise?.id} />
+                {!isMistakePractice ? <PhraseWordHint exercise={exercise} courseId={runtimeCourseId} key={exercise?.id} /> : null}
                 <AudioControls conceptId={exercise?.conceptId} controller={audio} hasAudio={hasCourseAudio} />
                 </View>
               </View>
@@ -1003,7 +1004,7 @@ export default function PatoisLessonModal({ courseId = 'jamaican-patois', hearts
                   onMatchRejected={() => {
                     const mismatchKey = `${audioSessionId.current}:${exercise.id}:${matchAttempt.current}`;
                     if (audioEventGate.claim('mismatch', mismatchKey)) {
-                      onWrongAnswer?.();
+                      if (spendsHearts) onWrongAnswer?.();
                       audio.dispatch({ event: 'answer-accepted', correct: false });
                       playLessonHaptic({ event: 'match-rejected' });
                       setLessonSummary(current => recordCheckedAnswer(current, false));
@@ -1139,7 +1140,9 @@ const styles = StyleSheet.create({
   lessonSummaryLabel: { color: SKY, fontFamily: fonts.extraBold, fontSize: 10, letterSpacing: 0.7 },
   lessonSummaryValue: { color: NAVY, flexShrink: 1, fontFamily: fonts.bold, fontSize: 12 },
   promptConversation: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 },
+  promptConversationRecall: { marginTop: 4 },
   promptGuide: { width: 132, height: 184, flexShrink: 0, marginLeft: -10 },
+  promptGuideRecall: { height: 96, marginLeft: -4, width: 82 },
   speakerName: { color: SKY, fontFamily: fonts.extraBold, fontSize: 11, letterSpacing: 1, marginBottom: 6 },
   promptCard: { flex: 1, backgroundColor: '#FFFFFF', borderColor: NAVY, borderRadius: 22, borderBottomLeftRadius: 5, borderWidth: 1.5, padding: 14 },
   prompt: { color: NAVY, fontFamily: fonts.semiBold, fontSize: 19, lineHeight: 27 },

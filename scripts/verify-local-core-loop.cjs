@@ -396,13 +396,14 @@ const escapePattern = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       : `${first.imageChoices[wrongIndex].label}, image answer ${wrongIndex + 1} of ${first.imageChoices.length}`;
     await page.getByRole('radio', { name: wrongLabel, exact: true }).click();
     await page.getByRole('button', { name: 'Check answer', exact: true }).click();
-    await currentHeartCount(4);
+    const expectedHeartsAfterWrong = topicIndex === 0 ? 5 : 4;
+    await currentHeartCount(expectedHeartsAfterWrong);
     const wrongGuide = await checkGuideImage('lesson-feedback-guide');
     if (wrongGuide !== await page.getByTestId('lesson-prompt-guide').getAttribute('aria-label')) {
       throw new Error('Wrong-answer encouragement must keep the same speaking guide.');
     }
     await page.getByRole('button', { name: 'Try again', exact: true }).click();
-    await currentHeartCount(4);
+    await currentHeartCount(expectedHeartsAfterWrong);
     }
     for (const [stepIndex, exercise] of testSequence.entries()) {
       if (isUnscoredExercise(exercise)) {

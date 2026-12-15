@@ -80,7 +80,7 @@ function buildLessonFeedbackModel({
       animationTone: 'shake',
       canContinue: true,
       guideTone: 'recover',
-      message: 'No stress. Study the answer and try again.',
+      message: 'That one is still new. Study the answer and try once more.',
       state: 'incorrect',
       title: 'Almost',
       xpLabel: '',

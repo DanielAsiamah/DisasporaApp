@@ -408,6 +408,9 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   const topicCardsById = useMemo(() => new Map(coreLoopView.lessonCards.map((card) => [card.id, card])), [coreLoopView.lessonCards]);
   const chapterComplete = coreLoopView.chapterComplete;
   const hasAdaptiveReview = Boolean(adaptiveReviewTopic);
+  const mistakeProtection = activeTopic?.order === 1 && !activeTopic?.isAdaptiveReview
+    ? 'beginner-grace'
+    : 'standard';
   const featuredGuide = (hasAdaptiveReview ? adaptiveReviewTopic?.guide : null)
     || topicStates.find((topic) => topic.id === coreLoopView.activeCard?.id)?.guide
     || topics[0]?.guide
@@ -807,6 +810,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
         heartsPresentation={heartsPresentation}
         introducedConceptIds={introducedConceptIds}
         key={`${storageKey}:${activeTopic?.id || 'closed'}`}
+        mistakeProtection={mistakeProtection}
         onAdvance={openTopic}
         onAwardCorrectAnswerXp={awardCorrectAnswerXp}
         onClose={() => setActiveTopic(null)}

@@ -300,7 +300,7 @@ test('lesson prompts have a human guide and show vocabulary stages only when the
   assert.match(source, /const exerciseVisualConceptId = getExerciseVisualConceptId\(exercise\);/);
   assert.match(source, /!isMatch && !isImageChoice && !isMistakePractice && imageRegistry\[exerciseVisualConceptId\] \? <View style=\{styles\.scene\}>/);
   assert.match(source, /<BreathingVocabularyImage conceptId=\{exerciseVisualConceptId\}/);
-  assert.match(source, /<BreathingGuidePortrait guideName=\{promptGuide\} reducedMotion=\{reducedMotion\} style=\{styles\.promptGuide\} tone=['"]prompt['"]/);
+  assert.match(source, /<BreathingGuidePortrait guideName=\{promptGuide\} reducedMotion=\{reducedMotion\} style=\{\[styles\.promptGuide, isMistakePractice && styles\.promptGuideRecall\]\} tone=['"]prompt['"]/);
   assert.match(source, /promptGuide:\s*\{[^}]*width:\s*(?:1\d\d|[2-9]\d\d)[^}]*height:\s*(?:1[3-9]\d|[2-9]\d\d)/s);
   assert.match(source, /LOOK • LISTEN • SPEAK/);
   assert.doesNotMatch(source, /<LessonClouds/);
@@ -439,15 +439,37 @@ test('the MVP Learn loop presents persisted recoverable hearts without a paywall
   assert.doesNotMatch(modalSource, /💔/);
 });
 
-test('the local browser journey proves one wrong attempt spends one heart and retry spends none', () => {
+test('the local browser journey proves beginner grace and stable heart use across retry', () => {
   const verifierSource = fs.readFileSync(path.join(root, 'scripts/verify-local-core-loop.cjs'), 'utf8');
 
   assert.match(verifierSource, /const initialHeartLabel = ['"]5 of 5 hearts remaining['"]/);
   assert.match(verifierSource, /const heartLabelPattern = expected => new RegExp/);
   assert.match(verifierSource, /page\.getByLabel\(heartLabelPattern\(expected\)\)/);
   assert.match(verifierSource, /await page\.getByLabel\(initialHeartLabel,[\s\S]*?\.waitFor\(\)/s);
-  assert.match(verifierSource, /await page\.getByRole\(['"]button['"], \{ name: ['"]Check answer['"][\s\S]*?await currentHeartCount\(4\)[\s\S]*?name: ['"]Try again['"][\s\S]*?await currentHeartCount\(4\)/s);
+  assert.match(verifierSource, /const expectedHeartsAfterWrong = topicIndex === 0 \? 5 : 4/);
+  assert.match(verifierSource, /await page\.getByRole\(['"]button['"], \{ name: ['"]Check answer['"][\s\S]*?await currentHeartCount\(expectedHeartsAfterWrong\)[\s\S]*?name: ['"]Try again['"][\s\S]*?await currentHeartCount\(expectedHeartsAfterWrong\)/s);
   assert.match(verifierSource, /async function refillHeartsIfEmpty\(\)[\s\S]*?name: ['"]Refill to 5 hearts['"][\s\S]*?await currentHeartCount\(5\)/s);
+});
+
+test('the first lesson uses beginner grace without disabling wrong-answer feedback', () => {
+  const homeSource = fs.readFileSync(path.join(root, 'src/screens/MvpHomeScreen.js'), 'utf8');
+  const modalSource = fs.readFileSync(path.join(root, 'src/components/mvp/PatoisLessonModal.js'), 'utf8');
+
+  assert.match(homeSource, /const mistakeProtection = activeTopic\?\.order === 1 && !activeTopic\?\.isAdaptiveReview[\s\S]*?['"]beginner-grace['"][\s\S]*?['"]standard['"]/);
+  assert.match(homeSource, /<PatoisLessonModal[\s\S]*mistakeProtection=\{mistakeProtection\}/);
+  assert.match(modalSource, /const spendsHearts = mistakeProtection !== ['"]beginner-grace['"]/);
+  assert.match(modalSource, /if \(spendsHearts\) onWrongAnswer\?\.\(\)/);
+  assert.match(modalSource, /playLessonHaptic\(\{ event: ['"]answer-checked['"], correct \}\)/);
+  assert.match(modalSource, /feedback === ['"]correct['"] \? styles\.feedbackCorrect : styles\.feedbackWrong/);
+});
+
+test('mistake recall stays compact and does not reveal the translation hint', () => {
+  const source = fs.readFileSync(path.join(root, 'src/components/mvp/PatoisLessonModal.js'), 'utf8');
+
+  assert.match(source, /style=\{\[styles\.promptConversation, isMistakePractice && styles\.promptConversationRecall\]\}/);
+  assert.match(source, /style=\{\[styles\.promptGuide, isMistakePractice && styles\.promptGuideRecall\]\}/);
+  assert.match(source, /\{!isMistakePractice \? <PhraseWordHint exercise=\{exercise\} courseId=\{runtimeCourseId\} key=\{exercise\?\.id\} \/> : null\}/);
+  assert.match(source, /promptGuideRecall:\s*\{[^}]*height:\s*(?:[6-9]\d|1[01]\d)[^}]*width:\s*(?:[6-9]\d|1[01]\d)/s);
 });
 
 test('loading progress stays visually neutral and small labels use accessible text tokens', () => {
