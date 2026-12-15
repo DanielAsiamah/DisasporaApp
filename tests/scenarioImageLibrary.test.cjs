@@ -16,9 +16,9 @@ test('scenario roadmap defines 50 unique beginner concepts and grows the approve
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sleep'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sad'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'family'));
-  assert.equal(SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'approved').length, 31);
-  assert.equal(SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null).length, 31);
-  for (const id of ['home', 'water', 'food', 'car', 'bus', 'rain', 'stop', 'tired', 'teacher', 'baby']) {
+  assert.equal(SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'approved').length, 41);
+  assert.equal(SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null).length, 41);
+  for (const id of ['home', 'water', 'food', 'car', 'bus', 'rain', 'stop', 'tired', 'teacher', 'baby', 'walk', 'sit', 'stand', 'cook', 'wash', 'open', 'close', 'go', 'come', 'play']) {
     assert.equal(SCENARIO_CATALOG.find((scenario) => scenario.id === id)?.reviewStatus, 'approved');
   }
 });
@@ -94,6 +94,16 @@ test('reviewed aliases resolve semantically and unknown images fall back safely'
     ['sleepy', 'tired'],
     ['educator', 'teacher'],
     ['infant', 'baby'],
+    ['walking', 'walk'],
+    ['sitting', 'sit'],
+    ['standing', 'stand'],
+    ['cooking', 'cook'],
+    ['washing', 'wash'],
+    ['opening', 'open'],
+    ['closing', 'close'],
+    ['move', 'go'],
+    ['beckon', 'come'],
+    ['playing', 'play'],
   ]) {
     const bracketAccess = `${alias}: SCENARIO_IMAGE_REGISTRY['${canonicalId}']`;
     const propertyAccess = `${alias}: SCENARIO_IMAGE_REGISTRY.${canonicalId}`;

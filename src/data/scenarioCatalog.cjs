@@ -30,6 +30,16 @@ const APPROVED_ASSETS = Object.freeze({
   tired: 426199,
   teacher: 353200,
   baby: 427679,
+  walk: 312462,
+  sit: 344660,
+  stand: 289563,
+  cook: 373505,
+  wash: 445685,
+  open: 413907,
+  close: 404797,
+  go: 257710,
+  come: 421452,
+  play: 369561,
 });
 
 // The roadmap is semantic rather than course-specific. Each language can map

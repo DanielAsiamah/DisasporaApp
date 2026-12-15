@@ -30,6 +30,16 @@ export const SCENARIO_IMAGE_REGISTRY = Object.freeze({
   tired: require('../../assets/images/scenarios/tired.png'),
   teacher: require('../../assets/images/scenarios/teacher.png'),
   baby: require('../../assets/images/scenarios/baby.png'),
+  walk: require('../../assets/images/scenarios/walk.png'),
+  sit: require('../../assets/images/scenarios/sit.png'),
+  stand: require('../../assets/images/scenarios/stand.png'),
+  cook: require('../../assets/images/scenarios/cook.png'),
+  wash: require('../../assets/images/scenarios/wash.png'),
+  open: require('../../assets/images/scenarios/open.png'),
+  close: require('../../assets/images/scenarios/close.png'),
+  go: require('../../assets/images/scenarios/go.png'),
+  come: require('../../assets/images/scenarios/come.png'),
+  play: require('../../assets/images/scenarios/play.png'),
 });
 
 // Aliases let verified course vocabulary reuse one semantic asset. Keep this
@@ -65,6 +75,16 @@ export const SCENARIO_IMAGE_ALIAS_REGISTRY = Object.freeze({
   sleepy: SCENARIO_IMAGE_REGISTRY.tired,
   educator: SCENARIO_IMAGE_REGISTRY.teacher,
   infant: SCENARIO_IMAGE_REGISTRY.baby,
+  walking: SCENARIO_IMAGE_REGISTRY.walk,
+  sitting: SCENARIO_IMAGE_REGISTRY.sit,
+  standing: SCENARIO_IMAGE_REGISTRY.stand,
+  cooking: SCENARIO_IMAGE_REGISTRY.cook,
+  washing: SCENARIO_IMAGE_REGISTRY.wash,
+  opening: SCENARIO_IMAGE_REGISTRY.open,
+  closing: SCENARIO_IMAGE_REGISTRY.close,
+  move: SCENARIO_IMAGE_REGISTRY.go,
+  beckon: SCENARIO_IMAGE_REGISTRY.come,
+  playing: SCENARIO_IMAGE_REGISTRY.play,
 });
 
 export const getScenarioImage = (semanticId) => (
