@@ -43,10 +43,10 @@
 **Interfaces:**
 - Produces: `ensureConceptsIntroduced(exercises, { conceptById, vocabularyById }): Exercise[]`.
 
-- [ ] Add failing tests proving every graded concept has an earlier `vocabulary-card`, matching uses taught unique concepts, and missing imagery still produces a text-safe card.
-- [ ] Implement deterministic introduction insertion without changing source/reward IDs.
-- [ ] Render vocabulary cards without requiring an image source.
-- [ ] Run focused lesson-engine and presentation tests, then commit.
+- [x] Add failing tests proving every graded concept has an earlier `vocabulary-card`, matching uses taught unique concepts, and missing imagery still produces a text-safe card.
+- [x] Implement deterministic introduction insertion without changing source/reward IDs.
+- [x] Render vocabulary cards without requiring an image source.
+- [x] Run focused lesson-engine and presentation tests, then commit.
 
 ### Task 2: Unicode-safe answer and token identity
 
@@ -59,10 +59,10 @@
 **Interfaces:**
 - Produces: `normalizeAnswer(value, policy)` and word-bank tokens `{ id, value }`.
 
-- [ ] Add failing tests for Arabic, accents, apostrophes, duplicate visible tokens, and deterministic shuffling.
-- [ ] Preserve Unicode by default and make any diacritic folding explicit per course policy.
-- [ ] Replace positional/string token assumptions with stable unique IDs.
-- [ ] Run all lesson/session tests, then commit.
+- [x] Add failing tests for Arabic, accents, apostrophes, duplicate visible tokens, and deterministic shuffling.
+- [x] Preserve Unicode by default and make any diacritic folding explicit per course policy.
+- [x] Replace positional/string token assumptions with stable unique IDs.
+- [x] Run all lesson/session tests, then commit.
 
 ### Task 3: Versioned concept exposure persistence
 
@@ -77,11 +77,11 @@
 **Interfaces:**
 - Produces: `migrateExposureSnapshot(snapshot)`, `advanceConceptExposure(state, event)`, and schema version 1 additive progress fields.
 
-- [ ] Add failing transition, migration, merge, and offline-resume tests.
-- [ ] Implement `unseen → introduced → practised → recall → review` state transitions scoped by course and concept.
-- [ ] Persist exposure additively while retaining topic-only snapshots and Firestore merges.
-- [ ] Gate graded generation on explicit exposure or an immediately preceding introduction.
-- [ ] Run persistence/emulator-safe tests, then commit.
+- [x] Add failing transition, migration, merge, and offline-resume tests.
+- [x] Implement `unseen → introduced → practised → recall → review` state transitions scoped by course and concept.
+- [x] Persist exposure additively while retaining topic-only snapshots and Firestore merges.
+- [x] Gate graded generation on explicit exposure or an immediately preceding introduction.
+- [x] Run persistence/emulator-safe tests, then commit.
 
 ### Task 4: Compact family-friendly lesson shell
 
@@ -94,10 +94,10 @@
 **Interfaces:**
 - Consumes: sequenced exercises and exposure events from Tasks 1–3.
 
-- [ ] Add tests for one-task layout, 44-point targets, supportive retry, reduced motion, large-text scrolling, and no punitive first-lesson lockout.
-- [ ] Implement compact introduction/recognition/recall states and two-choice beginner recognition where enough concepts exist.
-- [ ] Keep audio replay and text alternatives available; hide developer overlays in production.
-- [ ] Run accessibility and Expo bundle checks, then commit.
+- [x] Add tests for one-task layout, 44-point targets, supportive retry, reduced motion, large-text scrolling, and no punitive first-lesson lockout.
+- [x] Implement compact introduction/recognition/recall states and two-choice beginner recognition where enough concepts exist.
+- [x] Keep audio replay and text alternatives available; hide developer overlays in production.
+- [x] Run accessibility and Expo bundle checks, then commit.
 
 ### Task 5: Semantic 50-image library and inventory
 
@@ -127,10 +127,10 @@
 **Interfaces:**
 - Produces: `buildFamilyModeCapabilities(profile): CapabilitySet`.
 
-- [ ] Add failing capability tests for timers, hearts, leaderboard, public profile, voice recording, external links, purchases, and adult gate.
-- [ ] Implement local-first optional family preference and guarded navigation capabilities.
-- [ ] Review Firebase rules, analytics, retention, and deletion paths; document unresolved legal review.
-- [ ] Run privacy/safety and regression tests, then commit.
+- [x] Add failing capability tests for timers, hearts, leaderboard, public profile, voice recording, external links, purchases, and adult gate.
+- [x] Implement local-first optional family preference and guarded navigation capabilities.
+- [x] Review Firebase rules, analytics, retention, and deletion paths; document unresolved legal review.
+- [x] Run privacy/safety and regression tests, then commit.
 
 ### Task 7: Course rollout and device acceptance
 

@@ -21,6 +21,8 @@ const USER_PROGRESS_FIELDS = Object.freeze([
   'reminderEnabled',
   'reminderTime',
   'soundEffectsEnabled',
+  'familyModeEnabled',
+  'familyModeUpdatedAt',
   'emailVerified',
 ]);
 

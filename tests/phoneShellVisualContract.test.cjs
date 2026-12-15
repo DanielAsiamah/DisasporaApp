@@ -366,8 +366,8 @@ test('Learn topics, current focus, and bottom tabs expose clear accessible roles
   assert.match(source, /accessibilityRole=['"]button['"][\s\S]*?accessibilityState=\{\{ disabled: interactionDisabled, selected: isActive \}\}/s);
   assert.match(source, /accessibilityLabel=\{`\$\{currentFocusTitle\}\. \$\{currentFocusMetaLabel\}`\}/);
   assert.match(source, /accessibilityHint=\{currentFocusHint\}[\s\S]*?accessibilityLabel=\{`\$\{currentFocusTitle\}\. \$\{currentFocusMetaLabel\}`\}[\s\S]*?accessibilityRole=['"]button['"][\s\S]*?accessibilityState=\{\{ disabled: !progressReady \|\| !activeLearnTopic \}\}/s);
-  assert.match(source, /MVP_TABS\.map\(\(\{ activeIcon, icon, id, label \}, index\) => \(/);
-  assert.match(source, /accessibilityLabel=\{`\$\{label\}, \$\{index \+ 1\} of \$\{MVP_TABS\.length\}, main navigation`\}/);
+  assert.match(source, /visibleTabs\.map\(\(\{ activeIcon, icon, id, label \}, index\) => \(/);
+  assert.match(source, /accessibilityLabel=\{`\$\{label\}, \$\{index \+ 1\} of \$\{visibleTabs\.length\}, main navigation`\}/);
   assert.match(source, /accessibilityRole=['"]tab['"][\s\S]*?accessibilityState=\{\{ selected: activeTab === id \}\}/s);
   assert.match(source, /tabButton:\s*\{[^}]*minHeight:\s*(?:4[8-9]|[5-9]\d)/s);
 });
@@ -455,7 +455,7 @@ test('the first lesson uses beginner grace without disabling wrong-answer feedba
   const homeSource = fs.readFileSync(path.join(root, 'src/screens/MvpHomeScreen.js'), 'utf8');
   const modalSource = fs.readFileSync(path.join(root, 'src/components/mvp/PatoisLessonModal.js'), 'utf8');
 
-  assert.match(homeSource, /const mistakeProtection = activeTopic\?\.order === 1 && !activeTopic\?\.isAdaptiveReview[\s\S]*?['"]beginner-grace['"][\s\S]*?['"]standard['"]/);
+  assert.match(homeSource, /const mistakeProtection = game\.capabilities\.familyModeEnabled[\s\S]*?activeTopic\?\.order === 1 && !activeTopic\?\.isAdaptiveReview[\s\S]*?['"]beginner-grace['"][\s\S]*?['"]standard['"]/);
   assert.match(homeSource, /<PatoisLessonModal[\s\S]*mistakeProtection=\{mistakeProtection\}/);
   assert.match(modalSource, /const spendsHearts = mistakeProtection !== ['"]beginner-grace['"]/);
   assert.match(modalSource, /if \(spendsHearts\) onWrongAnswer\?\.\(\)/);

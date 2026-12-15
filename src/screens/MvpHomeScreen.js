@@ -52,6 +52,7 @@ const { buildCoreLoopViewModel } = require('../lessonExperience/coreLoopPresenta
 const { buildProgressDashboardViewModel } = require('../lessonExperience/progressDashboardPresentation.cjs');
 const { buildPracticeHubViewModel, getPracticeStartDestination } = require('../lessonExperience/practiceHubPresentation.cjs');
 const { buildHeartsPresentation } = require('../lessonExperience/heartsPresentation.cjs');
+const { filterNavigationForCapabilities } = require('../lessonExperience/familyMode.cjs');
 const { buildCourseTopicExercises } = require('../lessonEngine/patoisLessonSteps.cjs');
 const {
   buildAdaptiveReviewTopic,
@@ -336,6 +337,10 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   const { awardCorrectAnswerXp, loadLanguageProgress, profile, recordDailyLearning, signOut, syncLanguageProgress, syncProgress, user } = useAuth();
   const game = useGame();
   const heartsPresentation = buildHeartsPresentation(game);
+  const visibleTabs = useMemo(
+    () => filterNavigationForCapabilities(MVP_TABS, game.capabilities),
+    [game.capabilities]
+  );
   const soundPreference = useSoundPreference({ savedValue: profile?.soundEffectsEnabled, save: syncProgress });
   const [accountOpen, setAccountOpen] = useState(false);
   const reducedMotion = useReducedMotion();
@@ -408,7 +413,8 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
   const topicCardsById = useMemo(() => new Map(coreLoopView.lessonCards.map((card) => [card.id, card])), [coreLoopView.lessonCards]);
   const chapterComplete = coreLoopView.chapterComplete;
   const hasAdaptiveReview = Boolean(adaptiveReviewTopic);
-  const mistakeProtection = activeTopic?.order === 1 && !activeTopic?.isAdaptiveReview
+  const mistakeProtection = game.capabilities.familyModeEnabled
+    || (activeTopic?.order === 1 && !activeTopic?.isAdaptiveReview)
     ? 'beginner-grace'
     : 'standard';
   const featuredGuide = (hasAdaptiveReview ? adaptiveReviewTopic?.guide : null)
@@ -511,6 +517,12 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
     setActiveTopic(null);
     setMistakeQueue(null);
   }, [storageCourseId, user?.uid]);
+
+  useEffect(() => {
+    if (!game.capabilities.familyModeEnabled) return;
+    if (activeTab === 'leaderboard') setActiveTab('learn');
+    if (user?.uid) leaveLeaderboard(user.uid).catch(() => {});
+  }, [activeTab, game.capabilities.familyModeEnabled, user?.uid]);
 
   useEffect(() => {
     let cancelled = false;
@@ -689,10 +701,17 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
               <Pressable accessibilityRole="button" accessibilityLabel="Account" accessibilityState={{ expanded: accountOpen }} onPress={() => setAccountOpen(open => !open)} style={styles.accountButton}>
                 <Ionicons accessible={false} color={NAVY} name="person-circle-outline" size={27} />
               </Pressable>
-              <View accessible accessibilityLabel={heartsPresentation.accessibilityLabel} style={styles.statPill}>
-                <Ionicons accessible={false} color="#FF5D66" name="heart" size={18} />
-                <Text style={styles.statText}>{heartsPresentation.countLabel}</Text>
-              </View>
+              {game.capabilities.familyModeEnabled ? (
+                <View accessible accessibilityLabel="Family mode safeguards on" style={styles.statPill}>
+                  <Ionicons accessible={false} color={SKY_TEXT} name="shield-checkmark" size={18} />
+                  <Text style={styles.statText}>Family</Text>
+                </View>
+              ) : (
+                <View accessible accessibilityLabel={heartsPresentation.accessibilityLabel} style={styles.statPill}>
+                  <Ionicons accessible={false} color="#FF5D66" name="heart" size={18} />
+                  <Text style={styles.statText}>{heartsPresentation.countLabel}</Text>
+                </View>
+              )}
               <View accessible accessibilityLabel={`${profile?.xp || 0} experience points`} style={styles.statPill}>
                 <Ionicons accessible={false} color="#FFC928" name="star" size={18} />
                 <Text style={styles.statText}>{profile?.xp || 0}</Text>
@@ -705,7 +724,7 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
                 <Ionicons accessible={false} name="chevron-down" size={18} color={SKY_TEXT} />
               </Pressable>
             ) : null}
-            {accountOpen ? <LearnerAccountPanel user={user} profile={profile} soundPreference={soundPreference} saveStatus={{ ...saveStatus, remoteReadStatus: progressSnapshot.remoteReadStatus }} signOut={signOut} onSignedOut={onSignedOut} onClose={() => setAccountOpen(false)} /> : null}
+            {accountOpen ? <LearnerAccountPanel user={user} profile={profile} familyPreference={game.familyPreference} soundPreference={soundPreference} saveStatus={{ ...saveStatus, remoteReadStatus: progressSnapshot.remoteReadStatus }} signOut={signOut} onSignedOut={onSignedOut} onClose={() => setAccountOpen(false)} /> : null}
             <View style={styles.streakCopy}>
               <View style={styles.streakTextColumn}>
                 <Text accessible accessibilityLabel={streakPresentation.accessibilityLabel} accessibilityRole="header" style={styles.streakTitle}>{streakPresentation.title}</Text>
@@ -791,9 +810,9 @@ function MvpHomeCourseShell({ previewCourseId, storageCourseId, storageKey, onSi
         ) : null}
       </View>
       <View style={styles.tabBar}>
-        {MVP_TABS.map(({ activeIcon, icon, id, label }, index) => (
+        {visibleTabs.map(({ activeIcon, icon, id, label }, index) => (
           <Pressable
-            accessibilityLabel={`${label}, ${index + 1} of ${MVP_TABS.length}, main navigation`}
+            accessibilityLabel={`${label}, ${index + 1} of ${visibleTabs.length}, main navigation`}
             accessibilityRole="tab"
             accessibilityState={{ selected: activeTab === id }}
             key={id}

@@ -4,7 +4,7 @@ import { colors, fonts } from '../../theme';
 
 const { getAccountProgressNotice, signOutAndReturn } = require('./accountPanelModel.cjs');
 
-export default function LearnerAccountPanel({ user, profile, soundPreference, saveStatus, signOut, onSignedOut, onClose }) {
+export default function LearnerAccountPanel({ user, profile, familyPreference, soundPreference, saveStatus, signOut, onSignedOut, onClose }) {
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
@@ -51,6 +51,29 @@ export default function LearnerAccountPanel({ user, profile, soundPreference, sa
       {soundPreference.status === 'error' ? (
         <Pressable accessibilityRole="button" disabled={pending} onPress={() => soundPreference.setEnabled(soundPreference.enabled)} style={styles.secondary}>
           <Text style={styles.secondaryText}>Retry sound preference save</Text>
+        </Pressable>
+      ) : null}
+      <View style={styles.settingRow}>
+        <View style={styles.settingCopy}>
+          <Text style={styles.name}>Family mode</Text>
+          <Text style={styles.detail}>Removes timed pressure, heart penalties, public rankings and default voice recording. Turning safeguards off requires the future verified-adult flow.</Text>
+        </View>
+        <Switch
+          accessibilityLabel="Family mode"
+          disabled={pending || familyPreference.status === 'saving' || familyPreference.enabled}
+          onValueChange={familyPreference.setEnabled}
+          trackColor={{ false: colors.border, true: colors.sea }}
+          value={familyPreference.enabled}
+        />
+      </View>
+      <Text accessibilityLiveRegion="polite" style={familyPreference.status === 'error' ? styles.error : styles.detail}>
+        {familyPreference.status === 'saving' ? 'Family safeguards are active on this device while your account saves.'
+          : familyPreference.status === 'error' ? 'Family safeguards are active on this device, but account sync needs another try.'
+          : familyPreference.enabled ? 'Family safeguards are on.' : 'Standard learning mode is on.'}
+      </Text>
+      {familyPreference.status === 'error' ? (
+        <Pressable accessibilityRole="button" disabled={pending} onPress={() => familyPreference.setEnabled(familyPreference.enabled)} style={styles.secondary}>
+          <Text style={styles.secondaryText}>Retry family preference save</Text>
         </Pressable>
       ) : null}
       <Text style={styles.notice}>{getAccountProgressNotice(saveStatus)}</Text>

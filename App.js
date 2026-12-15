@@ -219,6 +219,14 @@ function AppContent() {
     [isAuthenticated, syncProgress]
   );
 
+  const handleFamilyModeSync = useCallback(
+    (familyModeProgress) => {
+      if (!isAuthenticated) return Promise.resolve();
+      return syncProgress(familyModeProgress);
+    },
+    [isAuthenticated, syncProgress]
+  );
+
   function goToExistingAccountSignIn() {
     setScreen('login');
   }
@@ -281,7 +289,10 @@ function AppContent() {
       profileHearts={profile?.hearts}
       profileNextHeartAt={profile?.nextHeartAt}
       profileHeartsUpdatedAt={profile?.heartsUpdatedAt}
+      profileFamilyModeEnabled={profile?.familyModeEnabled}
+      profileFamilyModeUpdatedAt={profile?.familyModeUpdatedAt}
       onHeartsSync={handleHeartsSync}
+      onFamilyModeSync={handleFamilyModeSync}
     >
       {screen === 'splash' ? <SplashScreen onFinish={finishSplash} /> : null}
 

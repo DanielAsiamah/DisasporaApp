@@ -10,6 +10,11 @@ This log distinguishes obsolete representation assumptions from genuine product 
 
 No learning-quality, answerability, accessibility, or deterministic-generation assertion was removed.
 
+## Optional family mode
+
+- `tests/phoneShellVisualContract.test.cjs`: changed bottom-navigation iteration and count assertions from the static `MVP_TABS` array to the capability-filtered `visibleTabs` array. The preserved invariant is that every rendered tab has an accurate position, role, selected state, and minimum touch target. The obsolete assumption was that the public leaderboard must render for every learner, including family-mode profiles.
+- `tests/phoneShellVisualContract.test.cjs`: expanded the beginner-grace source contract to accept family mode as an additional non-punitive condition while still requiring first-topic grace, wrong-answer feedback, haptics, answer reveal, and retry. The obsolete assumption was that only lesson order could suppress heart loss; the strengthened invariant is that family-mode mistakes never become punitive in any lesson.
+
 ## Fresh-profile first-three audit
 
 - `tests/browserLessonPlayer.test.cjs`: added a source contract requiring the browser audit to accept an explicit topic count, save per-topic visual evidence, and select repeated word-bank values by stable token ID. No former assertion was removed or weakened.

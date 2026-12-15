@@ -15,10 +15,12 @@ test('leaderboard rules enforce ownership, field privacy and saved XP', {
     await env.clearFirestore();
     await env.withSecurityRulesDisabled(async (context) => {
       await setDoc(doc(context.firestore(), 'users/alice'), { xp: 20, email: 'private@example.com' });
+      await setDoc(doc(context.firestore(), 'users/child'), { xp: 12, familyModeEnabled: true });
     });
     const alice = env.authenticatedContext('alice').firestore();
     const bob = env.authenticatedContext('bob').firestore();
     const guest = env.unauthenticatedContext().firestore();
+    const child = env.authenticatedContext('child').firestore();
     const entry = { name: 'Alice', xp: 20, updatedAt: serverTimestamp() };
     await assertSucceeds(setDoc(doc(alice, 'leaderboardEntries/alice'), entry));
     await assertSucceeds(getDoc(doc(bob, 'leaderboardEntries/alice')));
@@ -29,6 +31,11 @@ test('leaderboard rules enforce ownership, field privacy and saved XP', {
     await assertFails(setDoc(doc(alice, 'leaderboardEntries/alice'), { ...entry, xp: 999 }));
     await assertFails(deleteDoc(doc(bob, 'leaderboardEntries/alice')));
     await assertSucceeds(deleteDoc(doc(alice, 'leaderboardEntries/alice')));
+    await assertFails(setDoc(doc(child, 'leaderboardEntries/child'), {
+      name: 'Child',
+      xp: 12,
+      updatedAt: serverTimestamp(),
+    }));
 
     const legacySession = doc(alice, 'users/alice/sessions/legacy');
     await assertSucceeds(setDoc(legacySession, { answers: [] }));
