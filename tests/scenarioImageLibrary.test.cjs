@@ -8,19 +8,34 @@ const { auditPngBuffer } = require('../scripts/lib/audit-vocab-images.cjs');
 
 const projectRoot = path.resolve(__dirname, '..');
 
-test('scenario library ships 20-30 unique beginner teaching visuals', () => {
-  assert.ok(SCENARIO_CATALOG.length >= 20);
-  assert.ok(SCENARIO_CATALOG.length <= 30);
+test('scenario roadmap defines 50 unique beginner concepts while preserving the original 21 assets', () => {
+  assert.equal(SCENARIO_CATALOG.length, 50);
   assert.equal(new Set(SCENARIO_CATALOG.map(({ id }) => id)).size, SCENARIO_CATALOG.length);
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'hello-wave'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'eat'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sleep'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sad'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'family'));
+  assert.equal(SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'approved').length, 21);
+  assert.equal(SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null).length, 21);
 });
 
-test('every scenario visual is a transparent 768px PNG and remains translation-gated', () => {
+test('every catalog entry has semantic metadata and translation gating', () => {
+  const allAliases = [];
   for (const scenario of SCENARIO_CATALOG) {
+    assert.ok(scenario.altText.length >= 12, `${scenario.id} alt text`);
+    assert.equal(scenario.provenance, 'diaspora-original-project-asset');
+    assert.equal(scenario.version, 1);
+    assert.ok(['approved', 'candidate', 'planned'].includes(scenario.reviewStatus));
+    assert.ok(Array.isArray(scenario.aliases));
+    allAliases.push(...scenario.aliases);
+    assert.equal(scenario.requiresVerifiedTranslation, true);
+  }
+  assert.equal(new Set(allAliases).size, allAliases.length, 'aliases must resolve unambiguously');
+});
+
+test('every available scenario visual is a transparent 768px PNG with truthful file metadata', () => {
+  for (const scenario of SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null)) {
     const filePath = path.join(projectRoot, scenario.imagePath);
     assert.ok(fs.existsSync(filePath), `${scenario.id} image is missing`);
     const audit = auditPngBuffer(fs.readFileSync(filePath), {
@@ -37,15 +52,46 @@ test('every scenario visual is a transparent 768px PNG and remains translation-g
     assert.equal(audit.stats.height, 768, `${scenario.id} height`);
     assert.ok(audit.stats.transparentPixels > 0, `${scenario.id} alpha`);
     assert.ok(audit.stats.transparentPixels / audit.stats.pixelCount >= 0.15, `${scenario.id} transparent breathing room`);
-    assert.equal(scenario.requiresVerifiedTranslation, true);
+    assert.equal(scenario.width, audit.stats.width);
+    assert.equal(scenario.height, audit.stats.height);
+    assert.equal(scenario.bytes, fs.statSync(filePath).size);
+  }
+});
+
+test('planned concepts cannot leak unfinished artwork into the app', () => {
+  for (const scenario of SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'planned')) {
+    assert.equal(scenario.imagePath, null, `${scenario.id} planned path`);
+    assert.equal(scenario.width, null, `${scenario.id} planned width`);
+    assert.equal(scenario.height, null, `${scenario.id} planned height`);
+    assert.equal(scenario.bytes, null, `${scenario.id} planned bytes`);
   }
 });
 
 test('Metro registry statically requires every scenario image', () => {
   const source = fs.readFileSync(path.join(projectRoot, 'src/data/scenarioImageRegistry.js'), 'utf8');
-  for (const { id } of SCENARIO_CATALOG) {
+  for (const { id } of SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null)) {
     assert.match(source, new RegExp(`['\"]?${id}['\"]?.*require\\(['\"]\\.\\.\\/\\.\\.\\/assets\\/images\\/scenarios\\/${id}\\.png['\"]\\)`));
   }
+});
+
+test('reviewed aliases resolve semantically and unknown images fall back safely', () => {
+  const source = fs.readFileSync(path.join(projectRoot, 'src/data/scenarioImageRegistry.js'), 'utf8');
+  for (const [alias, canonicalId] of [
+    ['hello', 'hello-wave'],
+    ['morning', 'morning-sun'],
+    ['mum', 'mother'],
+    ['reading', 'read'],
+    ['speaking', 'speak'],
+  ]) {
+    const bracketAccess = `${alias}: SCENARIO_IMAGE_REGISTRY['${canonicalId}']`;
+    const propertyAccess = `${alias}: SCENARIO_IMAGE_REGISTRY.${canonicalId}`;
+    assert.ok(
+      source.includes(bracketAccess) || source.includes(propertyAccess),
+      `${alias} must resolve to ${canonicalId}`,
+    );
+  }
+  assert.match(source, /export const getScenarioImage/);
+  assert.match(source, /\?\? null/);
 });
 
 test('verified curriculum concepts opt into the shared scenario layer', () => {

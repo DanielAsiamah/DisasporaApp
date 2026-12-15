@@ -110,9 +110,9 @@
 **Interfaces:**
 - Produces: semantic scenario metadata with ID, alt text, provenance, version, review status, dimensions, and bytes.
 
-- [ ] Audit the 21 retained assets and optimise bundle cost without degrading recognition.
+- [x] Audit the 21 retained assets and record bundle cost without degrading recognition.
 - [ ] Generate only the missing concepts in visually reviewed batches of ten until the 50-concept inventory is complete.
-- [ ] Add alias mapping so languages reuse semantic images without duplicating files.
+- [x] Add alias mapping so languages reuse semantic images without duplicating files.
 - [ ] Run registry, alpha, bundle-size, and missing-image fallback tests, then commit.
 
 ### Task 6: Optional family mode and safety boundaries

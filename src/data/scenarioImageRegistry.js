@@ -22,6 +22,38 @@ export const SCENARIO_IMAGE_REGISTRY = Object.freeze({
   family: require('../../assets/images/scenarios/family.png'),
 });
 
+// Aliases let verified course vocabulary reuse one semantic asset. Keep this
+// registry limited to reviewed artwork; planned concepts deliberately resolve
+// to no image until their files pass the visual and alpha audits.
+export const SCENARIO_IMAGE_ALIAS_REGISTRY = Object.freeze({
+  hello: SCENARIO_IMAGE_REGISTRY['hello-wave'],
+  wave: SCENARIO_IMAGE_REGISTRY['hello-wave'],
+  eating: SCENARIO_IMAGE_REGISTRY.eat,
+  drinking: SCENARIO_IMAGE_REGISTRY.drink,
+  bedtime: SCENARIO_IMAGE_REGISTRY.sleep,
+  wake: SCENARIO_IMAGE_REGISTRY['wake-up'],
+  morning: SCENARIO_IMAGE_REGISTRY['morning-sun'],
+  night: SCENARIO_IMAGE_REGISTRY['night-moon'],
+  mum: SCENARIO_IMAGE_REGISTRY.mother,
+  mom: SCENARIO_IMAGE_REGISTRY.mother,
+  dad: SCENARIO_IMAGE_REGISTRY.father,
+  joyful: SCENARIO_IMAGE_REGISTRY.happy,
+  unhappy: SCENARIO_IMAGE_REGISTRY.sad,
+  running: SCENARIO_IMAGE_REGISTRY.run,
+  reading: SCENARIO_IMAGE_REGISTRY.read,
+  writing: SCENARIO_IMAGE_REGISTRY.write,
+  listening: SCENARIO_IMAGE_REGISTRY.listen,
+  speaking: SCENARIO_IMAGE_REGISTRY.speak,
+  working: SCENARIO_IMAGE_REGISTRY.work,
+  relatives: SCENARIO_IMAGE_REGISTRY.family,
+});
+
+export const getScenarioImage = (semanticId) => (
+  SCENARIO_IMAGE_REGISTRY[semanticId]
+  ?? SCENARIO_IMAGE_ALIAS_REGISTRY[semanticId]
+  ?? null
+);
+
 // Shared visual fallbacks use canonical curriculum concept IDs. A course may
 // override any of these with artwork tailored to its own lesson context.
 export const SCENARIO_CONCEPT_IMAGE_REGISTRY = Object.freeze({

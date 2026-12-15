@@ -1,0 +1,96 @@
+# Scenario asset inventory
+
+Updated: 2026-12-15
+
+## Contract
+
+The scenario library is a semantic, language-neutral layer for absolute-beginner lessons. A course may use an image only after its word or phrase has a verified translation. The catalog contains 50 concepts, but the runtime registry exposes only artwork marked `approved`.
+
+- Approved: visually reviewed, transparent 768×768 PNG, registered for use.
+- Candidate: generated and structurally valid, but still awaiting human visual review.
+- Planned: semantic slot only; no file path and therefore impossible to serve in the app.
+- Provenance: all entries are original Diaspora project assets or planned original commissions. No third-party app artwork is included.
+- Version: `1` for the current visual meaning and composition contract.
+
+## Inventory
+
+| ID | Category | Status | Dimensions | Bytes | Primary meaning |
+|---|---|---:|---:|---:|---|
+| hello-wave | greeting | approved | 768×768 | 608227 | Person waving hello |
+| eat | daily-action | approved | 768×768 | 768802 | Person eating |
+| drink | daily-action | approved | 768×768 | 684792 | Person drinking water |
+| sleep | daily-action | approved | 768×768 | 759989 | Person sleeping |
+| wake-up | daily-action | approved | 768×768 | 838019 | Person waking up |
+| morning-sun | time | approved | 768×768 | 828691 | Morning sunrise |
+| night-moon | time | approved | 768×768 | 749311 | Moon and night |
+| mother | family | approved | 768×768 | 764226 | Mother |
+| father | family | approved | 768×768 | 728324 | Father |
+| daughter | family | approved | 768×768 | 784991 | Daughter |
+| son | family | approved | 768×768 | 699972 | Son |
+| happy | emotion | approved | 768×768 | 327539 | Feeling happy |
+| sad | emotion | approved | 768×768 | 544432 | Feeling sad |
+| run | movement | approved | 768×768 | 379027 | Person running |
+| read | learning | approved | 768×768 | 556604 | Person reading |
+| write | learning | approved | 768×768 | 521940 | Person writing |
+| listen | communication | approved | 768×768 | 588063 | Person listening |
+| speak | communication | approved | 768×768 | 604222 | Person speaking |
+| work | daily-action | approved | 768×768 | 600957 | Person working |
+| school | place | approved | 768×768 | 572693 | School |
+| family | family | approved | 768×768 | 901778 | Family group |
+| walk | movement | planned | — | — | Person walking |
+| sit | movement | planned | — | — | Person sitting |
+| stand | movement | planned | — | — | Person standing |
+| play | daily-action | planned | — | — | Friends playing |
+| cook | daily-action | planned | — | — | Person cooking |
+| wash | daily-action | planned | — | — | Washing hands |
+| open | daily-action | planned | — | — | Opening a door |
+| close | daily-action | planned | — | — | Closing a door |
+| stop | direction | planned | — | — | Stop gesture |
+| go | direction | planned | — | — | Moving forward |
+| come | direction | planned | — | — | Come-here gesture |
+| home | place | planned | — | — | Home |
+| water | everyday-object | planned | — | — | Drinking water |
+| food | everyday-object | planned | — | — | Plate of food |
+| friend | people | planned | — | — | Friends greeting |
+| baby | family | planned | — | — | Baby |
+| brother | family | planned | — | — | Brother |
+| sister | family | planned | — | — | Sister |
+| teacher | people | planned | — | — | Teacher |
+| student | people | planned | — | — | Student |
+| doctor | people | planned | — | — | Doctor |
+| tired | emotion | planned | — | — | Feeling tired |
+| angry | emotion | planned | — | — | Feeling angry |
+| scared | emotion | planned | — | — | Feeling scared |
+| hot | sensation | planned | — | — | Feeling hot |
+| cold | sensation | planned | — | — | Feeling cold |
+| rain | weather | planned | — | — | Rain and umbrella |
+| car | transport | planned | — | — | Car |
+| bus | transport | planned | — | — | Bus |
+
+The authoritative alt text and aliases live in `src/data/scenarioCatalog.cjs`. Exact file sizes are asserted against disk so stale metadata fails CI.
+
+## Review and generation log
+
+The 21 retained files passed the PNG structure, 768×768 dimension, alpha, opaque-subject, antialiasing, and transparent-breathing-room checks on 2026-12-15.
+
+A first `walk` draft was generated as an original Diaspora illustration using `hello-wave.png`, `eat.png`, and `morning-sun.png` as style references. It was rejected because it was 1024×1536 and rendered an opaque dark background. Square cleanup and fresh-generation variants were also rejected because the existing, unchanged chroma-halo audit detected coloured fringe pixels at the transparent edge. All drafts remain outside the repository and are not registered. This is deliberate: production status is earned by the asset, not inferred from generation success.
+
+Future batches should contain at most ten concepts and use this production brief:
+
+> A single instantly readable beginner-language concept, warm polished 3D Diaspora character style, Black African or Caribbean people where a person is needed, centred strong silhouette, generous transparent breathing room, no text, no logo, no watermark, no decorative scenery, square transparent cutout.
+
+Each candidate must be visually checked at phone size before it can move to `approved`.
+
+## Changed test assertions
+
+No assertion was weakened to hide a regression.
+
+1. The old `20–30 visuals` upper bound was an outdated assumption from the initial brief. It was replaced with an exact 50-concept roadmap plus an exact preservation check for the 21 approved files.
+2. The old test assumed every catalog row had a file. Planned rows now must have `null` path, dimensions, and bytes, which prevents unfinished art from leaking into Metro.
+3. Available files retain all previous structural PNG checks and now additionally require truthful dimensions and byte counts.
+4. New assertions require alt text, provenance, version, review status, unique aliases, translation gating, semantic alias resolution, and a safe `null` fallback.
+5. During test development, a dynamically built regular expression incorrectly escaped property-access aliases. The assertion itself was corrected to compare the two valid static source forms; production code was not changed to satisfy that test bug.
+
+## Bundle policy
+
+The registry deliberately still contains 21 static `require` calls. Planned rows add negligible catalog text but no image bytes. Optimisation must not resize or recompress an approved file unless visual recognition is compared before and after and all image audits remain green.
