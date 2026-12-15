@@ -8,7 +8,7 @@ const { auditPngBuffer } = require('../scripts/lib/audit-vocab-images.cjs');
 
 const projectRoot = path.resolve(__dirname, '..');
 
-test('scenario roadmap defines 50 unique beginner concepts while preserving the original 21 assets', () => {
+test('scenario roadmap defines 50 unique beginner concepts and grows the approved original library', () => {
   assert.equal(SCENARIO_CATALOG.length, 50);
   assert.equal(new Set(SCENARIO_CATALOG.map(({ id }) => id)).size, SCENARIO_CATALOG.length);
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'hello-wave'));
@@ -16,8 +16,11 @@ test('scenario roadmap defines 50 unique beginner concepts while preserving the 
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sleep'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'sad'));
   assert.ok(SCENARIO_CATALOG.some(({ id }) => id === 'family'));
-  assert.equal(SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'approved').length, 21);
-  assert.equal(SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null).length, 21);
+  assert.equal(SCENARIO_CATALOG.filter(({ reviewStatus }) => reviewStatus === 'approved').length, 31);
+  assert.equal(SCENARIO_CATALOG.filter(({ imagePath }) => imagePath !== null).length, 31);
+  for (const id of ['home', 'water', 'food', 'car', 'bus', 'rain', 'stop', 'tired', 'teacher', 'baby']) {
+    assert.equal(SCENARIO_CATALOG.find((scenario) => scenario.id === id)?.reviewStatus, 'approved');
+  }
 });
 
 test('every catalog entry has semantic metadata and translation gating', () => {
@@ -82,6 +85,15 @@ test('reviewed aliases resolve semantically and unknown images fall back safely'
     ['mum', 'mother'],
     ['reading', 'read'],
     ['speaking', 'speak'],
+    ['house', 'home'],
+    ['meal', 'food'],
+    ['automobile', 'car'],
+    ['coach', 'bus'],
+    ['raining', 'rain'],
+    ['halt', 'stop'],
+    ['sleepy', 'tired'],
+    ['educator', 'teacher'],
+    ['infant', 'baby'],
   ]) {
     const bracketAccess = `${alias}: SCENARIO_IMAGE_REGISTRY['${canonicalId}']`;
     const propertyAccess = `${alias}: SCENARIO_IMAGE_REGISTRY.${canonicalId}`;

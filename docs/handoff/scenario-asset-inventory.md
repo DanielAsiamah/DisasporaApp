@@ -45,33 +45,33 @@ The scenario library is a semantic, language-neutral layer for absolute-beginner
 | wash | daily-action | planned | — | — | Washing hands |
 | open | daily-action | planned | — | — | Opening a door |
 | close | daily-action | planned | — | — | Closing a door |
-| stop | direction | planned | — | — | Stop gesture |
+| stop | direction | approved | 768×768 | 462232 | Stop gesture |
 | go | direction | planned | — | — | Moving forward |
 | come | direction | planned | — | — | Come-here gesture |
-| home | place | planned | — | — | Home |
-| water | everyday-object | planned | — | — | Drinking water |
-| food | everyday-object | planned | — | — | Plate of food |
+| home | place | approved | 768×768 | 595346 | Home |
+| water | everyday-object | approved | 768×768 | 345731 | Drinking water |
+| food | everyday-object | approved | 768×768 | 601849 | Plate of food |
 | friend | people | planned | — | — | Friends greeting |
-| baby | family | planned | — | — | Baby |
+| baby | family | approved | 768×768 | 427679 | Baby |
 | brother | family | planned | — | — | Brother |
 | sister | family | planned | — | — | Sister |
-| teacher | people | planned | — | — | Teacher |
+| teacher | people | approved | 768×768 | 353200 | Teacher |
 | student | people | planned | — | — | Student |
 | doctor | people | planned | — | — | Doctor |
-| tired | emotion | planned | — | — | Feeling tired |
+| tired | emotion | approved | 768×768 | 426199 | Feeling tired |
 | angry | emotion | planned | — | — | Feeling angry |
 | scared | emotion | planned | — | — | Feeling scared |
 | hot | sensation | planned | — | — | Feeling hot |
 | cold | sensation | planned | — | — | Feeling cold |
-| rain | weather | planned | — | — | Rain and umbrella |
-| car | transport | planned | — | — | Car |
-| bus | transport | planned | — | — | Bus |
+| rain | weather | approved | 768×768 | 389532 | Rain and umbrella |
+| car | transport | approved | 768×768 | 557072 | Car |
+| bus | transport | approved | 768×768 | 547940 | Bus |
 
 The authoritative alt text and aliases live in `src/data/scenarioCatalog.cjs`. Exact file sizes are asserted against disk so stale metadata fails CI.
 
 ## Review and generation log
 
-The 21 retained files passed the PNG structure, 768×768 dimension, alpha, opaque-subject, antialiasing, and transparent-breathing-room checks on 2026-12-15.
+The 21 retained files passed the PNG structure, 768×768 dimension, alpha, opaque-subject, antialiasing, and transparent-breathing-room checks on 2026-12-15. The first batch of ten original concepts (`home`, `water`, `food`, `car`, `bus`, `rain`, `stop`, `tired`, `teacher`, and `baby`) was then generated, visually reviewed, resized to 768×768, cleaned with the repository's existing tested chroma-edge utility, and passed the same unchanged audit.
 
 A first `walk` draft was generated as an original Diaspora illustration using `hello-wave.png`, `eat.png`, and `morning-sun.png` as style references. It was rejected because it was 1024×1536 and rendered an opaque dark background. Square cleanup and fresh-generation variants were also rejected because the existing, unchanged chroma-halo audit detected coloured fringe pixels at the transparent edge. All drafts remain outside the repository and are not registered. This is deliberate: production status is earned by the asset, not inferred from generation success.
 
@@ -85,7 +85,7 @@ Each candidate must be visually checked at phone size before it can move to `app
 
 No assertion was weakened to hide a regression.
 
-1. The old `20–30 visuals` upper bound was an outdated assumption from the initial brief. It was replaced with an exact 50-concept roadmap plus an exact preservation check for the 21 approved files.
+1. The old `20–30 visuals` upper bound was an outdated assumption from the initial brief. It was replaced with an exact 50-concept roadmap plus preservation of the original 21 files. The approved-count assertion advances only when newly generated files pass review; it is now 31.
 2. The old test assumed every catalog row had a file. Planned rows now must have `null` path, dimensions, and bytes, which prevents unfinished art from leaking into Metro.
 3. Available files retain all previous structural PNG checks and now additionally require truthful dimensions and byte counts.
 4. New assertions require alt text, provenance, version, review status, unique aliases, translation gating, semantic alias resolution, and a safe `null` fallback.
@@ -93,4 +93,4 @@ No assertion was weakened to hide a regression.
 
 ## Bundle policy
 
-The registry deliberately still contains 21 static `require` calls. Planned rows add negligible catalog text but no image bytes. Optimisation must not resize or recompress an approved file unless visual recognition is compared before and after and all image audits remain green.
+The registry contains 31 static `require` calls. Planned rows add negligible catalog text but no image bytes. Optimisation must not resize or recompress an approved file unless visual recognition is compared before and after and all image audits remain green.
