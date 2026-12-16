@@ -32,13 +32,40 @@ test('every catalog entry has semantic metadata and translation gating', () => {
   for (const scenario of SCENARIO_CATALOG) {
     assert.ok(scenario.altText.length >= 12, `${scenario.id} alt text`);
     assert.equal(scenario.provenance, 'diaspora-original-project-asset');
-    assert.equal(scenario.version, 1);
+    assert.ok(Number.isInteger(scenario.version) && scenario.version >= 1);
     assert.ok(['approved', 'candidate', 'planned'].includes(scenario.reviewStatus));
     assert.ok(Array.isArray(scenario.aliases));
     allAliases.push(...scenario.aliases);
     assert.equal(scenario.requiresVerifiedTranslation, true);
   }
   assert.equal(new Set(allAliases).size, allAliases.length, 'aliases must resolve unambiguously');
+});
+
+test('diversity refresh records object-only scenes and distinct reviewed characters', () => {
+  const expected = {
+    sleep: ['object-only', null],
+    rain: ['object-only', null],
+    walk: ['character', 'milo-mixed-heritage-boy'],
+    sit: ['character', 'amina-north-african-elder'],
+    stand: ['character', 'ruby-white-red-haired-girl'],
+    cook: ['character', 'kwame-dark-skinned-cook'],
+    teacher: ['character', 'tesfaye-east-african-teacher'],
+    student: ['character', 'nia-black-student-with-albinism'],
+    doctor: ['character', 'arun-indo-caribbean-doctor'],
+  };
+  const characterIds = [];
+
+  for (const [id, [subjectKind, characterId]] of Object.entries(expected)) {
+    const scenario = SCENARIO_CATALOG.find((entry) => entry.id === id);
+    assert.equal(scenario?.version, 2, `${id} asset version`);
+    assert.equal(scenario?.subjectKind, subjectKind, `${id} subject kind`);
+    assert.equal(scenario?.characterId, characterId, `${id} character identity`);
+    assert.equal(scenario?.manualReviewStatus, 'approved', `${id} manual review`);
+    assert.ok(scenario?.reviewNotes?.length >= 24, `${id} review notes`);
+    if (characterId) characterIds.push(characterId);
+  }
+
+  assert.equal(new Set(characterIds).size, characterIds.length, 'refreshed people must not repeat a character');
 });
 
 test('every available scenario visual is a transparent 768px PNG with truthful file metadata', () => {

@@ -2,7 +2,7 @@ const APPROVED_ASSETS = Object.freeze({
   'hello-wave': 608227,
   eat: 768802,
   drink: 684792,
-  sleep: 759989,
+  sleep: 542688,
   'wake-up': 838019,
   'morning-sun': 828691,
   'night-moon': 749311,
@@ -25,15 +25,15 @@ const APPROVED_ASSETS = Object.freeze({
   food: 601849,
   car: 557072,
   bus: 547940,
-  rain: 389532,
+  rain: 376399,
   stop: 462232,
   tired: 426199,
-  teacher: 353200,
+  teacher: 318097,
   baby: 427679,
-  walk: 312462,
-  sit: 344660,
-  stand: 289563,
-  cook: 373505,
+  walk: 240877,
+  sit: 342965,
+  stand: 207035,
+  cook: 459312,
   wash: 445685,
   open: 413907,
   close: 404797,
@@ -43,8 +43,8 @@ const APPROVED_ASSETS = Object.freeze({
   friend: 384806,
   brother: 388801,
   sister: 399191,
-  student: 540908,
-  doctor: 227185,
+  student: 495096,
+  doctor: 251458,
   angry: 475100,
   scared: 491054,
   hot: 558396,
@@ -57,7 +57,7 @@ const SCENARIO_DEFINITIONS = Object.freeze([
   ['hello-wave', 'greeting', 'A smiling person waving hello with one hand', ['hello', 'wave', 'greet']],
   ['eat', 'daily-action', 'A person eating a meal with a spoon', ['eating', 'meal-action']],
   ['drink', 'daily-action', 'A person drinking water from a cup', ['drinking', 'sip']],
-  ['sleep', 'daily-action', 'A person sleeping peacefully in bed', ['sleeping', 'bedtime']],
+  ['sleep', 'daily-action', 'A cosy empty bed beneath a moon and stars at bedtime', ['sleeping', 'bedtime']],
   ['wake-up', 'daily-action', 'A person waking up and stretching in bed', ['wake', 'waking']],
   ['morning-sun', 'time', 'A bright sunrise showing the start of morning', ['morning', 'sunrise']],
   ['night-moon', 'time', 'A moon and stars showing quiet night-time', ['night', 'nighttime']],
@@ -101,10 +101,70 @@ const SCENARIO_DEFINITIONS = Object.freeze([
   ['scared', 'emotion', 'A worried person showing a gentle frightened expression', ['afraid', 'frightened']],
   ['hot', 'sensation', 'A person feeling hot and cooling their face', ['feeling-hot', 'heat']],
   ['cold', 'sensation', 'A person feeling cold and wrapping up warmly', ['feeling-cold', 'chilly']],
-  ['rain', 'weather', 'A person holding an umbrella in falling rain', ['raining', 'rainy']],
+  ['rain', 'weather', 'An open umbrella beneath a rain cloud above a puddle', ['raining', 'rainy']],
   ['car', 'transport', 'A simple modern car shown clearly from the side', ['automobile', 'vehicle-car']],
   ['bus', 'transport', 'A friendly city bus shown clearly from the side', ['coach', 'vehicle-bus']],
 ]);
+
+// These fields make the founder-reviewed diversity intent auditable. Character
+// identities describe this original asset set; they are not bound to a course
+// or used to imply that one appearance represents an entire language.
+const DIVERSITY_ASSET_METADATA = Object.freeze({
+  sleep: Object.freeze({
+    subjectKind: 'object-only',
+    characterId: null,
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Object-only bedtime scene reviewed for a clear, calm sleep silhouette.',
+  }),
+  rain: Object.freeze({
+    subjectKind: 'object-only',
+    characterId: null,
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Object-only weather scene reviewed for an immediate rain association.',
+  }),
+  walk: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'milo-mixed-heritage-boy',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Child walking pose, hands, feet, expression, and silhouette manually reviewed.',
+  }),
+  sit: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'amina-north-african-elder',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Older North African woman seated naturally; hands and clothing manually reviewed.',
+  }),
+  stand: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'ruby-white-red-haired-girl',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Relaxed standing pose, hands, feet, and child-friendly expression manually reviewed.',
+  }),
+  cook: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'kwame-dark-skinned-cook',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Adult cooking action, hand placement, utensil, and pot interaction manually reviewed.',
+  }),
+  teacher: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'tesfaye-east-african-teacher',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Older teacher, pointing hand, book, and blank teaching board manually reviewed.',
+  }),
+  student: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'nia-black-student-with-albinism',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Student with albinism, glasses, hands, book, and school context manually reviewed.',
+  }),
+  doctor: Object.freeze({
+    subjectKind: 'character',
+    characterId: 'arun-indo-caribbean-doctor',
+    manualReviewStatus: 'approved',
+    reviewNotes: 'Indo-Caribbean doctor, hands, stethoscope, clipboard, and clothing manually reviewed.',
+  }),
+});
 
 const EARLY_COURSE_SCENARIO_IDS = Object.freeze(new Set([
   'wolof',
@@ -124,19 +184,21 @@ const EARLY_COURSE_SCENARIO_CONCEPTS = Object.freeze({
 const SCENARIO_CATALOG = Object.freeze(SCENARIO_DEFINITIONS.map(([id, category, altText, aliases]) => {
   const bytes = APPROVED_ASSETS[id] ?? null;
   const hasApprovedAsset = bytes !== null;
+  const diversityMetadata = DIVERSITY_ASSET_METADATA[id] ?? null;
   return Object.freeze({
     id,
     category,
     altText,
     aliases: Object.freeze([...aliases]),
     provenance: 'diaspora-original-project-asset',
-    version: 1,
+    version: diversityMetadata ? 2 : 1,
     reviewStatus: hasApprovedAsset ? 'approved' : 'planned',
     imagePath: hasApprovedAsset ? `assets/images/scenarios/${id}.png` : null,
     width: hasApprovedAsset ? 768 : null,
     height: hasApprovedAsset ? 768 : null,
     bytes,
     requiresVerifiedTranslation: true,
+    ...(diversityMetadata ?? {}),
   });
 }));
 
