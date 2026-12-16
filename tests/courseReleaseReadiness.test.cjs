@@ -5,11 +5,87 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { GENERATED_CURRICULUM } = require('../src/data/generatedCurriculum.cjs');
+const { COURSE_CATALOG } = require('../src/data/courseCatalog.cjs');
+const { deriveCourseReadiness } = require('../src/data/courseReadiness.cjs');
+const { getRuntimeCurriculum } = require('../src/data/runtimeCurriculum.cjs');
 const { buildCourseReleaseReport } = require('../scripts/lib/course-release-gate.cjs');
 const { buildCourseContentSha256 } = require('../scripts/lib/course-content-fingerprint.cjs');
 const { hashText } = require('../src/audio/patoisAudioManifest.cjs');
 const { NARRATOR_SAMPLE_SCRIPTS } = require('../src/audio/narratorAudioManifest.cjs');
 const projectRoot = path.resolve(__dirname, '..');
+
+test('Haitian Creole pilots the beginner-safe readiness gate using verified workbook rows', () => {
+  assert.deepEqual(
+    deriveCourseReadiness(getRuntimeCurriculum('haitian-creole'), 'haitian-creole'),
+    {
+      state: 'playable',
+      topicCount: 9,
+      answerableTopicCount: 9,
+      lineCount: 39,
+      sourceCoverageReady: true,
+      lessonQualityFailureCount: 0,
+      lessonQualityReady: true,
+      playable: true,
+    }
+  );
+});
+
+test('every source-backed course passes the same independent rendered-quality gate', () => {
+  const expected = {
+    'jamaican-patois': [9, 39],
+    swahili: [9, 39],
+    wolof: [9, 39],
+    'haitian-creole': [9, 39],
+    'sudanese-arabic': [9, 39],
+    igbo: [4, 12],
+    aave: [4, 12],
+  };
+
+  for (const course of COURSE_CATALOG) {
+    const readiness = deriveCourseReadiness(getRuntimeCurriculum(course.id), course.id);
+    if (expected[course.id]) {
+      assert.equal(readiness.playable, true, course.id);
+      assert.equal(readiness.sourceCoverageReady, true, course.id);
+      assert.equal(readiness.lessonQualityReady, true, course.id);
+      assert.equal(readiness.lessonQualityFailureCount, 0, course.id);
+      assert.deepEqual(
+        [readiness.topicCount, readiness.lineCount],
+        expected[course.id],
+        course.id
+      );
+    } else {
+      assert.equal(readiness.playable, false, course.id);
+      assert.equal(readiness.state, 'translation-needed', course.id);
+    }
+  }
+});
+
+test('a translated course fails closed when malformed topic ordering could hide beginner quality failures', () => {
+  const curriculum = {
+    concepts: [{ id: 'hello', meaning: 'hello' }],
+    topics: [{ courseId: 'fixture', id: 'first' }],
+    courseVocabulary: [{ courseId: 'fixture', conceptId: 'hello', localized: 'Jambo' }],
+    lessonSteps: [{
+      courseId: 'fixture',
+      topicId: 'first',
+      id: 'hello-step',
+      order: 1,
+      exerciseType: 'translate-to-meaning',
+      conceptId: 'hello',
+      conceptRefs: ['hello'],
+      prompt: 'What does Jambo mean?',
+      answer: 'hello',
+      distractors: ['goodbye'],
+    }],
+  };
+
+  const readiness = deriveCourseReadiness(curriculum, 'fixture');
+  assert.equal(readiness.sourceCoverageReady, true);
+  assert.equal(readiness.lessonQualityReady, false);
+  assert.ok(readiness.lessonQualityFailureCount > 0);
+  assert.equal(readiness.state, 'lesson-quality-needed');
+  assert.equal(readiness.playable, false);
+});
 
 function sha256(buffer) {
   return crypto.createHash('sha256').update(buffer).digest('hex');

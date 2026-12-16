@@ -142,7 +142,7 @@
 **Interfaces:**
 - Consumes: all prior task contracts.
 
-- [ ] Pilot Haitian Creole using verified workbook rows, then audit every sourced course independently.
-- [ ] Run full tests, content validation, image audit, environment check, iOS/Android Expo exports, offline/resume checks, and fresh-profile browser regression.
-- [ ] Record small-iPhone, Android, large-text, and screen-reader evidence only when actually performed.
-- [ ] Document changed files, coverage, unresolved languages, rollback flag, and exact verification results.
+- [x] Pilot Haitian Creole using verified workbook rows, then audit every sourced course independently.
+- [x] Run full tests, content validation, image audit, environment check, iOS/Android Expo exports, offline/resume checks, and fresh-profile browser regression.
+- [x] Record small-iPhone, Android, large-text, and screen-reader evidence only when actually performed.
+- [x] Document changed files, coverage, unresolved languages, rollback flag, and exact verification results.

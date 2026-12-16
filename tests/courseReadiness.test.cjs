@@ -21,6 +21,9 @@ test('source-backed runtime courses are playable in the founder build', () => {
       topicCount: counts.topics,
       answerableTopicCount: counts.topics,
       lineCount: counts.lines,
+      sourceCoverageReady: true,
+      lessonQualityFailureCount: 0,
+      lessonQualityReady: true,
       playable: true,
     });
   }
@@ -33,6 +36,9 @@ test('topic shells without target text or answerable steps remain translation-ne
       topicCount: 9,
       answerableTopicCount: 0,
       lineCount: 0,
+      sourceCoverageReady: false,
+      lessonQualityFailureCount: 0,
+      lessonQualityReady: false,
       playable: false,
     });
   }
@@ -49,4 +55,27 @@ test('matching-only or blank-answer steps never make a course playable', () => {
   };
   assert.equal(deriveCourseReadiness(curriculum, 'empty').playable, false);
   assert.equal(deriveCourseReadiness(curriculum, 'empty').answerableTopicCount, 0);
+});
+
+test('readiness audits the same image and audio availability supplied by the runtime', () => {
+  let imageChecks = 0;
+  let audioChecks = 0;
+  const readiness = deriveCourseReadiness(
+    getRuntimeCurriculum('jamaican-patois'),
+    'jamaican-patois',
+    {
+      hasImage: () => {
+        imageChecks += 1;
+        return true;
+      },
+      hasAudio: () => {
+        audioChecks += 1;
+        return true;
+      },
+    }
+  );
+
+  assert.equal(readiness.playable, true);
+  assert.ok(imageChecks > 0, 'the runtime image resolver must be used by readiness');
+  assert.ok(audioChecks > 0, 'the runtime audio resolver must be used by readiness');
 });

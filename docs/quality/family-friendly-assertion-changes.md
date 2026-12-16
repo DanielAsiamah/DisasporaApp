@@ -15,6 +15,12 @@ No learning-quality, answerability, accessibility, or deterministic-generation a
 - `tests/phoneShellVisualContract.test.cjs`: changed bottom-navigation iteration and count assertions from the static `MVP_TABS` array to the capability-filtered `visibleTabs` array. The preserved invariant is that every rendered tab has an accurate position, role, selected state, and minimum touch target. The obsolete assumption was that the public leaderboard must render for every learner, including family-mode profiles.
 - `tests/phoneShellVisualContract.test.cjs`: expanded the beginner-grace source contract to accept family mode as an additional non-punitive condition while still requiring first-topic grace, wrong-answer feedback, haptics, answer reveal, and retry. The obsolete assumption was that only lesson order could suppress heart loss; the strengthened invariant is that family-mode mistakes never become punitive in any lesson.
 
+## Course rollout readiness
+
+- `tests/courseReadiness.test.cjs`: extended exact readiness objects with source-coverage and rendered lesson-quality evidence. Existing topic, translated-line, and answerability counts remain exact. The obsolete assumption was that any non-empty translation/answer pool was sufficient for a playable label; the strengthened invariant requires every declared topic to be answerable and the same beginner-quality audit used by release checks to pass.
+- `tests/lessonQualityAudit.test.cjs`: added explicit numeric topic orders to two unrelated fixtures, retained the resulting first-lesson failures in their assertions, and added missing/duplicate-order regressions. The obsolete fixture assumption was that omitting order could opt a lesson out of starter rules. The strengthened invariant fails closed when the first lesson cannot be identified unambiguously, while the empty-shell test still proves an unanswerable future topic does not create a `topic-empty` failure.
+- `tests/courseReadiness.test.cjs` and `tests/coursePickerModel.test.cjs`: added runtime-media resolver assertions. The former fallback-only audit omitted image/audio interactions that the app could render; the strengthened contract requires founder readiness to use the same course-scoped media availability as the lesson player.
+
 ## Fresh-profile first-three audit
 
 - `tests/browserLessonPlayer.test.cjs`: added a source contract requiring the browser audit to accept an explicit topic count, save per-topic visual evidence, and select repeated word-bank values by stable token ID. No former assertion was removed or weakened.

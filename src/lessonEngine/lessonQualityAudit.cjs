@@ -171,7 +171,35 @@ function auditCourseLessonQuality({
   const failures = [];
   let exerciseCount = 0;
 
-  const orderedTopics = [...topics].sort((left, right) => left.order - right.order);
+  const orderCounts = new Map();
+  for (const topic of topics) {
+    if (!Number.isFinite(topic.order)) {
+      failures.push({
+        courseId,
+        topicId: topic.id,
+        rule: 'topic-order-invalid',
+        message: 'Every playable topic needs a finite numeric order.',
+      });
+      continue;
+    }
+    orderCounts.set(topic.order, (orderCounts.get(topic.order) || 0) + 1);
+  }
+  for (const topic of topics) {
+    if (Number.isFinite(topic.order) && orderCounts.get(topic.order) > 1) {
+      failures.push({
+        courseId,
+        topicId: topic.id,
+        rule: 'topic-order-duplicate',
+        message: 'Playable topic order values must be unique.',
+      });
+    }
+  }
+
+  const orderedTopics = [...topics].sort((left, right) => {
+    const leftOrder = Number.isFinite(left.order) ? left.order : Number.POSITIVE_INFINITY;
+    const rightOrder = Number.isFinite(right.order) ? right.order : Number.POSITIVE_INFINITY;
+    return leftOrder - rightOrder || String(left.id || '').localeCompare(String(right.id || ''));
+  });
   for (const topic of orderedTopics) {
     const exercises = buildCourseTopicExercises(courseId, topic.id, {
       concepts: curriculum?.concepts || [],
@@ -188,7 +216,7 @@ function auditCourseLessonQuality({
       courseId,
       topicId: topic.id,
       exercises,
-      isFirstTopic: Number.isFinite(topic.order) && topic.id === orderedTopics[0]?.id,
+      isFirstTopic: topic.id === orderedTopics[0]?.id,
       localizedConceptIds,
     }));
   }

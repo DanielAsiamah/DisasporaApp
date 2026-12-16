@@ -7,7 +7,10 @@ const { getRuntimeCurriculum } = require('../data/runtimeCurriculum.cjs');
 function buildCoursePickerOptions(courses, settings = {}) {
   return courses.map(course => {
     const publiclyAvailable = course.available === true || course.published === true;
-    const readiness = deriveCourseReadiness(getRuntimeCurriculum(course.id), course.id);
+    const readiness = deriveCourseReadiness(getRuntimeCurriculum(course.id), course.id, {
+      hasAudio: conceptId => settings.hasAudio?.(course.id, conceptId) === true,
+      hasImage: conceptId => settings.hasImage?.(course.id, conceptId) === true,
+    });
     const founderCourseId = publiclyAvailable ? null : resolveFounderCourseId({
       ...settings,
       requestedCourseId: course.id,

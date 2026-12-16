@@ -1,6 +1,6 @@
 # Fresh-profile first-three lesson audit
 
-Date: 2026-12-14
+Date: 2026-12-15
 
 ## Scope and method
 
@@ -39,12 +39,11 @@ Date: 2026-12-14
 
 ## Follow-up priorities
 
-1. Complete Task 3 exposure persistence so repeated concepts are selected from durable learner history rather than topic position alone.
-2. Expand the scenario catalog from 21 to 50 in reviewed batches, prioritising greetings, identity, time of day, and abstract AAVE grammar scenes.
-3. Replace or recrop the miniature legacy figure family while preserving the current 21 approved scenario assets.
-4. Add focused mixed-direction visual contracts for Arabic prompts and quoted target phrases.
-5. Remove `preview`, `draft`, and `pending` learner-facing copy only when each course clears its translation/community/audio release gate; do not disguise unreviewed material as production-ready.
+1. Replace or recrop the miniature legacy figure family while preserving the original 21 approved scenario assets and the expanded 50-asset catalog.
+2. Add original visual explanations for abstract AAVE grammar scenes.
+3. Add focused mixed-direction visual contracts for Arabic prompts and quoted target phrases.
+4. Remove `preview`, `draft`, and `pending` learner-facing copy only when each course clears its translation/community/audio release gate; do not disguise unreviewed material as production-ready.
 
 ## Evidence boundary
 
-This audit used a 390 × 844 headless browser viewport backed by local Firebase emulators. It does not claim physical iPhone, Android, screen-reader, large-text, offline-device, or native-audio acceptance. Those remain part of device acceptance.
+This audit used a 390 × 844 headless browser viewport backed by local Firebase emulators, plus a 320 × 568 first-card capture. The 42 PNGs under `outputs/browser-smoke/beginner-audit/` are local, ignored verification artifacts and are not durable repository evidence; this tracked document records the inspection outcome. It does not claim physical iPhone, Android, screen-reader, large-text, offline-device, or native-audio acceptance. Those remain part of device acceptance.

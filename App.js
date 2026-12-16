@@ -20,6 +20,8 @@ import AccountChoiceScreen from './src/screens/AccountChoiceScreen';
 import EmailVerificationScreen from './src/screens/EmailVerificationScreen';
 import ForgotPasswordScreen from './src/screens/ForgotPasswordScreen';
 import { AUTH_PALETTE } from './src/components/AuthScreenFrame';
+import { hasApprovedCourseAudio } from './src/audio/courseProductionAudioRegistry';
+import { getCourseImageRegistry } from './src/data/courseImageRegistry';
 import {
   cancelDailyReminder,
   configureNotificationHandler,
@@ -51,6 +53,8 @@ const ONBOARDING_DRAFT_KEY = 'diaspora:onboarding-draft:v1';
 const AVAILABLE_COURSE_ID_SET = new Set(AVAILABLE_COURSE_IDS);
 const founderSettings = {
   isDevelopment: typeof __DEV__ !== 'undefined' && __DEV__ === true,
+  hasAudio: (courseId, conceptId) => hasApprovedCourseAudio(courseId, conceptId),
+  hasImage: (courseId, conceptId) => Boolean(getCourseImageRegistry(courseId)[conceptId]),
 };
 const founderEnabled = founderSettings.isDevelopment;
 const coursePickerOptions = buildCoursePickerOptions(COURSE_CATALOG, founderSettings);
@@ -61,7 +65,11 @@ const initialFounderCourseId = resolveFounderCourseId({
   requestedCourseId: requestedFounderCourseId,
   readiness: deriveCourseReadiness(
     getRuntimeCurriculum(requestedFounderCourseId),
-    requestedFounderCourseId
+    requestedFounderCourseId,
+    {
+      hasAudio: conceptId => founderSettings.hasAudio(requestedFounderCourseId, conceptId),
+      hasImage: conceptId => founderSettings.hasImage(requestedFounderCourseId, conceptId),
+    }
   ),
 });
 

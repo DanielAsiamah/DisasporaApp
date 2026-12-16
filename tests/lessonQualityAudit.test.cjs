@@ -136,7 +136,7 @@ test('course audit rejects rendered exercises whose target-language row is missi
     courseId: 'fixture',
     curriculum: {
       concepts: [{ id: 'hello', meaning: 'hello' }, { id: 'unrelated', meaning: 'other' }],
-      topics: [{ courseId: 'fixture', id: 'lesson-1' }],
+      topics: [{ courseId: 'fixture', id: 'lesson-1', order: 1 }],
       courseVocabulary: [{ courseId: 'fixture', conceptId: 'unrelated', localized: 'verified' }],
       lessonSteps: [{
         courseId: 'fixture',
@@ -153,7 +153,12 @@ test('course audit rejects rendered exercises whose target-language row is missi
     },
   });
 
-  assert.deepEqual(report.failures.map(failure => failure.rule), ['localized-source-missing']);
+  assert.deepEqual(report.failures.map(failure => failure.rule), [
+    'starter-interaction-count',
+    'starter-concept-count',
+    'starter-unintroduced-concept',
+    'localized-source-missing',
+  ]);
 });
 
 test('course audit scopes empty-topic failures to topics with answerable source steps', () => {
@@ -162,8 +167,8 @@ test('course audit scopes empty-topic failures to topics with answerable source 
     curriculum: {
       concepts: [{ id: 'hello', meaning: 'hello' }],
       topics: [
-        { courseId: 'fixture', id: 'lesson-1' },
-        { courseId: 'fixture', id: 'future-shell' },
+        { courseId: 'fixture', id: 'lesson-1', order: 1 },
+        { courseId: 'fixture', id: 'future-shell', order: 2 },
       ],
       courseVocabulary: [{ courseId: 'fixture', conceptId: 'hello', localized: 'Jambo' }],
       lessonSteps: [{
@@ -182,7 +187,56 @@ test('course audit scopes empty-topic failures to topics with answerable source 
   });
 
   assert.equal(report.topicCount, 1);
-  assert.deepEqual(report.failures, []);
+  assert.deepEqual(report.failures.map(failure => failure.rule), [
+    'starter-interaction-count',
+    'starter-concept-count',
+  ]);
+  assert.equal(report.failures.some(failure => failure.rule === 'topic-empty'), false);
+});
+
+test('course audit fails closed on missing or duplicate playable topic order', () => {
+  const curriculum = {
+    concepts: [
+      { id: 'hello', meaning: 'hello' },
+      { id: 'goodbye', meaning: 'goodbye' },
+    ],
+    topics: [
+      { courseId: 'fixture', id: 'missing-order' },
+      { courseId: 'fixture', id: 'duplicate-a', order: 2 },
+      { courseId: 'fixture', id: 'duplicate-b', order: 2 },
+    ],
+    courseVocabulary: [
+      { courseId: 'fixture', conceptId: 'hello', localized: 'Jambo' },
+      { courseId: 'fixture', conceptId: 'goodbye', localized: 'Kwaheri' },
+    ],
+    lessonSteps: [
+      {
+        courseId: 'fixture', topicId: 'missing-order', id: 'missing-step', order: 1,
+        exerciseType: 'translate-to-meaning', conceptId: 'hello', conceptRefs: ['hello'],
+        prompt: 'Translate Jambo.', answer: 'hello', distractors: ['goodbye'],
+      },
+      {
+        courseId: 'fixture', topicId: 'duplicate-a', id: 'duplicate-a-step', order: 1,
+        exerciseType: 'translate-to-meaning', conceptId: 'hello', conceptRefs: ['hello'],
+        prompt: 'Translate Jambo.', answer: 'hello', distractors: ['goodbye'],
+      },
+      {
+        courseId: 'fixture', topicId: 'duplicate-b', id: 'duplicate-b-step', order: 1,
+        exerciseType: 'translate-to-meaning', conceptId: 'goodbye', conceptRefs: ['goodbye'],
+        prompt: 'Translate Kwaheri.', answer: 'goodbye', distractors: ['hello'],
+      },
+    ],
+  };
+
+  const report = auditCourseLessonQuality({ courseId: 'fixture', curriculum });
+  const orderRules = report.failures
+    .map(failure => failure.rule)
+    .filter(rule => rule.startsWith('topic-order-'));
+  assert.deepEqual(orderRules, [
+    'topic-order-invalid',
+    'topic-order-duplicate',
+    'topic-order-duplicate',
+  ]);
 });
 
 test('course reports count topics, exercises, and interaction types deterministically', () => {

@@ -36,3 +36,24 @@ test('verified published courses are selectable without a developer preview capa
   assert.equal(options[0].previewCourseId, null);
   assert.equal(options[0].founderCourseId, null);
 });
+
+test('the founder picker forwards course-scoped runtime media availability to readiness', () => {
+  const imageChecks = [];
+  const audioChecks = [];
+  buildCoursePickerOptions(COURSE_CATALOG, {
+    isDevelopment: true,
+    hasImage: (courseId, conceptId) => {
+      imageChecks.push([courseId, conceptId]);
+      return true;
+    },
+    hasAudio: (courseId, conceptId) => {
+      audioChecks.push([courseId, conceptId]);
+      return true;
+    },
+  });
+
+  assert.ok(imageChecks.some(([courseId]) => courseId === 'jamaican-patois'));
+  assert.ok(audioChecks.some(([courseId]) => courseId === 'jamaican-patois'));
+  assert.ok(imageChecks.every(([, conceptId]) => typeof conceptId === 'string' && conceptId));
+  assert.ok(audioChecks.every(([, conceptId]) => typeof conceptId === 'string' && conceptId));
+});

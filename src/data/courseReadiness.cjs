@@ -1,8 +1,13 @@
 'use strict';
 
+const { auditCourseLessonQuality } = require('../lessonEngine/lessonQualityAudit.cjs');
+
 const text = value => String(value || '').normalize('NFC').trim();
 
-function deriveCourseReadiness(curriculum, courseId) {
+function deriveCourseReadiness(curriculum, courseId, {
+  hasAudio = () => false,
+  hasImage = () => false,
+} = {}) {
   const normalizedCourseId = text(courseId);
   const topics = (curriculum?.topics || [])
     .filter(topic => topic?.courseId === normalizedCourseId);
@@ -25,13 +30,38 @@ function deriveCourseReadiness(curriculum, courseId) {
       ))
       .map(step => text(step.topicId))
   );
-  const playable = lineIds.size > 0 && answerableTopicIds.size > 0;
+  const sourceCoverageReady = (
+    lineIds.size > 0
+    && topics.length > 0
+    && answerableTopicIds.size === topics.length
+  );
+  const lessonQuality = sourceCoverageReady
+    ? auditCourseLessonQuality({
+        courseId: normalizedCourseId,
+        curriculum,
+        hasAudio,
+        hasImage,
+      })
+    : { failures: [] };
+  const lessonQualityFailureCount = lessonQuality.failures.length;
+  const lessonQualityReady = sourceCoverageReady && lessonQualityFailureCount === 0;
+  const playable = lessonQualityReady;
+  const state = playable
+    ? 'playable'
+    : lineIds.size === 0
+      ? 'translation-needed'
+      : !sourceCoverageReady
+        ? 'lesson-content-needed'
+        : 'lesson-quality-needed';
 
   return Object.freeze({
-    state: playable ? 'playable' : 'translation-needed',
+    state,
     topicCount: topics.length,
     answerableTopicCount: answerableTopicIds.size,
     lineCount: lineIds.size,
+    sourceCoverageReady,
+    lessonQualityFailureCount,
+    lessonQualityReady,
     playable,
   });
 }
