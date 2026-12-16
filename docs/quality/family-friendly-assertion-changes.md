@@ -23,6 +23,8 @@ No learning-quality, answerability, accessibility, or deterministic-generation a
 
 ## Fresh-profile first-three audit
 
+- `tests/scenarioImageLibrary.test.cjs`: replaced the source-text assertion that required `courseImageRegistry.js` to contain a literal pair of object spreads with a behavioral assertion against `buildCourseImageRegistry`. The old assertion failed after targeted early-course scenario overrides were inserted between course-specific and shared images even though shared-image precedence remained correct. The replacement proves that reviewed shared images still override legacy course art for every image-backed course, while separate tests prove that only Wolof, Haitian Creole, and Sudanese Arabic receive the new early-lesson overrides.
+
 - `tests/browserLessonPlayer.test.cjs`: added a source contract requiring the browser audit to accept an explicit topic count, save per-topic visual evidence, and select repeated word-bank values by stable token ID. No former assertion was removed or weakened.
 - `tests/aavePreviewCurriculum.test.cjs`: added a regression assertion that the opening AAVE teaching card forms a coherent source-backed question and answer (`Does AAVE have rules` → `Yes`). This was a genuine visual/learning regression discovered during manual inspection, not an outdated test assumption.
 - The browser runner no longer assumes every teaching card is followed immediately by an image-choice radio. That assumption became obsolete when teach-before-practice introduced consecutive study cards and text-safe fallbacks. The replacement assertion waits for the learner-visible progress counter to advance, preserving the stronger invariant that Continue must move to the next interaction.

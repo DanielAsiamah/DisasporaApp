@@ -3,7 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { SCENARIO_CATALOG } = require('../src/data/scenarioCatalog.cjs');
+const {
+  buildCourseImageRegistry,
+  SCENARIO_CATALOG,
+  getCourseScenarioConceptMap,
+} = require('../src/data/scenarioCatalog.cjs');
 const { auditPngBuffer } = require('../scripts/lib/audit-vocab-images.cjs');
 
 const projectRoot = path.resolve(__dirname, '..');
@@ -125,9 +129,58 @@ test('reviewed aliases resolve semantically and unknown images fall back safely'
 
 test('verified curriculum concepts opt into the shared scenario layer', () => {
   const source = fs.readFileSync(path.join(projectRoot, 'src/data/scenarioImageRegistry.js'), 'utf8');
-  const courseRegistry = fs.readFileSync(path.join(projectRoot, 'src/data/courseImageRegistry.js'), 'utf8');
-  for (const conceptId of ['family', 'son', 'daughter', 'i-speak', 'i-am-a-student', 'i-am-learning', 'she-works-here']) {
+  const conceptIds = ['family', 'son', 'daughter', 'i-speak', 'i-am-a-student', 'i-am-learning', 'she-works-here'];
+  for (const conceptId of conceptIds) {
     assert.ok(source.includes(`${conceptId}:`) || source.includes(`'${conceptId}':`));
   }
-  assert.match(courseRegistry, /\.\.\.courseRegistry,\s+\.\.\.SCENARIO_CONCEPT_IMAGE_REGISTRY/s);
+  const sharedImages = Object.fromEntries(conceptIds.map(conceptId => [conceptId, `shared-${conceptId}`]));
+  for (const courseId of ['jamaican-patois', 'swahili', 'wolof', 'haitian-creole', 'sudanese-arabic', 'igbo']) {
+    const registry = buildCourseImageRegistry(courseId, { family: 'legacy-family' }, {}, sharedImages);
+    assert.equal(registry.family, 'shared-family', `${courseId} shared family art`);
+    assert.equal(registry['i-am-learning'], 'shared-i-am-learning', `${courseId} shared learning art`);
+  }
+});
+
+test('weak early-course art resolves to approved scenario concepts without replacing stronger course art', () => {
+  const expected = {
+    'good-afternoon': 'morning-sun',
+    'nice-to-meet-you': 'friend',
+    'how-is-your-day': 'listen',
+    'have-a-good-day': 'hello-wave',
+    'what-is-your-name': 'speak',
+    'my-name-is': 'speak',
+  };
+
+  for (const courseId of ['wolof', 'haitian-creole', 'sudanese-arabic']) {
+    assert.deepEqual(getCourseScenarioConceptMap?.(courseId), expected, courseId);
+  }
+  for (const courseId of ['jamaican-patois', 'swahili', 'igbo', 'aave']) {
+    assert.deepEqual(getCourseScenarioConceptMap?.(courseId), {}, courseId);
+  }
+});
+
+test('course image composition swaps only mapped weak art and keeps safe fallbacks', () => {
+  const courseImages = {
+    'good-afternoon': 'legacy-afternoon',
+    'nice-to-meet-you': 'legacy-meeting',
+    custom: 'course-custom',
+  };
+  const scenarioImages = {
+    'morning-sun': 'scenario-sun',
+    friend: 'scenario-friends',
+  };
+  const sharedImages = { family: 'scenario-family' };
+
+  assert.deepEqual(buildCourseImageRegistry?.('wolof', courseImages, scenarioImages, sharedImages), {
+    'good-afternoon': 'scenario-sun',
+    'nice-to-meet-you': 'scenario-friends',
+    custom: 'course-custom',
+    family: 'scenario-family',
+  });
+  assert.deepEqual(buildCourseImageRegistry?.('swahili', courseImages, scenarioImages, sharedImages), {
+    'good-afternoon': 'legacy-afternoon',
+    'nice-to-meet-you': 'legacy-meeting',
+    custom: 'course-custom',
+    family: 'scenario-family',
+  });
 });

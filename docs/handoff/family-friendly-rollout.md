@@ -34,7 +34,7 @@ Detailed child/adult observations are recorded durably in `docs/quality/fresh-pr
 - The 21 approved scenario illustrations were preserved.
 - `assets/images/scenarios/` now contains 50 original scenario PNGs.
 - The image audit passes for all 39 canonical Jamaican Patois concept images and their static/runtime references.
-- Wolof, Haitian Creole, and Sudanese Arabic still contain some small legacy figures with excess transparent space. They are functional but should be replaced or recropped in reviewed batches.
+- The first three Wolof, Haitian Creole, and Sudanese Arabic lessons now replace six undersized legacy greeting/name figures with approved 768px scenario art at registry composition time. The original files remain preserved for provenance; later lessons may still contain legacy figures that should be modernised only in reviewed semantic batches.
 - AAVE still needs original visual explanations for abstract grammar concepts.
 
 ## Verification performed
@@ -90,4 +90,4 @@ Never publish a course merely by changing its generated `availability`; public r
 - `docs/handoff/family-friendly-rollout.md`
 - `docs/superpowers/plans/2026-12-14-family-friendly-lessons.md`
 
-Unresolved work is quality work, not permission to fabricate content: obtain verified Nobiin and Belizean Kriol translations, expand Igbo/AAVE source lessons, complete community/native review, commission approved voice recordings, replace weak legacy art, and perform physical iPhone, Android, large-text, VoiceOver, and TalkBack acceptance.
+Unresolved work is quality work, not permission to fabricate content: obtain verified Nobiin and Belizean Kriol translations, expand Igbo/AAVE source lessons, complete community/native review, commission approved voice recordings, modernise later weak legacy art, and perform physical iPhone, Android, large-text, VoiceOver, and TalkBack acceptance.

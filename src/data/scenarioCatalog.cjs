@@ -106,6 +106,21 @@ const SCENARIO_DEFINITIONS = Object.freeze([
   ['bus', 'transport', 'A friendly city bus shown clearly from the side', ['coach', 'vehicle-bus']],
 ]);
 
+const EARLY_COURSE_SCENARIO_IDS = Object.freeze(new Set([
+  'wolof',
+  'haitian-creole',
+  'sudanese-arabic',
+]));
+
+const EARLY_COURSE_SCENARIO_CONCEPTS = Object.freeze({
+  'good-afternoon': 'morning-sun',
+  'nice-to-meet-you': 'friend',
+  'how-is-your-day': 'listen',
+  'have-a-good-day': 'hello-wave',
+  'what-is-your-name': 'speak',
+  'my-name-is': 'speak',
+});
+
 const SCENARIO_CATALOG = Object.freeze(SCENARIO_DEFINITIONS.map(([id, category, altText, aliases]) => {
   const bytes = APPROVED_ASSETS[id] ?? null;
   const hasApprovedAsset = bytes !== null;
@@ -125,4 +140,26 @@ const SCENARIO_CATALOG = Object.freeze(SCENARIO_DEFINITIONS.map(([id, category, 
   });
 }));
 
-module.exports = { SCENARIO_CATALOG };
+function getCourseScenarioConceptMap(courseId) {
+  if (!EARLY_COURSE_SCENARIO_IDS.has(courseId)) return {};
+  return { ...EARLY_COURSE_SCENARIO_CONCEPTS };
+}
+
+function buildCourseImageRegistry(courseId, courseImages = {}, scenarioImages = {}, sharedImages = {}) {
+  const scenarioOverrides = Object.fromEntries(
+    Object.entries(getCourseScenarioConceptMap(courseId))
+      .filter(([, scenarioId]) => scenarioImages[scenarioId] != null)
+      .map(([conceptId, scenarioId]) => [conceptId, scenarioImages[scenarioId]])
+  );
+  return {
+    ...courseImages,
+    ...scenarioOverrides,
+    ...sharedImages,
+  };
+}
+
+module.exports = {
+  buildCourseImageRegistry,
+  SCENARIO_CATALOG,
+  getCourseScenarioConceptMap,
+};
